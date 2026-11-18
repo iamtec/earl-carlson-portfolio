@@ -541,7 +541,7 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
 /* v0.21: case headers like the home header (ink blob, framed image, ink push), pink band on the theses */
 .hero-fig .blob { position: absolute; width: 95%; left: -42%; top: -24%; z-index: 0; pointer-events: none; }
 .hero-fig > img.print, .hero-fig > .stand-in { position: relative; z-index: 1; border: 10px solid var(--panel); }
-.hero-fig > img.print, .case-fig.hero-fig:hover > img.print { filter: grayscale(1) contrast(1.35) brightness(1.08); mix-blend-mode: normal; transition: none; }
+.hero-fig img.print, .case-fig.hero-fig:hover img.print { filter: grayscale(1) contrast(1.35) brightness(1.08); mix-blend-mode: normal; transition: none; }
 .hero-fig > .stand-in { background: var(--paper-2); }
 .hero-fig figcaption { position: relative; z-index: 1; }
 .case-thesis .mk-ink { white-space: nowrap; }
@@ -572,7 +572,6 @@ body.dark { --stamp: #f78fab; }
 .rails-svg .seg-solid { fill: currentColor; }
 .rails-svg .edge { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 1 1; }
 .rails-svg .tip { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
-.rails-svg .edge.hot { stroke-width: 2.25; }
 .rail-box { position: absolute; top: 0; left: 0; z-index: 1; white-space: nowrap; font-family: var(--font-sans); font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); cursor: pointer; display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1.5px solid var(--ink);
   background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); background-size: 3px 3px; will-change: transform; }
 .rail-box:hover { background: var(--ink); color: var(--paper); }
@@ -582,9 +581,67 @@ body.dark { --stamp: #f78fab; }
 @media (max-width: 640px) { .rail-box { font-size: 16px; padding: 9px 11px; gap: 9px; } }
 /* v0.25 hidden for now, not deleted: the case pages' meta strip and Docker's 01-08 contents */
 .case-hero .lab-meta, .case-hero .contents { display: none; }
+html.pre-case { background: #262523; }
+html.pre-case #view-home { display: none !important; }
+/* v0.26 */
+[data-smudge].lab-name.case-name { filter: none; } /* no bleed overlay on case headings; the liquid push still applies */
+.hero-frame { display: block; position: relative; z-index: 1; border: 10px solid var(--panel); line-height: 0; }
+.hero-frame > img.print { border: 0; }
+/* fig. 3 spoke diagram, same drawing language as fig. 2 */
+.spider { position: relative; border: 1px dashed var(--ink); background: var(--paper-2); }
+.spider .rail-box { cursor: default; font-size: clamp(15px, 1.25vw, 18px); padding: 8px 11px; white-space: normal; width: max-content; max-width: 8.2em; text-align: center; justify-content: center; }
+.spider .spider-hub { max-width: none; }
+.spider .rail-box:hover { background-color: var(--paper); color: var(--ink); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); }
+.spider .spider-hub { font-size: clamp(20px, 1.9vw, 28px); padding: 10px 16px; border-width: 2px; }
+.spider-node { opacity: 0; transition: opacity .35s; }
+.spider-node.on { opacity: 1; }
+@media (max-width: 640px) { .spider .rail-box { font-size: 13px; padding: 6px 8px; } .spider .spider-hub { font-size: 18px; } }
+/* fig. 7 define once, propagate everywhere */
+.gov-fig { grid-column: 1 / 13; margin: clamp(10px, 2vw, 24px) 0 0; }
+.gov { display: grid; grid-template-columns: minmax(0, 1fr) clamp(60px, 9vw, 140px) minmax(0, 1.25fr); align-items: center; border: 1px dashed var(--ink); background: var(--paper-2); padding: clamp(18px, 3vw, 40px); }
+.gov-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1.5px solid var(--ink); background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); background-size: 3px 3px; min-width: 0; }
+.gov-title { font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; }
+.gov-status { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 4px 8px; border: 1px dashed var(--gray); color: var(--gray); background: var(--paper); transition: color .3s, border-color .3s; }
+.gov-status svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: none; }
+.gov-status svg path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s cubic-bezier(.65, 0, .35, 1) .15s; }
+.gov-status .g-ok { display: none; font-style: normal; } .gov-status .g-pend { font-style: normal; animation: govblink 1.1s steps(2) infinite; }
+.gov.ok .gov-status { color: var(--ink); border: 1.5px solid var(--ink); }
+.gov.ok .gov-status svg { display: block; } .gov.ok .gov-status svg path { stroke-dashoffset: 0; }
+.gov.ok .gov-status .g-ok { display: inline; } .gov.ok .gov-status .g-pend { display: none; }
+@keyframes govblink { 50% { opacity: .35; } }
+.gov-scope { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+.gov-scope .chip { border: 1px solid var(--ink); padding: 2px 6px; background: var(--paper); }
+.gov-wire { position: relative; height: 12px; border: 1px solid var(--ink); margin: 0 -1px; overflow: hidden; background: repeating-linear-gradient(90deg, transparent 0 5px, color-mix(in srgb, var(--ink) 45%, transparent) 5px 6px); }
+.gov-wire i { position: absolute; top: 1px; bottom: 1px; left: 0; width: 28%; background: var(--ink); transform: translateX(-110%); }
+.gov.send .gov-wire i { animation: govsend .9s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes govsend { to { transform: translateX(380%); } }
+.gov-head { display: flex; justify-content: space-between; gap: 10px; }
+.gov-live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--stamp); border-radius: 50%; animation: govblink 1.4s steps(2) infinite; }
+.gov-grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; margin: 6px 0 2px; }
+.gov-grid i { aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); transition: background-color .25s; }
+.gov-grid i.on { background: var(--ink); border-color: var(--ink); }
+.gov-count { display: flex; align-items: baseline; gap: 8px; }
+.gov-count b { font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) {
+  .gov { grid-template-columns: minmax(0, 1fr); }
+  .gov-wire { height: 48px; width: 12px; justify-self: center; margin: -1px 0; background: repeating-linear-gradient(180deg, transparent 0 5px, color-mix(in srgb, var(--ink) 45%, transparent) 5px 6px); }
+  .gov-wire i { left: 1px; right: 1px; top: 0; width: auto; height: 30%; transform: translateY(-110%); }
+  @keyframes govsend { to { transform: translateY(380%); } }
+  .gov-grid { gap: 2px; }
+}
+.shots2 + .tablewrap { margin-top: clamp(30px, 4vw, 56px); }
+@media (max-width: 820px) { .side-fig:has(.spider) { width: 100%; } }
+/* v0.27 */
+.ai-fig { padding-right: 0; }
+.case-note { font-family: var(--font-type); text-transform: uppercase; letter-spacing: .02em; font-size: 15px; line-height: 1.45; }
+.case-note em { font-style: italic; }
+.end-row { display: flex; justify-content: space-between; align-items: flex-end; }
 </style>
+<script>if (["docker", "digitalocean", "facebook", "nokia-rebel"].indexOf(location.hash.slice(1)) >= 0) document.documentElement.classList.add("pre-case");</script>
 </head>
 <body>
+<script>/* on a direct load of a case page, go dark before first paint and keep the home view from flashing; route() takes over */
+if (document.documentElement.classList.contains("pre-case")) document.body.classList.add("dark");</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <filter id="bleed" x="-5%" y="-10%" width="110%" height="120%">
     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/>
@@ -645,7 +702,6 @@ body.dark { --stamp: #f78fab; }
         <span class="type gray">→ Selected work, 2010–2026</span>
         <span class="colorbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="5" fill="none" stroke="#161514" stroke-width="1"/><path d="M9 0v18M0 9h18" stroke="#161514" stroke-width="1"/><circle cx="9" cy="9" r="2" fill="#f0507a"/></svg></span>
         <span class="type gray">Prod : 11/11/2026</span>
-        <svg class="barcode" id="barcode" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true"></svg>
       </div>
     </div>
   </section>
@@ -659,7 +715,7 @@ body.dark { --stamp: #f78fab; }
         <div><dt class="gray">Based</dt><dd>Ann Arbor, MI · remote</dd></div>
         <div><dt class="gray">Also</dt><dd>Cat, dog, and human dad<br>Techno maker<br>Sculpture</dd></div>
       </dl>
-      <p class="sub">I lead design teams with curiosity, collaboration, and a belief that great products come from caring about the details.</p>
+      <p class="sub">I lead design teams with curiosity and a lot of collaboration. Great products come from people who care about the details.</p>
     </div>
   </section>
 
@@ -668,10 +724,10 @@ body.dark { --stamp: #f78fab; }
     <div class="sec-head type"><span>What I bring</span><span class="gray">Sheet 02</span></div>
     <ol class="bring">
       <li><span class="type gray">01</span><div><h3>I make complex things feel clear and simple.</h3><p>Finding the core of a problem and stripping away what gets in the way.</p></div></li>
-      <li><span class="type gray">02</span><div><h3>I raise the bar for design.</h3><p>Pushing organizations to value design, care about the details, and keep improving the quality of what we make.</p></div></li>
-      <li><span class="type gray">03</span><div><h3>I champion visual craft.</h3><p>A strong point of view on visual design, pushing teams toward more thoughtful, cohesive, compelling work.</p></div></li>
-      <li><span class="type gray">04</span><div><h3>I bring people into the creative process.</h3><p>Shared ownership and better ideas through collaboration, critique, and exploration.</p></div></li>
-      <li><span class="type gray">05</span><div><h3>I push beyond what's already on the roadmap.</h3><p>Making space for imagination, experimentation, and more ambitious product possibilities.</p></div></li>
+      <li><span class="type gray">02</span><div><h3>I raise the bar for design.</h3><p>Getting organizations to value design, sweat the details, and keep making the work better.</p></div></li>
+      <li><span class="type gray">03</span><div><h3>I champion visual craft.</h3><p>I have strong opinions about visual design, and I push teams toward work that's thoughtful and holds together.</p></div></li>
+      <li><span class="type gray">04</span><div><h3>I bring people into the creative process.</h3><p>Critique and shared ownership get you better ideas than any one designer working alone.</p></div></li>
+      <li><span class="type gray">05</span><div><h3>I push beyond what's already on the roadmap.</h3><p>Making room for experiments and bigger product bets.</p></div></li>
     </ol>
   </section>
 
@@ -683,7 +739,7 @@ body.dark { --stamp: #f78fab; }
         <div class="plate-cap">
           <div class="cap-row type"><span>Fig. 2 — Case D-01</span><span>2024–26</span></div>
           <h3>Docker</h3>
-          <p class="thesis">Set the foundation and build what's next.</p>
+          <p class="thesis">Setting the foundation and building what's next.</p>
           <div class="keyline"><span class="type gray">Key result</span><b>$13.6M net-new ARR</b></div>
           <span class="go type">Read case D-01 →</span>
         </div>
@@ -749,7 +805,7 @@ body.dark { --stamp: #f78fab; }
       <h1 class="lab-name case-name" data-smudge data-inkpush><span>Docker</span></h1>
       <figure class="case-fig hero-fig">
         <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c1" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c1)" fill="#161514"><circle cx="235" cy="128" r="61"/><circle cx="94" cy="108" r="42"/><circle cx="257" cy="104" r="68"/><circle cx="179" cy="99" r="41"/><circle cx="247" cy="147" r="13"/><circle cx="148" cy="63" r="20"/><circle cx="242" cy="55" r="25"/><circle cx="314" cy="71" r="15"/><circle cx="347" cy="200" r="21"/><circle cx="56" cy="187" r="21"/><circle cx="228" cy="52" r="15"/><circle cx="48" cy="182" r="25"/><circle cx="93" cy="114" r="18"/><circle cx="98" cy="178" r="13"/><circle cx="317" cy="118" r="20"/><circle cx="374" cy="86" r="13"/></g></svg>
-        <img class="print" data-inkpush data-ink-r="0.34" alt="Collage of Docker Desktop, logs and Compose app screens" src="assets/collage.jpg">
+        <span class="hero-frame"><img class="print" data-inkpush data-ink-r="0.34" alt="Collage of Docker Desktop, logs and Compose app screens" src="assets/collage.jpg"></span>
         <figcaption class="type">Fig. 1 — Docker product surfaces, 2024–26</figcaption>
       </figure>
       <p class="case-thesis">Setting the foundation and <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c1" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c1)" fill="#f0507a"><circle cx="12" cy="34" r="19"/><circle cx="31" cy="31" r="17"/><circle cx="58" cy="31" r="16"/><circle cx="81" cy="32" r="17"/><circle cx="102" cy="33" r="15"/><circle cx="123" cy="31" r="15"/><circle cx="146" cy="31" r="19"/><circle cx="168" cy="33" r="15"/><circle cx="186" cy="34" r="17"/><circle cx="207" cy="32" r="17"/><circle cx="230" cy="34" r="20"/><circle cx="257" cy="34" r="15"/><circle cx="276" cy="30" r="17"/><circle cx="300" cy="32" r="16"/><circle cx="322" cy="31" r="17"/><circle cx="340" cy="34" r="17"/><circle cx="366" cy="32" r="18"/><circle cx="389" cy="31" r="19"/><circle cx="406" cy="33" r="18"/><circle cx="431" cy="30" r="16"/><circle cx="453" cy="31" r="19"/><circle cx="477" cy="34" r="15"/><circle cx="493" cy="33" r="19"/><circle cx="517" cy="30" r="16"/><circle cx="543" cy="31" r="18"/><circle cx="562" cy="30" r="18"/><circle cx="586" cy="32" r="19"/></g></svg>building what's next.</span></p>
@@ -762,12 +818,13 @@ body.dark { --stamp: #f78fab; }
       <nav class="contents" aria-label="Case study sheets">
         <button type="button" data-go="d-brief"><span class="type gray">01</span><span class="ct">The brief</span></button>
         <button type="button" data-go="d-org"><span class="type gray">02</span><span class="ct">Leading the org</span></button>
-        <button type="button" data-go="d-core"><span class="type gray">03</span><span class="ct">Stabilize the core</span></button>
-        <button type="button" data-go="d-billing"><span class="type gray">04</span><span class="ct">Accounts, billing &amp; AI governance</span></button>
-        <button type="button" data-go="d-ai"><span class="type gray">05</span><span class="ct">An AI-native design team</span></button>
-        <button type="button" data-go="d-hub"><span class="type gray">06</span><span class="ct">Docker Hub, vision to redesign</span></button>
-        <button type="button" data-go="d-real"><span class="type gray">07</span><span class="ct">Agents in the marketplace</span></button>
-        <button type="button" data-go="d-reflect"><span class="type gray">08</span><span class="ct">Looking back</span></button>
+        <button type="button" data-go="d-core"><span class="type gray">03</span><span class="ct">Stabilize</span></button>
+        <button type="button" data-go="d-billing"><span class="type gray">04</span><span class="ct">AI governance and billing</span></button>
+        <button type="button" data-go="d-ai"><span class="type gray">05</span><span class="ct">AI-native design team</span></button>
+        <button type="button" data-go="d-hub"><span class="type gray">06</span><span class="ct">Docker Hub</span></button>
+        <button type="button" data-go="d-agentic"><span class="type gray">07</span><span class="ct">Agentic platform</span></button>
+        <button type="button" data-go="d-real"><span class="type gray">08</span><span class="ct">New user types</span></button>
+        <button type="button" data-go="d-reflect"><span class="type gray">09</span><span class="ct">Looking back</span></button>
       </nav>
     </div>
   </section>
@@ -776,7 +833,7 @@ body.dark { --stamp: #f78fab; }
     <div class="sec-head type"><span>The brief</span><span class="gray">Sheet 01</span></div>
     <div class="grid12">
       <h2 class="case-h wide">I helped lead Docker's design org through its transformation into an AI platform.</h2>
-      <p class="case-p">Docker was changing shape. It was moving from a developer tool to an AI platform companies relied on, and the product ran on a theme held together by overrides and custom code. I stepped in to lead the design org for six months while its head of design was on leave, and led the team through that change. The team was senior and capable. It needed clear direction, clear ownership and room to do its best work.</p>
+      <p class="case-p">Docker was changing shape, from a developer tool into an AI platform that companies depend on. The product ran on a theme held together by overrides and custom code. I stepped in to lead the design org for six months while our head of design was on leave, and took the team through that change. It was a senior, capable group. What it needed from me was clear direction, clear ownership, and room to do its best work.</p>
     </div>
     <div class="tablewrap">
       <table class="stats lv-table">
@@ -784,7 +841,7 @@ body.dark { --stamp: #f78fab; }
         <tbody>
           <tr><td>Team</td><td>12 people: 10 product designers, 8 of them Staff-level, and 2 design-system engineers.</td></tr>
           <tr><td>Scope</td><td>Docker Hub, Docker Desktop, accounts, billing, AI and agentic products, and the design system.</td></tr>
-          <tr><td>Partners</td><td>Product and engineering leadership across every department, on executive planning and prioritization.</td></tr>
+          <tr><td>Partners</td><td>Product and engineering leaders across every department, in executive planning and prioritization.</td></tr>
           <tr><td>Outcomes</td><td>$13.6M net-new ARR across revenue and retention work. The first major Docker Hub redesign in 5+ years. A design-system reset with 76% fewer theme overrides. The whole team moved to working with AI tooling.</td></tr>
         </tbody>
       </table>
@@ -792,12 +849,12 @@ body.dark { --stamp: #f78fab; }
     <figure class="case-fig arc-fig">
       <div class="arc rails" data-rails>
         <svg class="rails-svg" aria-hidden="true"></svg>
-        <button type="button" class="rail-box" data-go="d-core" data-x="0" data-phase="Foundation"><span class="type gray">01</span>Stabilize</button>
-        <button type="button" class="rail-box" data-go="d-billing" data-x=".13"><span class="type gray">02</span>AI governance</button>
-        <button type="button" class="rail-box" data-go="d-ai" data-x=".38" data-phase="Moving forward"><span class="type gray">03</span>AI-native design</button>
-        <button type="button" class="rail-box" data-go="d-hub" data-x=".53"><span class="type gray">04</span>Docker Hub</button>
-        <button type="button" class="rail-box" data-go="d-hub" data-x=".8" data-phase="Looking forward"><span class="type gray">05</span>Agentic platform</button>
-        <button type="button" class="rail-box" data-go="d-real" data-x="1"><span class="type gray">06</span>New users</button>
+        <button type="button" class="rail-box" data-go="d-core" data-x="0" data-minw=".4" data-phase="Foundation"><span class="type gray">01</span>Stabilize</button>
+        <button type="button" class="rail-box" data-go="d-billing" data-x=".26"><span class="type gray">02</span>AI governance and billing</button>
+        <button type="button" class="rail-box" data-go="d-ai" data-x=".4" data-phase="Moving forward"><span class="type gray">03</span>AI-native design team</button>
+        <button type="button" class="rail-box" data-go="d-hub" data-x=".56"><span class="type gray">04</span>Docker Hub</button>
+        <button type="button" class="rail-box" data-go="d-agentic" data-x=".8" data-phase="Looking forward"><span class="type gray">05</span>Agentic platform</button>
+        <button type="button" class="rail-box" data-go="d-real" data-x="1"><span class="type gray">06</span>New user types</button>
       </div>
       <figcaption class="type">Fig. 2 — Leading the org</figcaption>
     </figure>
@@ -808,35 +865,48 @@ body.dark { --stamp: #f78fab; }
     <div class="grid12 case-split">
       <div class="case-text">
         <h2 class="case-h">I put the people closest to the work in charge of quality and decisions.</h2>
-        <p class="case-p">With eight Staff designers, the fastest way to raise the bar was not to review harder; it was to give them broader product responsibility and keep everyone pointed at the same priorities. <span class="guess">I set direction with product and engineering leadership, made the trade-offs visible, and pushed each Staff designer to own the calls in their area.</span></p>
+        <p class="case-p">With eight Staff designers on the team, reviewing harder wasn't going to raise the bar. Giving them broader product responsibility would, as long as everyone was pointed at the same priorities. <span class="guess">I set direction with product and engineering leadership, made the trade-offs visible, and pushed each Staff designer to own the calls in their area. I still held the bar for quality.</span></p>
         <div class="tablewrap">
           <table class="stats lv-table">
             <tbody>
               <tr><td>Set</td><td>Direction, in executive planning with product and engineering leadership, so design priorities were the company's priorities.</td></tr>
-              <tr><td>Clarified</td><td>Who owns what: each Staff designer owns a product area end to end; the system team owns tokens, components and primitives.</td></tr>
+              <tr><td>Clarified</td><td>Who owns what. Each Staff designer owned a product area end to end, and the system team owned tokens, components and primitives.</td></tr>
               <tr><td>Shifted</td><td>Ownership to Staff designers, stretching each one with broader product responsibility. I also rebalanced who worked on what, based on each person's interests and strengths. Shared priorities and a shared quality bar kept everyone aligned.</td></tr>
               <tr><td>Kept</td><td><span class="guess">A weekly critique and a shared roadmap view, so twelve people working on six surfaces still read as one team.</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
-      <figure class="case-fig side-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: an org map. 12 people, the product areas they owned, and where the system team sat.</p></div><figcaption class="type">Fig. 3 — How the team was organized</figcaption></figure>
+      <figure class="case-fig side-fig">
+        <div class="spider" data-spider aria-label="Docker, with the product areas the org covered around it">
+          <svg class="rails-svg" aria-hidden="true"></svg>
+          <span class="rail-box spider-hub">Docker</span>
+          <span class="rail-box spider-node">AI Governance</span>
+          <span class="rail-box spider-node">Accounts and Billing</span>
+          <span class="rail-box spider-node">Docker Hub</span>
+          <span class="rail-box spider-node">Docker Desktop</span>
+          <span class="rail-box spider-node">Agentic Platform</span>
+          <span class="rail-box spider-node">Build Cloud</span>
+          <span class="rail-box spider-node">Sandboxes</span>
+        </div>
+        <figcaption class="type">Fig. 3 — The product areas the org covered</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="sec" id="d-core" aria-label="Stabilize the core">
-    <div class="sec-head type"><span>Stabilize the core</span><span class="gray">Sheet 03</span></div>
+  <section class="sec" id="d-core" aria-label="Stabilize">
+    <div class="sec-head type"><span>Stabilize</span><span class="gray">Sheet 03</span></div>
     <div class="grid12 case-split">
       <div class="case-text">
-        <h2 class="case-h">We built the foundation for Docker's next chapter.</h2>
+        <h2 class="case-h">We made foundational changes to the design system and visual direction for Docker's next chapter.</h2>
         <div class="tablewrap">
           <table class="stats lv-table">
             <tbody>
-              <tr><td>Led</td><td>Explorations into Docker's design direction, alongside directing a reset of the design system and its underlying theme.</td></tr>
-              <tr><td>Established</td><td>Consistency across tokens, components, visual design, accessibility, and quality.</td></tr>
-              <tr><td>Brought in</td><td>Design-system engineering into the design organization, with a clear ownership split: the system owns tokens, components, and primitives; product design owns IA, flow, and product-specific quality.</td></tr>
-              <tr><td>Prepared</td><td>The system for AI. One system supports many products and domains across web and desktop apps, and the reset got it ready for a move to AI and agentic workflows.</td></tr>
-              <tr><td>Opened up</td><td>Space for experimentation and new product directions, including early work toward Docker's emerging agentic platform. Elements of that exploration are now visible in newer product experiences.</td></tr>
+              <tr><td>Led</td><td>Explorations into Docker's design direction, and a reset of the design system and the theme underneath it.</td></tr>
+              <tr><td>Established</td><td>Visual design patterns for Docker to use, including for agents to consume.</td></tr>
+              <tr><td>Brought in</td><td>Design-system engineering into the design org, with a clear split. The system team owns tokens, components and primitives. Product designers own IA, flows and product-specific quality.</td></tr>
+              <tr><td>Prepared</td><td>The design system for consumption across all of Docker, by product teams and by agents.</td></tr>
+              <tr><td>Opened up</td><td>Room to experiment with new product directions, including early work toward Docker's agentic platform. Pieces of that exploration show up in Docker's newer products.</td></tr>
             </tbody>
           </table>
         </div>
@@ -851,17 +921,39 @@ body.dark { --stamp: #f78fab; }
       </figure>
     </div>
     <div class="shots2">
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: one Docker screen before the reset, on the old override-heavy theme.</p></div><figcaption class="type">Fig. 5 — Before</figcaption></figure>
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the same screen after, on the reset theme and components.</p></div><figcaption class="type">Fig. 6 — After</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a visual design board from the reset.</p></div><figcaption class="type">Fig. 5 — Visual design board</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a second visual design board.</p></div><figcaption class="type">Fig. 6 — Visual design board</figcaption></figure>
     </div>
   </section>
 
-  <section class="sec" id="d-billing" aria-label="Accounts, billing and AI governance">
-    <div class="sec-head type"><span>Accounts, billing &amp; AI governance</span><span class="gray">Sheet 04</span></div>
+  <section class="sec" id="d-billing" aria-label="AI governance and billing">
+    <div class="sec-head type"><span>AI governance and billing</span><span class="gray">Sheet 04</span></div>
     <div class="grid12">
-      <h2 class="case-h wide">Making complicated products easier to use and easier to manage.</h2>
-      <p class="case-p">Billing, subscriptions, account and team structure, and, increasingly, what an AI agent is allowed to do on a company's behalf: four different kinds of complexity that all had to resolve into one coherent, trustworthy experience. <span class="guess">I set the direction for the designers who owned these areas and stayed close to the hardest calls, including the governance questions that come with letting software act with real spend authority.</span></p>
-      <p class="case-p"><span class="guess">The clearest example was the subscription migration. Moving 75K+ subscriptions onto new plans is a billing change people feel. The design call was to make every change legible before it was billable: what changes, when, and what it will cost. That kept the move from turning into support tickets and cancellations.</span></p>
+      <h2 class="case-h wide">Making complicated products easier to manage.</h2>
+      <p class="case-p">My team owned billing and subscriptions, organization structure, and AI governance. Getting these wrong costs people money and trust. An admin needs a clear view of what their people and agents are doing, and what they're allowed to do. Whoever pays the bill needs to know what they'll be charged, and why, before it happens.</p>
+      <p class="case-p"><span class="guess">The subscription migration is a good example. Moving 75K+ subscriptions onto new plans is a change people feel in their bill. We made sure every customer could see what was changing, when, and what it would cost before they were charged. That kept the move from turning into support tickets and cancellations.</span></p>
+      <figure class="case-fig gov-fig" data-gov>
+        <div class="gov">
+          <div class="gov-card">
+            <span class="type gray">Org policy</span>
+            <b class="gov-title">postgres / mcp-server</b>
+            <span class="type gray">8 tools · read and write</span>
+            <span class="gov-status type"><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3.5 8.5l3 3 6-7"/></svg><i class="g-pend">Pending</i><i class="g-ok">Approved</i></span>
+            <span class="gov-scope type"><span class="gray">Scope</span><span class="chip">Engineering</span><span class="chip">Data science</span></span>
+          </div>
+          <div class="gov-wire" aria-hidden="true"><i></i></div>
+          <div class="gov-card">
+            <span class="gov-head"><span class="type gray">Developer machines</span><span class="type gov-live">Live</span></span>
+            <span class="gov-grid" aria-hidden="true"></span>
+            <span class="gov-count"><b>0</b><span class="type gray">/ 1,280 machines updated</span></span>
+          </div>
+        </div>
+        <figcaption class="type">Fig. 7 — Define once, propagate everywhere (illustrative)</figcaption>
+      </figure>
+    </div>
+    <div class="shots2">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the plan-change or migration flow, showing what changes before it's billed.</p></div><figcaption class="type">Fig. 8 — Subscription migration</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: agent spend limits and permissions in team settings.</p></div><figcaption class="type">Fig. 9 — Governing what an agent can do</figcaption></figure>
     </div>
     <div class="tablewrap">
       <table class="stats outcomes">
@@ -875,57 +967,60 @@ body.dark { --stamp: #f78fab; }
         </tbody>
       </table>
     </div>
-    <div class="shots2">
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the plan-change or migration flow, showing what changes before it's billed.</p></div><figcaption class="type">Fig. 7 — Subscription migration</figcaption></figure>
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: agent spend limits and permissions in team settings.</p></div><figcaption class="type">Fig. 8 — Governing what an agent can do</figcaption></figure>
-    </div>
   </section>
 
-  <section class="sec" id="d-ai" aria-label="An AI-native design team">
-    <div class="sec-head type"><span>An AI-native design team</span><span class="gray">Sheet 05</span></div>
+  <section class="sec" id="d-ai" aria-label="AI-native design team">
+    <div class="sec-head type"><span>AI-native design team</span><span class="gray">Sheet 05</span></div>
     <div class="grid12">
       <h2 class="case-h wide">I moved the design team to AI-native product development.</h2>
-      <p class="case-p">Designers moved into Claude Code as their primary working environment, with Figma and Miro for visual exploration and collaboration. Rather than prescribe a single AI workflow, I gave designers ownership of different areas of exploration. We made the learning visible through regular sharing, peer collaboration, and experimentation. What began as individual curiosity became a shared practice.</p>
+      <p class="case-p">I didn't prescribe one AI workflow. Each designer owned a different area to explore, and we shared what we learned often enough that nobody had to figure it out alone. What started as individual curiosity turned into a shared practice. By the end, designers worked in Claude Code as their main environment, with Figma and Miro for visual exploration and collaboration.</p>
       <figure class="case-fig ai-fig">
         <img class="print" alt="Slide titled A folder of notes your agent reads, showing a four-step flow" src="assets/ai.jpg">
-        <figcaption class="type">Fig. 9 — An agent-readable vault</figcaption>
+        <figcaption class="type">Fig. 10 — An agent-readable vault</figcaption>
       </figure>
-      <p class="case-note">One concrete example: <span class="guess">a designer on the team</span> built an agent-readable "memory" of her own working notes and decisions, a folder her agent reads before it works, and shared it with the team as a reusable pattern, not a personal trick.</p>
+      <p class="case-note">A designer built and shared his way of working with Obsidian to create a <em>Design Brain</em>.</p>
     </div>
     <div class="shots2">
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a designer's working session in Claude Code: a prototype built straight from the brief.</p></div><figcaption class="type">Fig. 10 — Designing in code</figcaption></figure>
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a team show-and-tell or the shared library of patterns that came out of it.</p></div><figcaption class="type">Fig. 11 — Shared practice</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a designer's working session in Claude Code: a prototype built straight from the brief.</p></div><figcaption class="type">Fig. 11 — Designing in code</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a team show-and-tell or the shared library of patterns that came out of it.</p></div><figcaption class="type">Fig. 12 — Shared practice</figcaption></figure>
     </div>
   </section>
 
-  <section class="sec" id="d-hub" aria-label="Docker Hub, vision to redesign">
-    <div class="sec-head type"><span>Docker Hub, vision to redesign</span><span class="gray">Sheet 06</span></div>
+  <section class="sec" id="d-hub" aria-label="Docker Hub">
+    <div class="sec-head type"><span>Docker Hub</span><span class="gray">Sheet 06</span></div>
     <div class="grid12">
       <h2 class="case-h wide">The first major redesign of Docker Hub in more than five years.</h2>
-      <p class="case-p">Hub is one of Docker's most visible surfaces, and the redesign rethought it around discovery, comprehension, and how the broader Docker ecosystem comes together. It started with a reframe. Sean Brady, the Staff designer who owns Hub, spent three weeks recasting it: not a storage system people search when they already know what they want, but a marketplace where trust is the currency. My job was giving him the room to pursue that, backing the direction, and helping get it in front of the people who could move it.</p>
-      <div class="stand-in copy-in"><span class="type">Copy needed</span><p>A paragraph on the agentic platform Docker built: what it is, how Hub connects to it, and the design team's part in it.</p></div>
-      <p class="case-p"><span class="guess">Status: the vision set the direction for the redesign; the first phase, discovery and evaluation, shipped in 2025.</span></p>
+      <p class="case-p">Hub is one of Docker's most visible surfaces. It handles billions of downloads a month, yet it's rarely where anyone decides what to use. Engineers search Google, ask in Slack, and keep spreadsheets for their security audits, then come to Hub once they already know the name. Years of features layered on features had left an interface that read like a history of those decisions.</p>
+      <p class="case-p">It started with a reframe. I asked Sean Brady, the Staff designer who owns Hub, to step back and look at it as a whole: it wasn't working, and it wasn't modern. In three weeks he recast it, from a storage system with a search bar to a marketplace where trust is the currency. My job was giving him the room to pursue that, backing the direction, and getting it in front of the people who could move it.</p>
+      <p class="case-p">The defining call was to split Hub in two. One surface was trying to do two different jobs, and the moment that matters most, choosing what to trust and pay for, lived in the half Hub did worst.</p>
     </div>
     <div class="hub-split">
-      <div><h3>Marketplace</h3><p>Discovery and evaluation, where a platform engineer decides what to trust.</p><p class="persona">Patrick <span>picks.</span></p></div>
-      <div><h3>Console</h3><p>Management and policy, where a team governs what it already chose.</p><p class="persona">Sam <span>pays.</span></p></div>
+      <div><h3>Marketplace</h3><p>Discovery and evaluation. A platform engineer chooses which images become the company standard, and needs evidence that will hold up in an audit.</p><p class="persona">Patrick <span>picks.</span></p></div>
+      <div><h3>Console</h3><p>Management and policy. A dev manager governs what the team already chose, approves the spend, and answers when the audit comes.</p><p class="persona">Sam <span>pays.</span></p></div>
     </div>
     <div class="shots2">
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: Docker Hub before the redesign, an image or search page.</p></div><figcaption class="type">Fig. 12 — Hub, before</figcaption></figure>
-      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the redesigned page, plus one adoption or engagement metric to pair with it.</p></div><figcaption class="type">Fig. 13 — Hub, redesigned</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: Docker Hub before the redesign, an image or search page.</p></div><figcaption class="type">Fig. 13 — Hub, before</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the redesigned page, plus one adoption or engagement metric to pair with it.</p></div><figcaption class="type">Fig. 14 — Hub, redesigned</figcaption></figure>
     </div>
   </section>
 
-  <section class="sec" id="d-real" aria-label="Agents in the marketplace">
-    <div class="sec-head type"><span>Agents in the marketplace</span><span class="gray">Sheet 07</span></div>
+  <section class="sec" id="d-agentic" aria-label="Agentic platform">
+    <div class="sec-head type"><span>Agentic platform</span><span class="gray">Sheet 07</span></div>
     <div class="grid12">
-      <h2 class="case-h wide">A marketplace only matters if agents can use it, too.</h2>
-      <p class="case-p">The same trust question shows up when the buyer is software. So we prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets. This is the delegation, approvals and control work behind Docker's first generation of agentic products. <span class="guess">What's shown here is the research prototype, not a shipped flow.</span></p>
+      <div class="stand-in copy-in"><span class="type">Copy needed</span><p>A paragraph on the agentic platform Docker built: what it is, how Hub connects to it, and the design team's part in it. Moved here from the Hub sheet so you can decide whether it needs its own section.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="d-real" aria-label="New user types">
+    <div class="sec-head type"><span>New user types</span><span class="gray">Sheet 08</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">We have an entirely new set of users to support: agents.</h2>
+      <p class="case-p">When the buyer is an agent, the trust problem gets bigger. So we prototyped the riskiest version: an agent that finds, buys and applies what a team needs. The design work was making it easy for a person to set the limits and rules up front, so agents can work inside those bounds without someone approving every step. It's the delegation, approvals and control work behind Docker's first generation of agentic products. <span class="guess">What's shown here is an R&amp;D prototype, not a shipped flow.</span></p>
     </div>
     <div class="shots3">
-      <figure class="case-fig"><img class="print" alt="Research table: Agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="assets/v1.jpg"><figcaption class="type">Fig. 14 — Agents vs. Docker Hub</figcaption></figure>
-      <figure class="case-fig"><img class="print" alt="Prototype screen asking What are you building?" src="assets/v2.jpg"><figcaption class="type">Fig. 15 — Prototype entry</figcaption></figure>
-      <figure class="case-fig"><img class="print" alt="Prototype screen with an approval request" src="assets/v3.jpg"><figcaption class="type">Fig. 16 — Escalation</figcaption></figure>
+      <figure class="case-fig"><img class="print" alt="Research table: Agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="assets/v1.jpg"><figcaption class="type">Fig. 15 — Agents vs. Docker Hub</figcaption></figure>
+      <figure class="case-fig"><img class="print" alt="Prototype screen asking What are you building?" src="assets/v2.jpg"><figcaption class="type">Fig. 16 — Prototype entry</figcaption></figure>
+      <figure class="case-fig"><img class="print" alt="Prototype screen with an approval request" src="assets/v3.jpg"><figcaption class="type">Fig. 17 — Escalation</figcaption></figure>
     </div>
     <ol class="steps">
       <li><span class="type gray">01</span><h3>Sets budget &amp; permissions</h3><p>Patrick defines what the agent can spend and touch.</p></li>
@@ -936,9 +1031,10 @@ body.dark { --stamp: #f78fab; }
   </section>
 
   <section class="sec" id="d-reflect" aria-label="Looking back">
-    <div class="sec-head type"><span>Looking back</span><span class="gray">Sheet 08</span></div>
+    <div class="sec-head type"><span>Looking back</span><span class="gray">Sheet 09</span></div>
     <div class="grid12">
       <h2 class="case-h wide">What I'd keep, and what I'd do sooner.</h2>
+      <div class="stand-in copy-in"><span class="type">Note for Earl</span><p>Add your own content here: the lessons in your words. The three rows below are placeholders.</p></div>
     </div>
     <div class="tablewrap">
       <table class="stats lv-table">
@@ -952,11 +1048,10 @@ body.dark { --stamp: #f78fab; }
   </section>
 
   <section class="sec case-end" aria-label="Next">
-    <div class="sec-head type"><span>End of case D-01</span><span class="gray">Sheet 09</span></div>
+    <div class="sec-head type"><span>End of case D-01</span><span class="gray">Sheet 10</span></div>
     <div class="end-row">
-      <a class="end-link" href="#work">← Back to selected work</a>
-      <svg class="barcode extra" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true" data-code="DOCKERD01"></svg>
-      <a class="type next-link" href="#digitalocean">Next: DigitalOcean →</a>
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#digitalocean">Next: DigitalOcean →</a>
     </div>
   </section>
   </div>
@@ -989,8 +1084,8 @@ body.dark { --stamp: #f78fab; }
     <div class="tablewrap">
       <table class="stats lv-table">
         <tbody>
-          <tr><td>Challenge</td><td>DigitalOcean was growing from a single-developer tool into a broader public company, across five business units. The product and the design org both had to grow up at once.</td></tr>
-          <tr><td>Contribution</td><td>Led the redesign of account/team identity, billing, and roles &amp; permissions; grew the design team 8 → 16 with a new leadership layer; built the framework used to bring three acquired products into one experience.</td></tr>
+          <tr><td>Challenge</td><td>DigitalOcean was growing from a tool for individual developers into a public company with five business units. The product and the design org had to grow up at the same time.</td></tr>
+          <tr><td>Contribution</td><td>I led the redesign of account and team identity, billing, and roles and permissions. I grew the design team from 8 to 16 with a new leadership layer, and built the framework we used to bring three acquired products into one experience.</td></tr>
           <tr><td>Design system</td><td>A new design system that cut page-load time 75%, met WCAG AA, and improved screen-reader support.</td></tr>
         </tbody>
       </table>
@@ -1018,9 +1113,8 @@ body.dark { --stamp: #f78fab; }
   <section class="sec case-end" aria-label="Next">
     <div class="sec-head type"><span>End of case D-02</span><span class="gray">Sheet 03</span></div>
     <div class="end-row">
-      <a class="end-link" href="#work">← Back to selected work</a>
-      <svg class="barcode extra" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true" data-code="DIGITALOCEAND02"></svg>
-      <a class="type next-link" href="#facebook">Next: Facebook →</a>
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#facebook">Next: Facebook →</a>
     </div>
   </section>
   </div>
@@ -1032,7 +1126,7 @@ body.dark { --stamp: #f78fab; }
       <h1 class="lab-name case-name" data-smudge data-inkpush><span>Facebook</span></h1>
       <figure class="case-fig hero-fig">
         <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c3" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c3)" fill="#161514"><circle cx="155" cy="149" r="53"/><circle cx="315" cy="137" r="68"/><circle cx="234" cy="213" r="64"/><circle cx="214" cy="108" r="55"/><circle cx="236" cy="119" r="20"/><circle cx="279" cy="53" r="23"/><circle cx="336" cy="260" r="23"/><circle cx="371" cy="149" r="25"/><circle cx="168" cy="121" r="20"/><circle cx="373" cy="102" r="13"/><circle cx="53" cy="121" r="26"/><circle cx="170" cy="94" r="26"/><circle cx="58" cy="231" r="17"/><circle cx="88" cy="207" r="17"/><circle cx="149" cy="171" r="16"/><circle cx="188" cy="41" r="17"/></g></svg>
-        <img class="print" data-inkpush data-ink-r="0.34" alt="Grid of nine research participants photographed during sessions in India" src="assets/fb-research.jpg">
+        <span class="hero-frame"><img class="print" data-inkpush data-ink-r="0.34" alt="Grid of nine research participants photographed during sessions in India" src="assets/fb-research.jpg"></span>
         <figcaption class="type">Fig. 1 — Research participants in India</figcaption>
       </figure>
       <p class="case-thesis">Making <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c3" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c3)" fill="#f0507a"><circle cx="14" cy="30" r="15"/><circle cx="36" cy="32" r="16"/><circle cx="54" cy="31" r="20"/><circle cx="75" cy="34" r="15"/><circle cx="101" cy="33" r="15"/><circle cx="119" cy="30" r="16"/><circle cx="142" cy="34" r="19"/><circle cx="163" cy="34" r="16"/><circle cx="190" cy="34" r="18"/><circle cx="208" cy="33" r="19"/><circle cx="231" cy="30" r="16"/><circle cx="256" cy="33" r="17"/><circle cx="275" cy="31" r="16"/><circle cx="301" cy="32" r="15"/><circle cx="317" cy="33" r="15"/><circle cx="341" cy="32" r="19"/><circle cx="363" cy="30" r="20"/><circle cx="386" cy="34" r="15"/><circle cx="408" cy="30" r="19"/><circle cx="429" cy="34" r="17"/><circle cx="453" cy="31" r="20"/><circle cx="471" cy="30" r="20"/><circle cx="494" cy="32" r="15"/><circle cx="521" cy="31" r="15"/><circle cx="540" cy="32" r="18"/><circle cx="564" cy="32" r="16"/><circle cx="583" cy="32" r="16"/></g></svg>credibility visible.</span></p>
@@ -1054,7 +1148,7 @@ body.dark { --stamp: #f78fab; }
       <table class="stats lv-table">
         <tbody>
           <tr><td>Challenge</td><td>Designing for trust and misinformation on a feed of over a billion people, as "fake news" became a global crisis.</td></tr>
-          <tr><td>Contribution</td><td>Went to India myself rather than designing from a brief shaped by the US/EU team. Found people getting news through WhatsApp and Facebook groups, not links, and pushed for partnering with independent fact-checkers instead of building an internal "truth engine."</td></tr>
+          <tr><td>Contribution</td><td>I went to India myself instead of designing from a brief shaped by the US and EU teams. People there got their news through WhatsApp and Facebook groups more than links. I pushed for partnering with independent fact-checkers instead of building an internal "truth engine."</td></tr>
           <tr><td>Outcome</td><td>Shipped publisher logos, About This Publisher, and Trust Project indicators.</td></tr>
         </tbody>
       </table>
@@ -1094,9 +1188,8 @@ body.dark { --stamp: #f78fab; }
   <section class="sec case-end" aria-label="Next">
     <div class="sec-head type"><span>End of case D-03</span><span class="gray">Sheet 04</span></div>
     <div class="end-row">
-      <a class="end-link" href="#work">← Back to selected work</a>
-      <svg class="barcode extra" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true" data-code="FACEBOOKD03"></svg>
-      <a class="type next-link" href="#nokia-rebel">Next: Nokia REBEL →</a>
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#nokia-rebel">Next: Nokia REBEL →</a>
     </div>
   </section>
   </div>
@@ -1108,7 +1201,7 @@ body.dark { --stamp: #f78fab; }
       <h1 class="lab-name case-name" data-smudge data-inkpush><span>Nokia</span><span>REBEL</span></h1>
       <figure class="case-fig hero-fig">
         <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c4)" fill="#161514"><circle cx="109" cy="192" r="38"/><circle cx="187" cy="128" r="38"/><circle cx="85" cy="107" r="56"/><circle cx="97" cy="97" r="44"/><circle cx="305" cy="115" r="20"/><circle cx="193" cy="222" r="26"/><circle cx="72" cy="141" r="23"/><circle cx="270" cy="132" r="14"/><circle cx="266" cy="159" r="25"/><circle cx="63" cy="157" r="23"/><circle cx="303" cy="198" r="13"/><circle cx="246" cy="97" r="17"/><circle cx="284" cy="153" r="24"/><circle cx="165" cy="79" r="13"/><circle cx="329" cy="130" r="26"/><circle cx="60" cy="195" r="17"/></g></svg>
-        <img class="print" data-inkpush data-ink-r="0.34" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared adventure clips" src="assets/nokia.jpg">
+        <span class="hero-frame"><img class="print" data-inkpush data-ink-r="0.34" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared adventure clips" src="assets/nokia.jpg"></span>
         <figcaption class="type">Fig. 1 — Final web design</figcaption>
       </figure>
       <p class="case-thesis">Challenging the brief to find <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c4" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c4)" fill="#f0507a"><circle cx="9" cy="32" r="20"/><circle cx="37" cy="31" r="18"/><circle cx="55" cy="30" r="18"/><circle cx="79" cy="33" r="19"/><circle cx="97" cy="34" r="18"/><circle cx="123" cy="32" r="19"/><circle cx="147" cy="34" r="18"/><circle cx="166" cy="31" r="15"/><circle cx="191" cy="30" r="15"/><circle cx="210" cy="31" r="15"/><circle cx="230" cy="34" r="18"/><circle cx="252" cy="33" r="19"/><circle cx="277" cy="32" r="19"/><circle cx="296" cy="33" r="15"/><circle cx="317" cy="34" r="15"/><circle cx="340" cy="30" r="16"/><circle cx="363" cy="32" r="15"/><circle cx="387" cy="34" r="15"/><circle cx="411" cy="34" r="20"/><circle cx="432" cy="30" r="15"/><circle cx="455" cy="34" r="18"/><circle cx="477" cy="32" r="17"/><circle cx="497" cy="33" r="16"/><circle cx="516" cy="30" r="17"/><circle cx="537" cy="34" r="17"/><circle cx="561" cy="31" r="20"/><circle cx="585" cy="30" r="19"/></g></svg>the real problem.</span></p>
@@ -1129,10 +1222,10 @@ body.dark { --stamp: #f78fab; }
     <div class="tablewrap">
       <table class="stats lv-table">
         <tbody>
-          <tr><td>The fight</td><td>Pushed back, as sole designer on the project, against an imposed "mappiness" mandate from Nokia HERE's maps identity.</td></tr>
-          <tr><td>The insight</td><td>~99% of GoPro footage never got shared. The real problem was capture-to-share friction, not navigation.</td></tr>
+          <tr><td>The fight</td><td>As the only designer on the project, I pushed back on a "mappiness" mandate handed down from Nokia HERE's maps brand.</td></tr>
+          <tr><td>The insight</td><td>About 99% of GoPro footage never got shared. The real problem was how hard it was to get from capture to share, not navigation.</td></tr>
           <tr><td>The work</td><td>Quick capture → auto-upload → session mapping → shareable reels with music, assembled before Strava or Instagram Reels existed in this form.</td></tr>
-          <tr><td>Honest outcome</td><td>Never shipped. Wound down in a Nokia layoff right before launch. Craft validation only: Best of Behance, 56,229 views.</td></tr>
+          <tr><td>Honest outcome</td><td>It never shipped. The project was wound down in a Nokia layoff right before launch. The only validation was the craft: Best of Behance and 56,229 views.</td></tr>
         </tbody>
       </table>
     </div>
@@ -1167,9 +1260,8 @@ body.dark { --stamp: #f78fab; }
   <section class="sec case-end" aria-label="Next">
     <div class="sec-head type"><span>End of case D-04</span><span class="gray">Sheet 04</span></div>
     <div class="end-row">
-      <a class="end-link" href="#work">← Back to selected work</a>
-      <svg class="barcode extra" viewBox="0 0 320 34" preserveAspectRatio="none" aria-hidden="true" data-code="NOKIAREBELD04"></svg>
-      <a class="type next-link" href="#docker">Next: Docker →</a>
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#docker">Next: Docker →</a>
     </div>
   </section>
   </div>
@@ -1209,29 +1301,9 @@ body.dark { --stamp: #f78fab; }
   // total is the span of the career, 2010 to 2026, now that the sabbatical accounts for the long gap
   document.getElementById("stats-total").textContent = (B - A) + " yrs";
 
-  // barcode, generated from the name so it is stable
-  var svg = document.getElementById("barcode"), s = "EARLCARLSON20261111", x = 0, ns = "http://www.w3.org/2000/svg";
-  for (var i = 0; x < 316; i++) {
-    var c = s.charCodeAt(i % s.length) * (i + 3), w = 1 + (c % 4), gap = 1 + ((c >> 3) % 3);
-    var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", 0); r.setAttribute("width", w); r.setAttribute("height", 34); r.setAttribute("fill", "#161514");
-    svg.appendChild(r); x += w + gap;
-  }
 })();
 
 (function () {
-  // extra barcodes
-  var ns = "http://www.w3.org/2000/svg";
-  document.querySelectorAll(".barcode.extra").forEach(function (svg) {
-    var s = svg.getAttribute("data-code") || "EARLCARLSON", x = 0;
-    for (var i = 0; x < 316; i++) {
-      var c = s.charCodeAt(i % s.length) * (i + 3), w = 1 + (c % 4), gap = 1 + ((c >> 3) % 3);
-      var r = document.createElementNS(ns, "rect");
-      r.setAttribute("x", x); r.setAttribute("y", 0); r.setAttribute("width", w); r.setAttribute("height", 34); r.setAttribute("fill", "#161514");
-      svg.appendChild(r); x += w + gap;
-    }
-  });
-
   // one page, two views: the homepage and the Docker case study (#docker)
   // one page, several views: the homepage and one per case study (#docker, #digitalocean, #facebook, #nokia-rebel)
   var cases = ["docker", "digitalocean", "facebook", "nokia-rebel"], current = null;
@@ -1447,7 +1519,7 @@ body.dark { --stamp: #f78fab; }
       }, function () { current = next; if (location.hash.replace("#", "") !== h) route(); });
       return;
     }
-    theme(th);
+    theme(th); document.documentElement.classList.remove("pre-case");
     if (changed) {
       ["home"].concat(cases).forEach(function (n) { if (n !== next) view(n).hidden = true; });
       show(view(next));
@@ -1657,6 +1729,7 @@ body.dark { --stamp: #f78fab; }
     var L = null, t0 = 0, seen = false, running = false, raf = 0;
     function layout() {
       var W = root.clientWidth, cs = getComputedStyle(root), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+      boxes.forEach(function (b) { if (b.dataset.minw) b.style.minWidth = Math.round(+b.dataset.minw * (W - pl - pr)) + "px"; });
       var bh = boxes[0].offsetHeight, gap = Math.round(bh * .62), lane = bh + gap, top = pt + 22, inner = W - pl - pr;
       L = { W: W, lane: lane, right: W - pr, rows: [] };
       boxes.forEach(function (b, i) {
@@ -1687,9 +1760,11 @@ body.dark { --stamp: #f78fab; }
     var xs = [];
     function curve(e, xa, xb) {
       var A = L.rows[e.a], B = L.rows[e.b];
-      var p0x = xa + A.w * .62, p0y = A.y + A.h, p3x = xb + Math.min(26, B.w * .2), p3y = B.y, dy = p3y - p0y;
+      var p3x = xb + Math.min(26, B.w * .2), p3y = B.y, p0x = Math.max(xa + 24, Math.min(xa + A.w * .62, p3x - 70)), p0y = A.y + A.h, dy = p3y - p0y;
       // the line stops short of the box; a filled head closes the gap, pointing along the curve's end tangent (straight down)
-      return { d: "M" + p0x + " " + p0y + "C" + p0x + " " + (p0y + dy * .55) + " " + p3x + " " + (p3y - dy * .55) + " " + p3x + " " + (p3y - 8), tx: p3x, ty: p3y };
+      // the horizontal travel happens high up; the last stretch is a straight drop into the head
+      var sy = p3y - Math.min(18, dy * .3);
+      return { d: "M" + p0x + " " + p0y + "C" + p0x + " " + (p0y + (sy - p0y) * .7) + " " + p3x + " " + (p0y + (sy - p0y) * .3) + " " + p3x + " " + sy + "L" + p3x + " " + (p3y - 9), tx: p3x, ty: p3y };
     }
     function frame(now) {
       if (!root.offsetWidth) return;
@@ -1700,7 +1775,6 @@ body.dark { --stamp: #f78fab; }
         var c = curve(e, xs[e.a], xs[e.b]), p, head = 0;
         e.path.setAttribute("d", c.d);
         if (noMotion) p = 1;
-        else if (e.hot >= 0) { p = Math.min(1, (now - e.hot) / 700); if (p >= 1) e.hot = -1; }
         else {
           var u = t - e.start; p = Math.max(0, Math.min(1, u / .9)); p = p * p * (3 - 2 * p);
           }
@@ -1711,12 +1785,6 @@ body.dark { --stamp: #f78fab; }
       });
       if (running && !noMotion) raf = requestAnimationFrame(frame);
     }
-    boxes.forEach(function (b, i) {
-      b.addEventListener("mouseenter", function () {
-        edges.forEach(function (e) { var on = e.a === i || e.b === i; e.path.classList.toggle("hot", on); if (on && seen) e.hot = performance.now(); });
-      });
-      b.addEventListener("mouseleave", function () { edges.forEach(function (e) { e.path.classList.remove("hot"); }); });
-    });
     new IntersectionObserver(function (en) {
       var vis = en[0].isIntersecting;
       if (vis) L = null;
@@ -1727,6 +1795,98 @@ body.dark { --stamp: #f78fab; }
     window.addEventListener("resize", function () { L = null; requestAnimationFrame(frame); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; frame(performance.now()); });
     frame(performance.now());
+  });
+
+  // fig. 3 spoke diagram: Docker in the middle, product areas on rails around it. Rails grow out when it scrolls in,
+  // each area appears as its rail reaches it, then the areas drift gently along their spokes.
+  document.querySelectorAll("[data-spider]").forEach(function (root) {
+    var NS = "http://www.w3.org/2000/svg", svg = root.querySelector(".rails-svg"), hub = root.querySelector(".spider-hub"), nodes = [].slice.call(root.querySelectorAll(".spider-node"));
+    var L = null, t0 = 0, seen = false, running = false, raf = 0, n = nodes.length;
+    function layout() {
+      var W = root.clientWidth, H = Math.round(Math.max(W * (W < 520 ? 1.2 : 1.08), 380));
+      root.style.height = H + "px";
+      var hw = hub.offsetWidth, hh = hub.offsetHeight, cx = W / 2, cy = H / 2;
+      hub.style.left = (cx - hw / 2) + "px"; hub.style.top = (cy - hh / 2) + "px";
+      L = { W: W, H: H, cx: cx, cy: cy, n: nodes.map(function (el, k) {
+        var w = el.offsetWidth, h = el.offsetHeight, a = -Math.PI / 2 + k * 2 * Math.PI / n;
+        var rx = W / 2 - w / 2 - 14, ry = H / 2 - h / 2 - 14;
+        return { el: el, w: w, h: h, a: a, bx: cx + Math.cos(a) * rx, by: cy + Math.sin(a) * ry, per: 6100 + k * 710, ph: k * 2.3 };
+      }) };
+      // push overlapping labels apart (and off the hub), then keep them inside the frame
+      var all = L.n.concat([{ w: hw, h: hh, bx: cx, by: cy, fixed: true }]), G = 10;
+      for (var it = 0; it < 60; it++) {
+        for (var i = 0; i < all.length; i++) for (var j = i + 1; j < all.length; j++) {
+          var A = all[i], B = all[j], ox = (A.w + B.w) / 2 + G - Math.abs(A.bx - B.bx), oy = (A.h + B.h) / 2 + G - Math.abs(A.by - B.by);
+          if (ox <= 0 || oy <= 0) continue;
+          var sa = A.fixed ? 0 : B.fixed ? 1 : .5, sb = 1 - sa;
+          if (ox < oy) { var dx = (A.bx < B.bx ? -1 : 1) * ox; A.bx += dx * sa; B.bx -= dx * sb; }
+          else { var dy = (A.by < B.by ? -1 : 1) * oy; A.by += dy * sa; B.by -= dy * sb; }
+        }
+        L.n.forEach(function (o) { o.bx = Math.max(o.w / 2 + 8, Math.min(W - o.w / 2 - 8, o.bx)); o.by = Math.max(o.h / 2 + 8, Math.min(H - o.h / 2 - 8, o.by)); });
+      }
+    }
+    function railD(len, k, p) {
+      // a 12px rail along +x from 0 to len*p, with technical-drawing segments seeded per spoke
+      var e = len * p, d = "M0 -6H" + e + "M0 6H" + e + (p >= 1 ? "M" + e + " -6V6" : "");
+      for (var j = 0; j < 4; j++) {
+        var f = .22 + rnd(k * 7 + j, 41) * .5, sx = f * len, sw = 12 + rnd(k * 7 + j, 42) * 26, kind = Math.floor(rnd(k * 7 + j, 43) * 3);
+        if (sx + sw > e) continue;
+        if (kind === 0) for (var u = 0; u < sw; u += 3) d += "M" + (sx + u) + " -6v12";
+        else if (kind === 1) for (var u2 = 0; u2 < sw; u2 += 4) d += "M" + (sx + u2) + " 6l6 -12";
+        else d += "M" + sx + " -6h10v12h-10zM" + sx + " -6l10 12M" + (sx + 10) + " -6l-10 12";
+      }
+      return d;
+    }
+    var paths = nodes.map(function () { var p = document.createElementNS(NS, "path"); p.setAttribute("class", "rail"); svg.appendChild(p); return p; });
+    function frame(now) {
+      if (!root.offsetWidth) return;
+      if (!L || L.W !== root.clientWidth) layout();
+      var t = (now - t0) / 1000;
+      L.n.forEach(function (o, k) {
+        var p = noMotion ? 1 : Math.max(0, Math.min(1, (t - k * .14) / .7)); p = p * p * (3 - 2 * p);
+        var drift = noMotion ? 0 : Math.sin(now / o.per * 6.283 + o.ph) * .025;
+        var x = L.cx + (o.bx - L.cx) * (1 + drift), y = L.cy + (o.by - L.cy) * (1 + drift);
+        o.el.style.left = (x - o.w / 2) + "px"; o.el.style.top = (y - o.h / 2) + "px";
+        o.el.classList.toggle("on", p > .92);
+        var dx = x - L.cx, dy = y - L.cy, len = Math.sqrt(dx * dx + dy * dy);
+        paths[k].setAttribute("d", railD(len, k, p));
+        paths[k].setAttribute("transform", "translate(" + L.cx + " " + L.cy + ") rotate(" + (Math.atan2(dy, dx) * 180 / Math.PI) + ")");
+      });
+      if (running && !noMotion) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis) L = null;
+      if (vis && !seen) { seen = true; t0 = performance.now(); }
+      running = vis;
+      if (running) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    }, { threshold: .25 }).observe(root);
+    window.addEventListener("resize", function () { L = null; requestAnimationFrame(frame); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; frame(performance.now()); });
+  });
+
+  // fig. 7 define once, propagate everywhere: a policy is approved, the change travels down the wire,
+  // and the fleet of machines picks it up one by one while the count climbs. Plays once, when it scrolls in.
+  document.querySelectorAll("[data-gov]").forEach(function (fig) {
+    var gov = fig.querySelector(".gov"), grid = fig.querySelector(".gov-grid"), count = fig.querySelector(".gov-count b"), TOTAL = 1280, cells = [];
+    for (var i = 0; i < 64; i++) { var c = document.createElement("i"); grid.appendChild(c); cells.push(c); }
+    var order = cells.map(function (c, i) { return i; }).sort(function (a, b) { return rnd(a, 51) - rnd(b, 51); });
+    function done() { gov.classList.add("ok"); cells.forEach(function (c) { c.classList.add("on"); }); count.textContent = TOTAL.toLocaleString("en-US"); }
+    function play() {
+      if (noMotion) return done();
+      setTimeout(function () { gov.classList.add("ok"); }, 900);
+      setTimeout(function () { gov.classList.add("send"); }, 1500);
+      var F0 = 2250, STEP = 38;
+      order.forEach(function (ci, k) { setTimeout(function () { cells[ci].classList.add("on"); }, F0 + k * STEP); });
+      var dur = order.length * STEP + 300, start = performance.now() + F0;
+      (function tick(now) {
+        var t = Math.max(0, Math.min(1, (now - start) / dur));
+        count.textContent = Math.round((1 - Math.pow(1 - t, 2)) * TOTAL).toLocaleString("en-US");
+        if (t < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .35 });
+    io.observe(gov);
   });
 })();
 </script>
