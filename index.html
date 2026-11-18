@@ -537,9 +537,52 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   .end-row { display: flex; }
   #career .tablewrap { margin-inline: 0; }
 }
+
+/* v0.21: case headers like the home header (ink blob, framed image, ink push), pink band on the theses */
+.hero-fig .blob { position: absolute; width: 95%; left: -42%; top: -24%; z-index: 0; pointer-events: none; }
+.hero-fig > img.print, .hero-fig > .stand-in { position: relative; z-index: 1; border: 10px solid var(--panel); }
+.hero-fig > img.print, .case-fig.hero-fig:hover > img.print { filter: grayscale(1) contrast(1.35) brightness(1.08); mix-blend-mode: normal; transition: none; }
+.hero-fig > .stand-in { background: var(--paper-2); }
+.hero-fig figcaption { position: relative; z-index: 1; }
+.case-thesis .mk-ink { white-space: nowrap; }
+.case-thesis .pinkblob { height: .3em; bottom: -0.02em; }
+@media (max-width: 820px) {
+  .hero-fig .blob { width: 80%; left: -12%; top: -18%; }
+}
+
+/* v0.22: case studies are dark: the panel colour as the page, paper where the ink was. The ink transition between views */
+body.dark { --paper: #262523; --paper-2: #31302d; --ink: #e8e6de; --gray: #a3a097; --panel: #e8e6de; --panel-fg: #262523; --grid: rgba(232, 230, 222, 0.05); }
+body.dark::after { mix-blend-mode: screen; opacity: .1; }
+.blob g { fill: var(--ink); }
+.barcode rect { fill: var(--ink); }
+body.dark .stats td, body.dark .lv-table tr { border-bottom-color: rgba(232, 230, 222, .22); }
+body.dark .stats .track { background-image: repeating-linear-gradient(to right, rgba(232, 230, 222, .2) 0 1px, transparent 1px 6.25%); }
+body.dark .case-fig img.print { mix-blend-mode: normal; }
+body.dark .stand-in { background-image: linear-gradient(to top right, transparent calc(50% - .5px), rgba(232,230,222,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), rgba(232,230,222,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.ink-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 49; pointer-events: none; display: none; }
 </style>
 
-<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<style>[hidden]{display:none!important}img{max-width:100%}/* v0.23 */
+.pinkblob g { fill: var(--stamp); }
+body.dark { --stamp: #f78fab; }
+/* v0.24 rails diagram (Docker fig. 2) */
+.arc.rails { display: block; position: relative; padding: clamp(20px, 3vw, 40px) clamp(16px, 2.5vw, 32px); }
+.rails-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--ink); pointer-events: none; }
+.rails-svg .rail { fill: none; stroke: currentColor; stroke-width: 1; }
+.rails-svg .seg-solid { fill: currentColor; }
+.rails-svg .edge { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 1 1; }
+.rails-svg .tip { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.rails-svg .edge.hot { stroke-width: 2.25; }
+.rail-box { position: absolute; top: 0; left: 0; z-index: 1; white-space: nowrap; font-family: var(--font-sans); font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); cursor: pointer; display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1.5px solid var(--ink);
+  background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); background-size: 3px 3px; will-change: transform; }
+.rail-box:hover { background: var(--ink); color: var(--paper); }
+.rail-box:hover .gray { color: var(--paper); }
+.rail-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.rail-phase { position: absolute; top: 0; left: 0; z-index: 1; background: var(--paper-2); padding: 0 0 0 4px; white-space: nowrap; }
+@media (max-width: 640px) { .rail-box { font-size: 16px; padding: 9px 11px; gap: 9px; } }
+/* v0.25 hidden for now, not deleted: the case pages' meta strip and Docker's 01-08 contents */
+.case-hero .lab-meta, .case-hero .contents { display: none; }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -564,6 +607,7 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
 </svg>
 
 <div class="page" id="top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wavebleed" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="wv"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="wv" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.7" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="1.7" intercept="-0.15"/></feComponentTransfer></filter><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.9" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.64" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter></svg>
 
   <header class="typed type">
     <div class="a">
@@ -582,7 +626,7 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <div id="view-home" class="view">
   <section class="lab" aria-label="Earl Carlson, product design leader">
     <div class="lab-grid">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wavebleed" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="wv"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="wv" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.7" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="1.7" intercept="-0.15"/></feComponentTransfer></filter><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.9" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.64" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter></svg><h1 class="lab-name bleed" aria-label="Earl Carlson" data-smudge data-inkpush><span>Earl</span><span>Carl<i class="er er1">s</i><i class="er er2">o</i><i class="er er3">n</i></span></h1>
+      <h1 class="lab-name bleed" aria-label="Earl Carlson" data-smudge data-inkpush><span>Earl</span><span>Carl<i class="er er1">s</i><i class="er er2">o</i><i class="er er3">n</i></span></h1>
       <figure class="lab-fig">
         <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true">
           <defs><filter id="goo" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs>
@@ -693,7 +737,7 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <section class="sec close" id="hello" aria-label="Contact">
     <div class="sec-head type"><span>Contact</span><span class="gray">Sheet 05</span></div>
     <h2 class="bleed" aria-label="Say hello" data-smudge>(SAY <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink)" fill="#f0507a"><circle cx="12" cy="31" r="16"/><circle cx="34" cy="33" r="18"/><circle cx="56" cy="32" r="20"/><circle cx="78" cy="31" r="17"/><circle cx="100" cy="33" r="19"/><circle cx="122" cy="32" r="16"/><circle cx="144" cy="31" r="18"/><circle cx="166" cy="33" r="20"/><circle cx="188" cy="32" r="17"/><circle cx="210" cy="31" r="19"/><circle cx="232" cy="33" r="16"/><circle cx="254" cy="32" r="18"/><circle cx="276" cy="31" r="20"/><circle cx="298" cy="33" r="17"/><circle cx="320" cy="32" r="19"/><circle cx="342" cy="31" r="16"/><circle cx="364" cy="33" r="18"/><circle cx="386" cy="32" r="20"/><circle cx="408" cy="31" r="17"/><circle cx="430" cy="33" r="19"/><circle cx="452" cy="32" r="16"/><circle cx="474" cy="31" r="18"/><circle cx="496" cy="33" r="20"/><circle cx="518" cy="32" r="17"/><circle cx="540" cy="31" r="19"/><circle cx="562" cy="33" r="16"/><circle cx="584" cy="32" r="18"/></g></svg>HELLO</span>)</h2>
-    <p class="type contact-line"><a href="mailto:hi@earlc.com">hi@earlc.com</a> · <a href="https://earlc.com">earlc.com</a> · <a href="resume.html">Resume</a></p>
+    <p class="type contact-line"><a href="mailto:hi@earlc.com">hi@earlc.com</a> · <a href="resume.html">Resume</a></p>
   </section>
 
   </div>
@@ -702,12 +746,13 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <section class="lab case-hero" aria-label="Docker case study">
     <a class="type back" href="#work">← Selected work</a>
     <div class="lab-grid">
-      <h1 class="lab-name case-name"><span>Docker</span></h1>
+      <h1 class="lab-name case-name" data-smudge data-inkpush><span>Docker</span></h1>
       <figure class="case-fig hero-fig">
-        <img class="print" alt="Collage of Docker Desktop, logs and Compose app screens" src="assets/collage.jpg">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c1" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c1)" fill="#161514"><circle cx="235" cy="128" r="61"/><circle cx="94" cy="108" r="42"/><circle cx="257" cy="104" r="68"/><circle cx="179" cy="99" r="41"/><circle cx="247" cy="147" r="13"/><circle cx="148" cy="63" r="20"/><circle cx="242" cy="55" r="25"/><circle cx="314" cy="71" r="15"/><circle cx="347" cy="200" r="21"/><circle cx="56" cy="187" r="21"/><circle cx="228" cy="52" r="15"/><circle cx="48" cy="182" r="25"/><circle cx="93" cy="114" r="18"/><circle cx="98" cy="178" r="13"/><circle cx="317" cy="118" r="20"/><circle cx="374" cy="86" r="13"/></g></svg>
+        <img class="print" data-inkpush data-ink-r="0.34" alt="Collage of Docker Desktop, logs and Compose app screens" src="assets/collage.jpg">
         <figcaption class="type">Fig. 1 — Docker product surfaces, 2024–26</figcaption>
       </figure>
-      <p class="case-thesis">Set the foundation and <span class="mk">build what's next.</span></p>
+      <p class="case-thesis">Setting the foundation and <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c1" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c1)" fill="#f0507a"><circle cx="12" cy="34" r="19"/><circle cx="31" cy="31" r="17"/><circle cx="58" cy="31" r="16"/><circle cx="81" cy="32" r="17"/><circle cx="102" cy="33" r="15"/><circle cx="123" cy="31" r="15"/><circle cx="146" cy="31" r="19"/><circle cx="168" cy="33" r="15"/><circle cx="186" cy="34" r="17"/><circle cx="207" cy="32" r="17"/><circle cx="230" cy="34" r="20"/><circle cx="257" cy="34" r="15"/><circle cx="276" cy="30" r="17"/><circle cx="300" cy="32" r="16"/><circle cx="322" cy="31" r="17"/><circle cx="340" cy="34" r="17"/><circle cx="366" cy="32" r="18"/><circle cx="389" cy="31" r="19"/><circle cx="406" cy="33" r="18"/><circle cx="431" cy="30" r="16"/><circle cx="453" cy="31" r="19"/><circle cx="477" cy="34" r="15"/><circle cx="493" cy="33" r="19"/><circle cx="517" cy="30" r="16"/><circle cx="543" cy="31" r="18"/><circle cx="562" cy="30" r="18"/><circle cx="586" cy="32" r="19"/></g></svg>building what's next.</span></p>
       <div class="lab-meta type">
         <div><span class="gray">Case no.</span><b>D-01</b></div>
         <div><span class="gray">Role</span><b>Senior Product Design Manager</b></div>
@@ -730,8 +775,8 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <section class="sec" id="d-brief" aria-label="The brief">
     <div class="sec-head type"><span>The brief</span><span class="gray">Sheet 01</span></div>
     <div class="grid12">
-      <h2 class="case-h wide">I stepped in to lead Docker's design org for six months while its head of design was on leave.</h2>
-      <p class="case-p">Docker was changing shape. It was moving from a tool developers download to a platform companies pay for, and more and more, one where software agents act on a team's behalf. Design covered Hub, Desktop, accounts, billing and AI, all built on a theme held together by overrides. The team was senior and capable. It needed clear direction, clear ownership and room to do its best work.</p>
+      <h2 class="case-h wide">I helped lead Docker's design org through its transformation into an AI platform.</h2>
+      <p class="case-p">Docker was changing shape. It was moving from a developer tool to an AI platform companies relied on, and the product ran on a theme held together by overrides and custom code. I stepped in to lead the design org for six months while its head of design was on leave, and led the team through that change. The team was senior and capable. It needed clear direction, clear ownership and room to do its best work.</p>
     </div>
     <div class="tablewrap">
       <table class="stats lv-table">
@@ -740,25 +785,21 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
           <tr><td>Team</td><td>12 people: 10 product designers, 8 of them Staff-level, and 2 design-system engineers.</td></tr>
           <tr><td>Scope</td><td>Docker Hub, Docker Desktop, accounts, billing, AI and agentic products, and the design system.</td></tr>
           <tr><td>Partners</td><td>Product and engineering leadership across every department, on executive planning and prioritization.</td></tr>
-          <tr><td>Outcomes</td><td>$13.6M net-new ARR across revenue and retention work. The first major Docker Hub redesign in 5+ years. A design-system reset with 76% fewer theme overrides.</td></tr>
+          <tr><td>Outcomes</td><td>$13.6M net-new ARR across revenue and retention work. The first major Docker Hub redesign in 5+ years. A design-system reset with 76% fewer theme overrides. The whole team moved to working with AI tooling.</td></tr>
         </tbody>
       </table>
     </div>
     <figure class="case-fig arc-fig">
-      <div class="arc">
-        <span class="type arc-tag">Stand-in</span>
-        <div class="arc-col"><span class="type gray">Foundation</span>
-          <button type="button" data-go="d-core"><span class="type gray">01</span>Stabilize the core</button>
-          <button type="button" data-go="d-billing"><span class="type gray">02</span>Accounts, billing &amp; AI governance</button></div>
-        <div class="arc-to type" aria-hidden="true">→</div>
-        <div class="arc-col"><span class="type gray">Moving forward</span>
-          <button type="button" data-go="d-ai"><span class="type gray">03</span>An AI-native design team</button>
-          <button type="button" data-go="d-hub"><span class="type gray">04</span>Docker Hub and the agentic platform</button></div>
-        <div class="arc-to type" aria-hidden="true">→</div>
-        <div class="arc-col"><span class="type gray">Looking forward</span>
-          <button type="button" data-go="d-real"><span class="type gray">05</span>Agents as a new kind of user, with the marketplace as their starting point</button></div>
+      <div class="arc rails" data-rails>
+        <svg class="rails-svg" aria-hidden="true"></svg>
+        <button type="button" class="rail-box" data-go="d-core" data-x="0" data-phase="Foundation"><span class="type gray">01</span>Stabilize</button>
+        <button type="button" class="rail-box" data-go="d-billing" data-x=".13"><span class="type gray">02</span>AI governance</button>
+        <button type="button" class="rail-box" data-go="d-ai" data-x=".38" data-phase="Moving forward"><span class="type gray">03</span>AI-native design</button>
+        <button type="button" class="rail-box" data-go="d-hub" data-x=".53"><span class="type gray">04</span>Docker Hub</button>
+        <button type="button" class="rail-box" data-go="d-hub" data-x=".8" data-phase="Looking forward"><span class="type gray">05</span>Agentic platform</button>
+        <button type="button" class="rail-box" data-go="d-real" data-x="1"><span class="type gray">06</span>New users</button>
       </div>
-      <figcaption class="type">Fig. 2 — How the work builds: two foundations, then what they made possible</figcaption>
+      <figcaption class="type">Fig. 2 — Leading the org</figcaption>
     </figure>
   </section>
 
@@ -767,13 +808,13 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
     <div class="grid12 case-split">
       <div class="case-text">
         <h2 class="case-h">I put the people closest to the work in charge of quality and decisions.</h2>
-        <p class="case-p">With eight Staff designers, the fastest way to raise the bar was not to review harder; it was to give them broader product responsibility and keep everyone pointed at the same priorities. <span class="guess">I set direction with product and engineering leadership, made the trade-offs visible, and got out of the way of the decisions that belonged to the team.</span></p>
+        <p class="case-p">With eight Staff designers, the fastest way to raise the bar was not to review harder; it was to give them broader product responsibility and keep everyone pointed at the same priorities. <span class="guess">I set direction with product and engineering leadership, made the trade-offs visible, and pushed each Staff designer to own the calls in their area.</span></p>
         <div class="tablewrap">
           <table class="stats lv-table">
             <tbody>
               <tr><td>Set</td><td>Direction, in executive planning with product and engineering leadership, so design priorities were the company's priorities.</td></tr>
               <tr><td>Clarified</td><td>Who owns what: each Staff designer owns a product area end to end; the system team owns tokens, components and primitives.</td></tr>
-              <tr><td>Shifted</td><td>Ownership to senior ICs, with broader product responsibility. I also rebalanced who worked on what, based on each person's interests and strengths. Shared priorities and a shared quality bar kept everyone aligned.</td></tr>
+              <tr><td>Shifted</td><td>Ownership to Staff designers, stretching each one with broader product responsibility. I also rebalanced who worked on what, based on each person's interests and strengths. Shared priorities and a shared quality bar kept everyone aligned.</td></tr>
               <tr><td>Kept</td><td><span class="guess">A weekly critique and a shared roadmap view, so twelve people working on six surfaces still read as one team.</span></td></tr>
             </tbody>
           </table>
@@ -924,12 +965,13 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <section class="lab case-hero" aria-label="DigitalOcean case study">
     <a class="type back" href="#work">← Selected work</a>
     <div class="lab-grid">
-      <h1 class="lab-name case-name long"><span>Digital</span><span>Ocean</span></h1>
+      <h1 class="lab-name case-name long" data-smudge data-inkpush><span>Digital</span><span>Ocean</span></h1>
       <figure class="case-fig hero-fig">
-        <div class="stand-in"><span class="type">Stand-in</span><p>Needed: a real DigitalOcean account/team settings screen, or the design-system documentation site, circa 2019–2022.</p></div>
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c2" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c2)" fill="#161514"><circle cx="147" cy="156" r="42"/><circle cx="237" cy="133" r="37"/><circle cx="280" cy="194" r="40"/><circle cx="122" cy="122" r="56"/><circle cx="267" cy="188" r="19"/><circle cx="235" cy="93" r="15"/><circle cx="187" cy="200" r="26"/><circle cx="373" cy="125" r="17"/><circle cx="243" cy="63" r="22"/><circle cx="290" cy="246" r="25"/><circle cx="276" cy="143" r="13"/><circle cx="130" cy="186" r="15"/><circle cx="42" cy="91" r="13"/><circle cx="67" cy="88" r="16"/><circle cx="170" cy="118" r="23"/><circle cx="156" cy="81" r="21"/></g></svg>
+        <div class="stand-in" data-inkpush data-ink-r="0.34"><span class="type">Stand-in</span><p>Needed: a real DigitalOcean account/team settings screen, or the design-system documentation site, circa 2019–2022.</p></div>
         <figcaption class="type">Fig. 1 — Image to come</figcaption>
       </figure>
-      <p class="case-thesis">Raising the standard <span class="mk">as the company scaled.</span></p>
+      <p class="case-thesis">Raising the standard <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c2" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c2)" fill="#f0507a"><circle cx="12" cy="32" r="16"/><circle cx="32" cy="33" r="19"/><circle cx="58" cy="32" r="19"/><circle cx="77" cy="33" r="20"/><circle cx="103" cy="34" r="15"/><circle cx="125" cy="31" r="20"/><circle cx="147" cy="30" r="18"/><circle cx="164" cy="31" r="20"/><circle cx="187" cy="31" r="17"/><circle cx="212" cy="34" r="19"/><circle cx="229" cy="30" r="19"/><circle cx="251" cy="33" r="17"/><circle cx="279" cy="31" r="15"/><circle cx="300" cy="32" r="20"/><circle cx="320" cy="31" r="19"/><circle cx="344" cy="30" r="15"/><circle cx="361" cy="31" r="20"/><circle cx="384" cy="30" r="17"/><circle cx="407" cy="31" r="19"/><circle cx="427" cy="34" r="19"/><circle cx="450" cy="33" r="15"/><circle cx="473" cy="33" r="16"/><circle cx="493" cy="30" r="18"/><circle cx="515" cy="33" r="18"/><circle cx="538" cy="30" r="15"/><circle cx="560" cy="30" r="18"/><circle cx="586" cy="33" r="18"/></g></svg>as the company scaled.</span></p>
       <div class="lab-meta type">
         <div><span class="gray">Case no.</span><b>D-02</b></div>
         <div><span class="gray">Role</span><b>Senior Product Design Manager</b></div>
@@ -987,12 +1029,13 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <section class="lab case-hero" aria-label="Facebook case study">
     <a class="type back" href="#work">← Selected work</a>
     <div class="lab-grid">
-      <h1 class="lab-name case-name"><span>Facebook</span></h1>
+      <h1 class="lab-name case-name" data-smudge data-inkpush><span>Facebook</span></h1>
       <figure class="case-fig hero-fig">
-        <img class="print" alt="Grid of nine research participants photographed during sessions in India" src="assets/fb-research.jpg">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c3" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c3)" fill="#161514"><circle cx="155" cy="149" r="53"/><circle cx="315" cy="137" r="68"/><circle cx="234" cy="213" r="64"/><circle cx="214" cy="108" r="55"/><circle cx="236" cy="119" r="20"/><circle cx="279" cy="53" r="23"/><circle cx="336" cy="260" r="23"/><circle cx="371" cy="149" r="25"/><circle cx="168" cy="121" r="20"/><circle cx="373" cy="102" r="13"/><circle cx="53" cy="121" r="26"/><circle cx="170" cy="94" r="26"/><circle cx="58" cy="231" r="17"/><circle cx="88" cy="207" r="17"/><circle cx="149" cy="171" r="16"/><circle cx="188" cy="41" r="17"/></g></svg>
+        <img class="print" data-inkpush data-ink-r="0.34" alt="Grid of nine research participants photographed during sessions in India" src="assets/fb-research.jpg">
         <figcaption class="type">Fig. 1 — Research participants in India</figcaption>
       </figure>
-      <p class="case-thesis">Making <span class="mk">credibility visible.</span></p>
+      <p class="case-thesis">Making <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c3" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c3)" fill="#f0507a"><circle cx="14" cy="30" r="15"/><circle cx="36" cy="32" r="16"/><circle cx="54" cy="31" r="20"/><circle cx="75" cy="34" r="15"/><circle cx="101" cy="33" r="15"/><circle cx="119" cy="30" r="16"/><circle cx="142" cy="34" r="19"/><circle cx="163" cy="34" r="16"/><circle cx="190" cy="34" r="18"/><circle cx="208" cy="33" r="19"/><circle cx="231" cy="30" r="16"/><circle cx="256" cy="33" r="17"/><circle cx="275" cy="31" r="16"/><circle cx="301" cy="32" r="15"/><circle cx="317" cy="33" r="15"/><circle cx="341" cy="32" r="19"/><circle cx="363" cy="30" r="20"/><circle cx="386" cy="34" r="15"/><circle cx="408" cy="30" r="19"/><circle cx="429" cy="34" r="17"/><circle cx="453" cy="31" r="20"/><circle cx="471" cy="30" r="20"/><circle cx="494" cy="32" r="15"/><circle cx="521" cy="31" r="15"/><circle cx="540" cy="32" r="18"/><circle cx="564" cy="32" r="16"/><circle cx="583" cy="32" r="16"/></g></svg>credibility visible.</span></p>
       <div class="lab-meta type">
         <div><span class="gray">Case no.</span><b>D-03</b></div>
         <div><span class="gray">Area</span><b>News credibility</b></div>
@@ -1062,12 +1105,13 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   <section class="lab case-hero" aria-label="Nokia REBEL case study">
     <a class="type back" href="#work">← Selected work</a>
     <div class="lab-grid">
-      <h1 class="lab-name case-name"><span>Nokia</span><span>REBEL</span></h1>
+      <h1 class="lab-name case-name" data-smudge data-inkpush><span>Nokia</span><span>REBEL</span></h1>
       <figure class="case-fig hero-fig">
-        <img class="print" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared adventure clips" src="assets/nokia.jpg">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c4" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c4)" fill="#161514"><circle cx="109" cy="192" r="38"/><circle cx="187" cy="128" r="38"/><circle cx="85" cy="107" r="56"/><circle cx="97" cy="97" r="44"/><circle cx="305" cy="115" r="20"/><circle cx="193" cy="222" r="26"/><circle cx="72" cy="141" r="23"/><circle cx="270" cy="132" r="14"/><circle cx="266" cy="159" r="25"/><circle cx="63" cy="157" r="23"/><circle cx="303" cy="198" r="13"/><circle cx="246" cy="97" r="17"/><circle cx="284" cy="153" r="24"/><circle cx="165" cy="79" r="13"/><circle cx="329" cy="130" r="26"/><circle cx="60" cy="195" r="17"/></g></svg>
+        <img class="print" data-inkpush data-ink-r="0.34" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared adventure clips" src="assets/nokia.jpg">
         <figcaption class="type">Fig. 1 — Final web design</figcaption>
       </figure>
-      <p class="case-thesis">Challenging the brief to find <span class="mk">the real problem.</span></p>
+      <p class="case-thesis">Challenging the brief to find <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c4" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c4)" fill="#f0507a"><circle cx="9" cy="32" r="20"/><circle cx="37" cy="31" r="18"/><circle cx="55" cy="30" r="18"/><circle cx="79" cy="33" r="19"/><circle cx="97" cy="34" r="18"/><circle cx="123" cy="32" r="19"/><circle cx="147" cy="34" r="18"/><circle cx="166" cy="31" r="15"/><circle cx="191" cy="30" r="15"/><circle cx="210" cy="31" r="15"/><circle cx="230" cy="34" r="18"/><circle cx="252" cy="33" r="19"/><circle cx="277" cy="32" r="19"/><circle cx="296" cy="33" r="15"/><circle cx="317" cy="34" r="15"/><circle cx="340" cy="30" r="16"/><circle cx="363" cy="32" r="15"/><circle cx="387" cy="34" r="15"/><circle cx="411" cy="34" r="20"/><circle cx="432" cy="30" r="15"/><circle cx="455" cy="34" r="18"/><circle cx="477" cy="32" r="17"/><circle cx="497" cy="33" r="16"/><circle cx="516" cy="30" r="17"/><circle cx="537" cy="34" r="17"/><circle cx="561" cy="31" r="20"/><circle cx="585" cy="30" r="19"/></g></svg>the real problem.</span></p>
       <div class="lab-meta type">
         <div><span class="gray">Case no.</span><b>D-04</b></div>
         <div><span class="gray">Role</span><b>Sole designer</b></div>
@@ -1193,10 +1237,217 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
   var cases = ["docker", "digitalocean", "facebook", "nokia-rebel"], current = null;
   function view(name) { return document.getElementById("view-" + name); }
   function show(el) { el.hidden = false; el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); }
+  // view changes: the visible page breaks into ink particles, a splash of ink in the next page's colour spreads from
+  // where you clicked until it covers the screen, then the next page gathers back out of particles. Case studies are
+  // dark (body.dark), so going in floods the screen with the panel colour and coming back floods it with paper.
+  var noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, busy = false;
+  var fxc = document.createElement("canvas"); fxc.className = "ink-fx"; fxc.setAttribute("aria-hidden", "true"); document.body.appendChild(fxc);
+  var fx = fxc.getContext("2d"), lastPt = null;
+  window.addEventListener("pointerdown", function (e) { lastPt = { x: e.clientX, y: e.clientY, at: Date.now() }; }, true);
+  var BG = { light: "#e8e6de", dark: "#262523" };
+  function theme(name) { document.body.classList.toggle("dark", name === "dark"); }
+  function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+
+  // render what is on screen inside root into particles: boxes, borders, svg ink and text go to a canvas that is
+  // sampled into small squares; images become tiles drawn from a pre-rendered copy
+  function capture(root) {
+    var W = innerWidth, H = innerHeight, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d", { willReadFrequently: true }), pageBg = getComputedStyle(document.body).backgroundColor, imgs = [];
+    function onScreen(r) { return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W; }
+    function solid(col) { return col && col !== "transparent" && !/rgba\(.*,\s*0\)$/.test(col) && col !== pageBg; }
+    root.querySelectorAll("*").forEach(function (el) {
+      if (el.closest("svg")) return;
+      var r = el.getBoundingClientRect(); if (!onScreen(r)) return;
+      var cs = getComputedStyle(el); if (cs.visibility === "hidden" || +cs.opacity === 0) return;
+      if (solid(cs.backgroundColor) && el.tagName !== "IMG") { g.fillStyle = cs.backgroundColor; g.fillRect(r.left, r.top, r.width, r.height); }
+      var bt = parseFloat(cs.borderTopWidth), br = parseFloat(cs.borderRightWidth), bb = parseFloat(cs.borderBottomWidth), bl = parseFloat(cs.borderLeftWidth);
+      if (bt && cs.borderTopStyle !== "none") { g.fillStyle = cs.borderTopColor; g.fillRect(r.left, r.top, r.width, bt); }
+      if (bb && cs.borderBottomStyle !== "none") { g.fillStyle = cs.borderBottomColor; g.fillRect(r.left, r.bottom - bb, r.width, bb); }
+      if (bl && cs.borderLeftStyle !== "none") { g.fillStyle = cs.borderLeftColor; g.fillRect(r.left, r.top, bl, r.height); }
+      if (br && cs.borderRightStyle !== "none") { g.fillStyle = cs.borderRightColor; g.fillRect(r.right - br, r.top, br, r.height); }
+      if (el.tagName === "IMG" && el.complete && el.naturalWidth) imgs.push({ el: el, cs: cs, x: r.left + bl + parseFloat(cs.paddingLeft), y: r.top + bt + parseFloat(cs.paddingTop), w: r.width - bl - br - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h: r.height - bt - bb - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) });
+    });
+    // svg ink: circles (blurred and thresholded below when their group is gooey, like the svg) and rects
+    root.querySelectorAll("svg").forEach(function (svg) {
+      var sr = svg.getBoundingClientRect(); if (!onScreen(sr)) return;
+      var groups = svg.querySelectorAll("g[filter]"), parts = groups.length ? groups : [svg];
+      var pad = 40, bx = Math.floor(sr.left - pad), by = Math.floor(sr.top - pad), bw = Math.ceil(sr.width + pad * 2), bh = Math.ceil(sr.height + pad * 2);
+      Array.prototype.forEach.call(parts, function (grp) {
+        var t = document.createElement("canvas"); t.width = Math.ceil(bw / 2); t.height = Math.ceil(bh / 2); var tg = t.getContext("2d"), blur = 0;
+        var fm = /url\(["']?#([^"')]+)/.exec(grp.getAttribute && grp.getAttribute("filter") || ""), f = fm && document.getElementById(fm[1]);
+        grp.querySelectorAll("circle, rect").forEach(function (sh) {
+          var m = sh.getScreenCTM(); if (!m) return;
+          tg.fillStyle = getComputedStyle(sh).fill; if (tg.fillStyle === "none") return;
+          tg.setTransform(m.a / 2, m.b / 2, m.c / 2, m.d / 2, (m.e - bx) / 2, (m.f - by) / 2);
+          if (sh.tagName === "circle") { tg.beginPath(); tg.arc(+sh.getAttribute("cx"), +sh.getAttribute("cy"), +sh.getAttribute("r"), 0, 7); tg.fill(); }
+          else tg.fillRect(+sh.getAttribute("x") || 0, +sh.getAttribute("y") || 0, +sh.getAttribute("width") || 0, +sh.getAttribute("height") || 0);
+          if (f && !blur) { var gb = f.querySelector("feGaussianBlur"); blur = gb ? +gb.getAttribute("stdDeviation") * Math.sqrt(Math.abs(m.a * m.d)) : 0; }
+        });
+        if (blur) { // blur at half size on a canvas just big enough, then thresholding in the sampler makes it goo
+          var t2 = document.createElement("canvas"); t2.width = t.width; t2.height = t.height; var t2g = t2.getContext("2d");
+          t2g.filter = "blur(" + (blur / 2).toFixed(1) + "px)"; t2g.drawImage(t, 0, 0); t = t2;
+        }
+        g.drawImage(t, bx, by, bw, bh);
+      });
+    });
+    // text, one glyph at a time at its laid-out position
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), range = document.createRange(), n;
+    while ((n = walker.nextNode())) {
+      var par = n.parentElement; if (!par || par.closest("svg") || !n.textContent.trim()) continue;
+      range.selectNodeContents(n); var nr = range.getBoundingClientRect(); if (!onScreen(nr)) continue;
+      var cs = getComputedStyle(par); if (cs.visibility === "hidden") continue;
+      g.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; g.fillStyle = cs.color; g.textBaseline = "alphabetic";
+      var txt = n.textContent, up = cs.textTransform === "uppercase", ls = parseFloat(cs.letterSpacing) || 0;
+      for (var i = 0; i < txt.length; i++) {
+        var ch = txt[i]; if (!ch.trim()) continue;
+        range.setStart(n, i); range.setEnd(n, i + 1); var r = range.getClientRects()[0]; if (!r || !onScreen(r)) continue;
+        if (up) ch = ch.toUpperCase();
+        var m = g.measureText(ch), fa = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * .9, fd = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * .25;
+        // canvas ignores font-variation-settings (the headings' narrowed "wdth"), so squeeze each glyph to its real advance
+        var k = m.width > 0 ? Math.max(.6, Math.min(1.2, (r.width - ls) / m.width)) : 1;
+        g.setTransform(k, 0, 0, 1, r.left, r.top + (r.height - fa - fd) / 2 + fa); g.fillText(ch, 0, 0);
+      }
+      g.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    // sample into particles: one pass on a 2px grid, then thin to a coarser grid if there are too many
+    var data = g.getImageData(0, 0, W, H).data, cap = Math.ceil(W / 2) * Math.ceil(H / 2), sx2 = new Int16Array(cap), sy2 = new Int16Array(cap), sk = new Int32Array(cap), m2 = 0, x, y, o;
+    for (y = 0; y < H; y += 2) for (x = 0, o = y * W * 4; x < W; x += 2, o += 8) {
+      if (data[o + 3] <= 110) continue;
+      sx2[m2] = x; sy2[m2] = y; sk[m2++] = o; }
+    var step = Math.max(2, 2 * Math.round(Math.sqrt(m2 / 16000))), keep = step / 2, pal = [], palIx = new Map(), buckets = [];
+    for (var i = 0; i < m2; i++) {
+      x = sx2[i]; y = sy2[i]; if ((x / 2) % keep || (y / 2) % keep) continue;
+      o = sk[i]; var key = (data[o] >> 3) << 10 | (data[o + 1] >> 3) << 5 | (data[o + 2] >> 3), ci = palIx.get(key);
+      if (ci === undefined) { ci = pal.length; palIx.set(key, ci); pal.push("rgb(" + data[o] + "," + data[o + 1] + "," + data[o + 2] + ")"); buckets.push([]); }
+      buckets[ci].push(x, y);
+    }
+    var P = { pal: pal, x: [], y: [], c: [], s: step, tiles: [] };
+    buckets.forEach(function (b, ci) { for (var j = 0; j < b.length; j += 2) { P.x.push(b[j]); P.y.push(b[j + 1]); P.c.push(ci); } });
+    // image tiles
+    var area = imgs.reduce(function (a, im) { return a + im.w * im.h; }, 0), T = Math.max(8, Math.ceil(Math.sqrt(area / 3000)));
+    imgs.forEach(function (im) {
+      var off = document.createElement("canvas"); off.width = Math.max(1, Math.round(im.w / 2)); off.height = Math.max(1, Math.round(im.h / 2));
+      var og = off.getContext("2d"), el = im.el, nw = el.naturalWidth, nh = el.naturalHeight;
+      og.filter = (im.cs.filter || "none").replace(/url\([^)]*\)/g, "").trim() || "none";
+      var sx = 0, sy = 0, sw = nw, sh = nh;
+      if (im.cs.objectFit === "cover") {
+        var sc = Math.max(im.w / nw, im.h / nh), pos = im.cs.objectPosition.split(" ").map(parseFloat);
+        sw = im.w / sc; sh = im.h / sc; sx = (nw - sw) * (pos[0] || 50) / 100; sy = (nh - sh) * (isNaN(pos[1]) ? 50 : pos[1]) / 100;
+      }
+      og.drawImage(el, sx, sy, sw, sh, 0, 0, off.width, off.height);
+      for (var ty = 0; ty < im.h; ty += T) for (var tx = 0; tx < im.w; tx += T) {
+        var X = im.x + tx, Y = im.y + ty; if (Y + T < 0 || Y > H || X + T < 0 || X > W) continue;
+        P.tiles.push({ img: off, sx: tx / 2, sy: ty / 2, sw: Math.min(T, im.w - tx) / 2, sh: Math.min(T, im.h - ty) / 2, w: Math.min(T, im.w - tx), h: Math.min(T, im.h - ty), x: X, y: Y });
+      }
+    });
+    return P;
+  }
+
+  // particle motion: a pure function of age (0 = in place, 1 = gone), so the same field runs forwards and backwards
+  function flow(x, y) { return Math.sin(x * .0061 + Math.cos(y * .0047) * 2.1) * 3.1 + Math.cos(y * .0053 - x * .0021) * 2.3; }
+  function drawP(P, ox, oy, ageAt) {
+    var n = P.x.length, last = -1, s = P.s;
+    for (var i = 0; i < n; i++) {
+      var x = P.x[i], y = P.y[i], a = ageAt(i, x, y); if (a >= 1) continue;
+      if (a > 0) {
+        var dx = x - ox, dy = y - oy, d = Math.sqrt(dx * dx + dy * dy) || 1, th = flow(x, y) + a * 2.2 * (rnd(i, 3) - .5);
+        var reach = (50 + rnd(i, 1) * 190) * a * a, ux = dx / d * .55 + Math.cos(th), uy = dy / d * .55 + Math.sin(th) - .45;
+        x += ux * reach; y += uy * reach;
+      }
+      if (P.c[i] !== last) { last = P.c[i]; fx.fillStyle = P.pal[last]; }
+      fx.globalAlpha = 1 - a * a; var z = s * (1 - .55 * a);
+      fx.fillRect(x, y, z, z);
+    }
+    P.tiles.forEach(function (t, j) {
+      var a = ageAt(j + 7919, t.x, t.y); if (a >= 1) return;
+      var x = t.x, y = t.y, k = 1 - .7 * a;
+      if (a > 0) {
+        var dx = x - ox, dy = y - oy, d = Math.sqrt(dx * dx + dy * dy) || 1, th = flow(x, y), reach = (40 + rnd(j, 5) * 150) * a * a;
+        x += (dx / d * .55 + Math.cos(th)) * reach; y += (dy / d * .55 + Math.sin(th) - .45) * reach;
+      }
+      fx.globalAlpha = 1 - a * a;
+      fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, x + t.w * (1 - k) / 2, y + t.h * (1 - k) / 2, t.w * k, t.h * k);
+    });
+    fx.globalAlpha = 1;
+  }
+
+  // the splash: a lumpy blot with satellite drops that spreads from the click point and swallows them
+  function drawSplash(p, ox, oy, col, seed) {
+    if (p <= 0) return;
+    var W = innerWidth, H = innerHeight;
+    if (p >= 1) { fx.fillStyle = col; fx.fillRect(0, 0, W, H); return; }
+    var far = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy));
+    var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, R = far * 1.6 * e, ph = [rnd(seed, 1) * 6.3, rnd(seed, 2) * 6.3, rnd(seed, 3) * 6.3, rnd(seed, 4) * 6.3];
+    fx.fillStyle = col; fx.beginPath();
+    for (var k = 0; k <= 420; k++) {
+      var th = k / 420 * Math.PI * 2;
+      var lump = 1 + .13 * Math.sin(3 * th + ph[0]) + .09 * Math.sin(5 * th + ph[1]) + .06 * Math.sin(9 * th + ph[2] + p * 2) + .04 * Math.sin(17 * th + ph[3]) + .012 * Math.sin(29 * th + ph[1] * 3 + p * 3);
+      var rr = R * lump * (1 - .28 * (1 - p)), X = ox + Math.cos(th) * rr, Y = oy + Math.sin(th) * rr;
+      if (k) fx.lineTo(X, Y); else fx.moveTo(X, Y);
+    }
+    fx.fill();
+    for (var j = 0; j < 34; j++) {
+      var a = rnd(seed + j, 7) * Math.PI * 2, dist = R * (1.02 + rnd(seed + j, 8) * .55), rad = R * (.015 + rnd(seed + j, 9) * .07) * Math.min(1, p * 4);
+      fx.beginPath(); fx.arc(ox + Math.cos(a) * dist, oy + Math.sin(a) * dist, rad, 0, 7); fx.fill();
+      if (rnd(seed + j, 10) > .55) { // a trail back toward the blot
+        fx.beginPath(); fx.arc(ox + Math.cos(a) * (dist - rad * 2.2), oy + Math.sin(a) * (dist - rad * 2.2), rad * .55, 0, 7); fx.fill();
+      }
+    }
+  }
+
+  function inkGo(out, nextTheme, swap, done) {
+    busy = true;
+    var dpr = Math.min(2, window.devicePixelRatio || 1); fxc.width = innerWidth * dpr; fxc.height = innerHeight * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var o = lastPt && Date.now() - lastPt.at < 1500 ? lastPt : { x: innerWidth / 2, y: innerHeight / 2 };
+    var maxD = Math.hypot(innerWidth, innerHeight), seed = Math.floor(Math.random() * 1000);
+    var A = capture(out), splash = document.body.classList.contains("dark") !== (nextTheme === "dark") ? BG[nextTheme] : null;
+    out.classList.remove("enter"); out.style.opacity = "0"; fxc.style.display = "block";
+    var S0 = 300, SD = 560, SWAP = splash ? S0 + SD : 520, LAND = 660, GATHER = 780, OUTEND = 820, t0 = performance.now(), B = null, inn = null, t1 = 0;
+    function outAge(i, x, y) { var d = Math.hypot(x - o.x, y - o.y) / maxD * 230 + rnd(i, 2) * 70, life = 300 + rnd(i, 4) * 220; return Math.max(0, Math.min(1, (t - d) / life)); }
+    function inAge(i, x, y) { var d = Math.hypot(x - o.x, y - o.y) / maxD * 160 + rnd(i, 6) * 60, life = 280 + rnd(i, 8) * 160; return Math.max(0, Math.min(1, 1 - (u - d) / life)); }
+    var t = 0, u = 0;
+    (function frame(now) {
+      fx.clearRect(0, 0, innerWidth, innerHeight);
+      if (!inn) {
+        t = now - t0;
+        drawP(A, o.x, o.y, outAge);
+        if (splash) drawSplash((t - S0) / SD, o.x, o.y, splash, seed);
+        if (t >= SWAP) {
+          out.style.opacity = ""; inn = swap(); inn.style.opacity = "0";
+          B = capture(inn); t1 = now;
+          fx.clearRect(0, 0, innerWidth, innerHeight);
+        }
+        return requestAnimationFrame(frame);
+      }
+      u = now - t1; t = now - t0;
+      if (t < OUTEND) drawP(A, o.x, o.y, outAge);
+      drawP(B, o.x, o.y, inAge);
+      // real page fades in under the landing particles, then the overlay fades out once every particle is home
+      inn.style.opacity = Math.max(0, Math.min(1, (u - 480) / (LAND - 480))).toFixed(3);
+      fxc.style.opacity = Math.max(0, Math.min(1, 1 - (u - LAND) / (GATHER - LAND))).toFixed(3);
+      if (u < GATHER) return requestAnimationFrame(frame);
+      inn.style.opacity = ""; fxc.style.opacity = ""; fx.clearRect(0, 0, innerWidth, innerHeight); fxc.style.display = "none"; busy = false; done();
+    })(t0);
+  }
+  function targetY(next, h) {
+    if (next !== "home") return 0;
+    var t = h && document.getElementById(h); return t ? t.getBoundingClientRect().top + window.scrollY : 0;
+  }
   function route() {
+    if (busy) return;
     var h = location.hash.replace("#", "");
     var next = cases.indexOf(h) >= 0 ? h : "home";
-    var changed = next !== current;
+    var changed = next !== current, prev = current, th = next === "home" ? "light" : "dark";
+    if (changed && prev && !noMotion) {
+      inkGo(view(prev), th, function () {
+        view(prev).hidden = true; theme(th);
+        var inn = view(next); inn.hidden = false; inn.classList.remove("enter");
+        window.scrollTo({ top: targetY(next, h), behavior: "instant" });
+        return inn;
+      }, function () { current = next; if (location.hash.replace("#", "") !== h) route(); });
+      return;
+    }
+    theme(th);
     if (changed) {
       ["home"].concat(cases).forEach(function (n) { if (n !== next) view(n).hidden = true; });
       show(view(next));
@@ -1389,6 +1640,94 @@ body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .s
     document.addEventListener("pointerleave", function () { inside = false; kick(); });
   });
 
+
+  // fig. 2 rails diagram: one rail per step, stippled boxes drifting on their rails (after a technical-drawing GIF),
+  // connectors that draw themselves on, pink looping ones that redraw on a slow cycle (after a hand-drawn arrows GIF)
+  document.querySelectorAll("[data-rails]").forEach(function (root) {
+    var NS = "http://www.w3.org/2000/svg", svg = root.querySelector(".rails-svg"), boxes = [].slice.call(root.querySelectorAll(".rail-box"));
+    var EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]];
+    function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); (parent || svg).appendChild(e); return e; }
+    var gRails = el("g"), gEdges = el("g");
+    var phases = boxes.map(function (b) { if (!b.dataset.phase) return null; var s = document.createElement("span"); s.className = "type gray rail-phase"; s.textContent = b.dataset.phase; root.appendChild(s); return s; });
+    var edges = EDGES.map(function (e, k) {
+      var loop = !!e[2], path = el("path", "edge" + (loop ? " loop" : ""), gEdges), tip = el("path", "tip" + (loop ? " loop" : ""), gEdges);
+      path.setAttribute("pathLength", "1");
+      return { a: e[0], b: e[1], loop: loop, path: path, tip: tip, start: k * 0.22, p: 0, hot: -1 };
+    });
+    var L = null, t0 = 0, seen = false, running = false, raf = 0;
+    function layout() {
+      var W = root.clientWidth, cs = getComputedStyle(root), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+      var bh = boxes[0].offsetHeight, gap = Math.round(bh * .62), lane = bh + gap, top = pt + 22, inner = W - pl - pr;
+      L = { W: W, lane: lane, right: W - pr, rows: [] };
+      boxes.forEach(function (b, i) {
+        var w = b.offsetWidth, x = pl + (+b.dataset.x) * Math.max(0, inner - w), y = top + i * lane;
+        b.style.left = x + "px"; b.style.top = y + "px";
+        L.rows.push({ x: x, y: y, w: w, h: bh, cy: y + bh / 2, amp: Math.min(14, inner * .012) * (.6 + ((i * 37) % 10) / 25), per: 5200 + i * 830, ph: i * 1.9 });
+        if (phases[i]) { phases[i].style.left = (x + w - phases[i].offsetWidth) + "px"; phases[i].style.top = (y - 21) + "px"; }
+      });
+      root.style.height = (top + 6 * lane - gap + pb) + "px";
+      // rails with technical-drawing segments, seeded per lane so they never change
+      gRails.textContent = "";
+      L.rows.forEach(function (r, i) {
+        var y = r.cy - 6, x0 = pl - 6, x1 = W - pr + 6, rr = el("rect", "rail", gRails);
+        rr.setAttribute("x", x0); rr.setAttribute("y", y); rr.setAttribute("width", x1 - x0); rr.setAttribute("height", 12);
+        for (var k = 0; k < 7; k++) {
+          var f = rnd(i * 11 + k, 31), sx = x0 + f * (x1 - x0 - 50), sw = 16 + rnd(i * 11 + k, 32) * 46, kind = Math.floor(rnd(i * 11 + k, 33) * 4);
+          if (kind === 0) { var q = el("rect", "seg-solid", gRails); q.setAttribute("x", sx); q.setAttribute("y", y + 2); q.setAttribute("width", sw * .6); q.setAttribute("height", 8); }
+          else {
+            var d = "", step = kind === 1 ? 4 : 3;
+            for (var u = 0; u < sw; u += step) d += kind === 1 ? "M" + (sx + u) + " " + (y + 12) + "l6 -12" : kind === 2 ? "M" + (sx + u) + " " + y + "v12" : "";
+            if (kind === 3) d = "M" + sx + " " + y + "h10v12h-10zM" + sx + " " + y + "l10 12M" + (sx + 10) + " " + y + "l-10 12M" + (sx + sw) + " " + y + "v12";
+            var pth = el("path", "rail", gRails); pth.setAttribute("d", d);
+          }
+        }
+      });
+    }
+    function off(i, now) { var r = L.rows[i]; return noMotion ? 0 : Math.sin(now / r.per * 6.283 + r.ph) * r.amp; }
+    var xs = [];
+    function curve(e, xa, xb) {
+      var A = L.rows[e.a], B = L.rows[e.b];
+      var p0x = xa + A.w * .62, p0y = A.y + A.h, p3x = xb + Math.min(26, B.w * .2), p3y = B.y, dy = p3y - p0y;
+      // the line stops short of the box; a filled head closes the gap, pointing along the curve's end tangent (straight down)
+      return { d: "M" + p0x + " " + p0y + "C" + p0x + " " + (p0y + dy * .55) + " " + p3x + " " + (p3y - dy * .55) + " " + p3x + " " + (p3y - 8), tx: p3x, ty: p3y };
+    }
+    function frame(now) {
+      if (!root.offsetWidth) return;
+      if (!L || L.W !== root.clientWidth) layout();
+      var t = (now - t0) / 1000;
+      xs = L.rows.map(function (r, i) { var o = off(i, now), tr = o ? "translateX(" + o.toFixed(2) + "px)" : ""; boxes[i].style.transform = tr; if (phases[i]) phases[i].style.transform = tr; return r.x + o; });
+      edges.forEach(function (e) {
+        var c = curve(e, xs[e.a], xs[e.b]), p, head = 0;
+        e.path.setAttribute("d", c.d);
+        if (noMotion) p = 1;
+        else if (e.hot >= 0) { p = Math.min(1, (now - e.hot) / 700); if (p >= 1) e.hot = -1; }
+        else {
+          var u = t - e.start; p = Math.max(0, Math.min(1, u / .9)); p = p * p * (3 - 2 * p);
+          }
+        // draw from the start (offset 1 -> 0); erase from the start too (offset 0 -> -1)
+        e.path.style.strokeDashoffset = head ? (-head).toFixed(3) : (1 - p).toFixed(3);
+        e.tip.setAttribute("d", "M" + c.tx + " " + c.ty + "L" + (c.tx - 5.5) + " " + (c.ty - 11) + "L" + (c.tx + 5.5) + " " + (c.ty - 11) + "Z");
+        e.tip.style.opacity = Math.max(0, Math.min(1, (p - .85) / .15)).toFixed(2);
+      });
+      if (running && !noMotion) raf = requestAnimationFrame(frame);
+    }
+    boxes.forEach(function (b, i) {
+      b.addEventListener("mouseenter", function () {
+        edges.forEach(function (e) { var on = e.a === i || e.b === i; e.path.classList.toggle("hot", on); if (on && seen) e.hot = performance.now(); });
+      });
+      b.addEventListener("mouseleave", function () { edges.forEach(function (e) { e.path.classList.remove("hot"); }); });
+    });
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis) L = null;
+      if (vis && !seen) { seen = true; t0 = performance.now(); }
+      running = vis && !root.closest("[hidden]");
+      if (running) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    }, { threshold: .25 }).observe(root);
+    window.addEventListener("resize", function () { L = null; requestAnimationFrame(frame); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; frame(performance.now()); });
+    frame(performance.now());
+  });
 })();
 </script>
 
