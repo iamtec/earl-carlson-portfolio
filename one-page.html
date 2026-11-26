@@ -1,0 +1,2118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Earl Carlson</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout concept: a scanned print piece. Paper ground, typewriter headers, ink-bleed grotesk, a pink stamp, crop marks and a barcode. Faint 12-col grid underneath. Single light theme on purpose: it is paper. */
+:root {
+  --paper: #e8e6de;
+  --paper-2: #dcd9cf;
+  --ink: #161514;
+  --gray: #6f6d67;
+  --panel: #262523;
+  --panel-fg: #dddbd3;
+  --stamp: #f0507a;
+  --grid: rgba(22, 21, 20, 0.05);
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-type: "Courier Prime", "Courier New", Courier, monospace;
+  --g: clamp(16px, 3vw, 44px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { overflow-x: hidden; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-sans); font-size: 18px; line-height: 1.45;
+  padding-left: max(var(--g), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--g), env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+/* paper grain */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .38; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.48  0 0 0 0 0.44  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.type { font-family: var(--font-type); font-size: 13px; line-height: 1.3; text-transform: uppercase; letter-spacing: .02em; }
+.gray { color: var(--gray); }
+.page { position: relative; max-width: 1500px; margin: 0 auto; }
+.page::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px calc(100% / 12)); }
+.page > * { position: relative; }
+.bleed { filter: url(#bleed); }
+
+/* typed header */
+.typed { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 14px; padding-top: 34px; }
+.typed .a { grid-column: 1 / 5; }
+.typed .b { grid-column: 7 / 11; }
+.typed .c { grid-column: 11 / 13; text-align: right; }
+.typed p { margin: 0 0 13px; }
+.typed nav a { display: block; text-decoration: none; }
+.typed nav a:hover { text-decoration: underline; }
+
+/* poster */
+.poster { position: relative; margin: clamp(30px, 5vw, 70px) 0 0; padding: clamp(40px, 6vw, 90px) clamp(10px, 4vw, 60px) clamp(30px, 4vw, 60px); text-align: center; }
+.crop { position: absolute; width: 34px; height: 34px; }
+.crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); }
+.crop::before { width: 34px; height: 2px; }
+.crop::after { width: 2px; height: 34px; }
+.crop.tl { left: 0; top: 0; } .crop.tl::before { left: 0; top: 16px; } .crop.tl::after { left: 32px; top: 18px; }
+.crop.tr { right: 0; top: 0; } .crop.tr::before { right: 0; top: 16px; } .crop.tr::after { right: 32px; top: 18px; }
+.crop.bl { left: 0; bottom: 0; } .crop.bl::before { left: 0; bottom: 16px; } .crop.bl::after { left: 32px; bottom: 18px; }
+.crop.br { right: 0; bottom: 0; } .crop.br::before { right: 0; bottom: 16px; } .crop.br::after { right: 32px; bottom: 18px; }
+.stamp { position: absolute; left: 50%; top: 50%; width: min(78%, 760px); aspect-ratio: 1; transform: translate(-50%, -52%) rotate(-8deg); pointer-events: none; mix-blend-mode: multiply; opacity: .85; }
+.poster .l { position: relative; margin: 0; font-weight: 500; letter-spacing: -0.02em; line-height: .95; }
+.p1 { font-size: clamp(42px, 8.2vw, 118px); font-variation-settings: "wdth" 96; }
+.p2 { font-size: clamp(40px, 7.6vw, 110px); margin-top: 4px !important; }
+.p3 { font-size: clamp(16px, 1.7vw, 24px); font-weight: 400 !important; letter-spacing: 0 !important; margin-top: clamp(16px, 2.4vw, 34px) !important; }
+.p4 { font-size: clamp(40px, 8.4vw, 124px); margin-top: clamp(18px, 3vw, 44px) !important; font-variation-settings: "wdth" 104; }
+.spray { text-shadow: 0 0 5px rgba(22, 21, 20, .65), 0 0 12px rgba(22, 21, 20, .35); }
+.oval-row { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 5vw, 80px); margin-top: clamp(30px, 5vw, 70px); }
+.oval { border: 4px solid var(--ink); border-radius: 50%; padding: clamp(10px, 1.6vw, 20px) clamp(30px, 5vw, 70px) clamp(8px, 1.2vw, 14px); line-height: .9; }
+.oval b { display: block; font-size: clamp(44px, 7vw, 96px); font-weight: 900; letter-spacing: -0.05em; font-variation-settings: "wdth" 115; }
+.oval span { display: block; margin-top: 4px; }
+.mark { font-size: clamp(30px, 4vw, 54px); font-weight: 500; }
+.prod { margin-top: clamp(26px, 4vw, 52px); font-size: clamp(16px, 1.8vw, 26px); font-weight: 400; }
+.barcode { display: block; margin: 16px auto 0; width: min(320px, 70%); height: 34px; }
+
+.portrait-panel { position: absolute; right: calc(-1 * max(var(--g), env(safe-area-inset-right, 0px))); top: 58%; width: min(22%, 340px); background: var(--panel); padding: 12px; z-index: 3; }
+.portrait-panel img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.35) brightness(1.08); }
+.portrait-panel .type { color: var(--panel-fg); margin-top: 10px; font-size: 11px; }
+
+/* sections */
+.sec { border-top: 2px solid var(--ink); margin-top: clamp(60px, 8vw, 120px); padding-top: 14px; }
+.sec-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: clamp(24px, 4vw, 50px); }
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 14px; }
+.statement h2 { grid-column: 1 / 9; margin: 0; font-size: clamp(38px, 6vw, 92px); line-height: .95; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+.facts { grid-column: 10 / 13; margin: 0; align-self: end; }
+.facts div { padding: 10px 0; border-top: 1px solid var(--ink); }
+.facts dt { margin: 0 0 3px; }
+.facts dd { margin: 0; font-size: 17px; line-height: 1.3; }
+.statement .sub { grid-column: 1 / 8; margin: clamp(22px, 3vw, 40px) 0 0; font-size: clamp(19px, 1.6vw, 23px); max-width: 40ch; }
+
+/* stats table */
+.tablewrap { overflow-x: auto; }
+table.stats { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px; }
+.stats caption { text-align: left; font-weight: 700; font-size: 17px; padding-bottom: 10px; }
+.stats th { background: var(--paper-2); text-align: left; font-weight: 700; font-size: 13px; padding: 7px 10px; border-bottom: 1px solid var(--ink); }
+.stats td { padding: 9px 10px; border-bottom: 1px solid rgba(22, 21, 20, .25); vertical-align: middle; font-variant-numeric: tabular-nums; }
+.stats td:first-child { font-weight: 700; white-space: nowrap; }
+.stats td.num { text-align: right; width: 90px; }
+.stats .track { position: relative; height: 12px; min-width: 260px; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); background-image: repeating-linear-gradient(to right, rgba(22,21,20,.18) 0 1px, transparent 1px 6.25%); }
+.stats .bar { position: absolute; top: 2px; bottom: 2px; background: var(--ink); }
+.stats .bar.o { background: transparent; border: 1.5px solid var(--ink); }
+.stats tfoot td { font-weight: 700; border-bottom: 2px solid var(--ink); border-top: 2px solid var(--ink); }
+.axis { display: flex; justify-content: space-between; font-family: var(--font-type); font-size: 11px; color: var(--gray); min-width: 260px; }
+.fig { margin-top: 14px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; }
+.fig p { margin: 0; font-size: clamp(20px, 2vw, 28px); line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; max-width: 34ch; }
+
+/* what I bring */
+.bring { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 4vw, 60px); }
+.bring li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; padding: 18px 0 22px; border-top: 1px solid var(--ink); }
+.bring h3 { margin: 0 0 6px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.05; font-weight: 600; letter-spacing: -0.02em; }
+.bring p { margin: 0; color: var(--gray); max-width: 44ch; font-size: 17px; }
+
+/* work panels */
+.panels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 34px) 14px; }
+.panel { background: var(--panel); color: var(--panel-fg); padding: clamp(14px, 1.6vw, 22px); text-decoration: none; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.2); transition: transform .2s; }
+.panel:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } .panel:hover { transform: none; } }
+.panel:nth-child(1) { grid-column: 1 / 8; }
+.panel:nth-child(2) { grid-column: 8 / 13; margin-top: clamp(0px, 6vw, 90px); }
+.panel:nth-child(3) { grid-column: 2 / 7; }
+.panel:nth-child(4) { grid-column: 7 / 13; margin-top: clamp(0px, 4vw, 60px); }
+.panel .frame { border: 1px solid rgba(221, 219, 211, .5); padding: clamp(24px, 4vw, 56px) 16px; text-align: center; font-size: clamp(30px, 3.6vw, 54px); font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
+.panel ul { margin: 0; padding-left: 1.1em; font-size: 17px; line-height: 1.35; }
+.panel .row { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(221, 219, 211, .5); padding-top: 10px; align-items: baseline; }
+.panel .row b { font-size: clamp(22px, 2vw, 30px); font-weight: 600; }
+.panel .ph { color: rgba(221, 219, 211, .6); }
+
+/* close */
+.close { text-align: center; padding-bottom: 30px; }
+.close h2 { margin: 0; font-size: clamp(56px, 13vw, 200px); font-weight: 500; letter-spacing: -0.04em; line-height: .9; white-space: nowrap; }
+.close .type { margin-top: 18px; }
+footer.typed { padding-top: clamp(40px, 6vw, 80px); padding-bottom: 40px; }
+
+@media (max-width: 820px) {
+  .typed .a, .typed .b, .typed .c { grid-column: 1 / 13; text-align: left; }
+  .typed .c nav { display: flex; gap: 16px; }
+  .portrait-panel { position: relative; right: auto; top: auto; width: 70%; margin: 30px 0 0 auto; }
+  .statement h2, .facts, .statement .sub { grid-column: 1 / 13; }
+  .facts { margin-top: 26px; }
+  .bring { grid-template-columns: minmax(0, 1fr); }
+  .panel:nth-child(n) { grid-column: 1 / 13; margin-top: 0; }
+  .fig { grid-template-columns: minmax(0, 1fr); }
+  .close h2 { font-size: 15vw; }
+  .crop { width: 22px; height: 22px; }
+}
+
+/* A1: lab report. No stamp. A black ink blob behind the portrait, pink only as a marker underline. */
+.lab { position: relative; padding-top: clamp(30px, 5vw, 70px); }
+.lab-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 14px; align-items: end; }
+.lab-name { grid-column: 1 / 9; margin: 0; font-size: clamp(76px, 15.5vw, 240px); line-height: .8; font-weight: 500; letter-spacing: -0.05em; font-variation-settings: "wdth" 86; }
+.lab-name span { display: block; }
+.lab-name span + span { padding-left: 8.33%; }
+.lab-fig { grid-column: 9 / 13; position: relative; margin: 0; }
+.lab-fig .blob { position: absolute; width: 175%; left: -88%; top: -26%; z-index: 0; pointer-events: none; }
+.lab-fig img { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.35) brightness(1.08); border: 10px solid var(--panel); }
+.lab-fig figcaption { position: relative; z-index: 1; margin-top: 8px; }
+.lab-meta { grid-column: 1 / 13; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border-top: 2px solid var(--ink); margin-top: clamp(26px, 4vw, 50px); padding-top: 10px; }
+.lab-meta div b { display: block; font-family: var(--font-sans); text-transform: none; font-size: clamp(18px, 1.6vw, 24px); font-weight: 500; letter-spacing: -0.01em; margin-top: 4px; }
+.mk { background-image: linear-gradient(var(--stamp), var(--stamp)); background-size: 100% .22em; background-position: 0 96%; background-repeat: no-repeat; }
+.lab-sub { grid-column: 1 / 13; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.lab-sub .barcode { margin: 0; width: 220px; }
+@media (max-width: 820px) {
+  .lab-name, .lab-fig { grid-column: 1 / 13; }
+  .lab-fig { width: 72%; margin: 34px 0 0 auto; }
+  .lab-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* v0.4: lighter portrait, interactive blob, single-page case study */
+.lab-fig img { filter: grayscale(1) contrast(1.06) brightness(1.04); }
+.lab-fig .blob { overflow: visible; }
+.panel.is-soon { cursor: default; opacity: .9; }
+.panel.is-soon:hover { transform: none; }
+.panel.is-link .row .type { color: var(--panel-fg); }
+.panel.is-link:hover .frame { background: var(--panel-fg); color: var(--panel); }
+.panel .frame { transition: background .2s, color .2s; }
+
+.view.enter { animation: sheet-in .45s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .view.enter { animation: none; } }
+
+/* case study */
+.case-hero .back { display: inline-block; margin-bottom: clamp(18px, 3vw, 36px); text-decoration: none; }
+.case-hero .back:hover { text-decoration: underline; }
+.case-name { grid-column: 1 / 7; font-size: clamp(76px, 14vw, 220px); }
+.hero-fig { grid-column: 7 / 13; }
+.case-fig { margin: 0; position: relative; }
+.case-fig img.print { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.12) brightness(1.02); mix-blend-mode: multiply; border: 1px solid var(--ink); transition: filter .35s; }
+.case-fig:hover img.print { filter: none; mix-blend-mode: normal; }
+.case-fig figcaption { margin-top: 8px; }
+.case-thesis { grid-column: 1 / 10; margin: clamp(26px, 4vw, 50px) 0 0; font-size: clamp(30px, 4.2vw, 64px); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.contents { grid-column: 1 / 13; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; }
+.contents button { font: inherit; text-transform: inherit; letter-spacing: inherit; background: none; border: 0; padding: 2px 0; color: var(--ink); cursor: pointer; border-bottom: 1px solid transparent; }
+.contents button:hover { border-bottom-color: var(--ink); }
+.contents button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.case-h { grid-column: 1 / 10; margin: 0 0 clamp(18px, 2.4vw, 30px); font-size: clamp(32px, 4.4vw, 68px); line-height: .98; font-weight: 500; letter-spacing: -0.035em; text-wrap: balance; }
+.case-p { grid-column: 1 / 9; margin: 0 0 clamp(26px, 3vw, 40px); font-size: clamp(19px, 1.5vw, 22px); max-width: 52ch; }
+.case-split { align-items: start; }
+.case-text { grid-column: 1 / 8; }
+.case-text .case-h { margin-bottom: 22px; }
+.side-fig { grid-column: 9 / 13; }
+.lv-table { min-width: 0; }
+.lv-table td:first-child { width: 130px; font-family: var(--font-type); text-transform: uppercase; font-size: 13px; padding-top: 12px; }
+.lv-table td { vertical-align: top; }
+.figures-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; margin-top: 28px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.num b { display: block; font-size: clamp(56px, 7vw, 108px); font-weight: 500; letter-spacing: -0.05em; line-height: .9; }
+.num b.small { font-size: clamp(26px, 2.6vw, 40px); line-height: 1; letter-spacing: -0.02em; }
+.num span { display: block; margin-top: 8px; color: var(--gray); font-size: 16px; }
+.outcomes { min-width: 0; }
+.outcomes td { font-size: clamp(17px, 1.5vw, 21px); }
+.outcomes td:first-child { white-space: normal; }
+.outcomes .big-num { text-align: right; font-size: clamp(40px, 6vw, 96px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; white-space: nowrap; }
+.ai-fig { grid-column: 1 / 8; }
+.case-note { grid-column: 9 / 13; align-self: center; margin: 0; font-size: 18px; }
+.hub-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px clamp(20px, 3vw, 44px); }
+.hub-split > div { border-top: 2px solid var(--ink); padding-top: 12px; }
+.hub-split h3 { margin: 0 0 6px; font-size: clamp(26px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.02em; }
+.hub-split p { margin: 0; max-width: 40ch; }
+.persona { margin-top: 20px !important; font-size: clamp(40px, 5vw, 80px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.persona span { font-weight: 300; font-style: italic; }
+.shots3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.steps { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.steps li { border-top: 2px solid var(--ink); padding-top: 10px; }
+.steps h3 { margin: 6px 0 6px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.05; }
+.steps p { margin: 0; color: var(--gray); font-size: 16px; }
+.end-row { display: flex; flex-wrap: wrap; gap: 18px 30px; align-items: center; justify-content: space-between; }
+.end-link { font-size: clamp(30px, 4.4vw, 68px); font-weight: 500; letter-spacing: -0.035em; text-decoration: none; }
+.end-link:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.barcode.extra { margin: 0; width: 220px; }
+
+@media (max-width: 820px) {
+  .case-name, .hero-fig, .case-thesis, .case-h, .case-p, .case-text, .side-fig, .ai-fig, .case-note { grid-column: 1 / 13; }
+  .hero-fig { margin-top: 26px; }
+  .side-fig { margin-top: 30px; width: 80%; }
+  .case-note { margin-top: 20px; }
+  .hub-split, .shots3 { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figures-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* v0.5: all four case studies */
+.case-name.long { font-size: clamp(64px, 11vw, 170px); }
+.stand-in { aspect-ratio: 4 / 3; border: 1px dashed var(--ink); background: var(--paper-2); display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(18px, 3vw, 40px); position: relative;
+  background-image: linear-gradient(to top right, transparent calc(50% - .5px), rgba(22,21,20,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), rgba(22,21,20,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.stand-in .type { position: absolute; top: 10px; right: 12px; background: var(--paper); padding: 2px 6px; }
+.stand-in p { margin: 0; max-width: 30ch; font-size: clamp(17px, 1.5vw, 21px); background: var(--paper-2); }
+.footnote { margin: 14px 0 0; max-width: 90ch; }
+.next-link { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
+.next-link:hover { background: var(--ink); color: var(--paper); }
+.phone-fig { grid-column: 9 / 12; }
+.flow-note { margin-top: 18px; }
+@media (max-width: 820px) { .phone-fig { grid-column: 1 / 13; width: 60%; } }
+
+/* v0.6: phone layout for the data tables */
+table.stats.lv-table, table.stats.outcomes { min-width: 0; }
+@media (max-width: 820px) {
+  /* career table: drop the duration column, let years wrap, keep a narrow bar track */
+  table.stats { min-width: 0; font-size: 15px; }
+  .stats th:nth-child(3), .stats td:nth-child(3) { display: none; }
+  .stats td:nth-child(2) { white-space: normal; }
+  .stats td:first-child { white-space: normal; }
+  .stats .track, .axis { min-width: 0; width: 100%; }
+  .stats th:nth-child(4), .stats td:nth-child(4) { width: 42%; }
+  .axis span:nth-child(2), .axis span:nth-child(4) { visibility: hidden; }
+  /* label / value tables stack: label on top, text below */
+  table.stats.lv-table, .lv-table tbody, .lv-table tr, .lv-table td { display: block; width: 100%; }
+  .lv-table tr { border-bottom: 1px solid rgba(22, 21, 20, .25); padding-block: 10px; }
+  .lv-table td { border: 0; padding: 0; }
+  .lv-table td:first-child { width: auto; padding: 0 0 4px; }
+  /* outcome tables: smaller numbers so both columns fit */
+  .outcomes td { font-size: 16px; }
+  table.stats.outcomes td.big-num { font-size: clamp(28px, 9vw, 40px); padding-left: 12px; white-space: nowrap; }
+  .stats caption { font-size: 15px; }
+}
+
+.contact-line a { text-decoration: none; border-bottom: 1px solid var(--ink); }
+.contact-line a:hover { background: var(--ink); color: var(--paper); }
+
+/* v0.8: snap every column to the drawn grid. Columns have no gap, so each starts exactly on its line;
+   the gutter is space on the right of each column instead. Ruled items use margin so their rules don't join up. */
+.page::before {
+  background-image:
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px calc(100% / 12)),
+    linear-gradient(to left, var(--grid) 0 1px, transparent 1px);
+}
+.typed, .grid12, .lab-grid, .lab-meta, .bring, .panels, .hub-split, .shots3, .steps { column-gap: 0; }
+.typed > *, .grid12 > *, .lab-grid > *, .lab-meta > *, .shots3 > * { padding-right: 14px; }
+.typed .c { padding-right: 0; }
+.lab-name { padding-right: 0; }
+.lab-name > span + span { padding-left: calc(100% / 8); }
+.panels > .panel { margin-right: 14px; }
+.bring > li { margin-right: clamp(20px, 4vw, 60px); }
+.hub-split > div { margin-right: clamp(20px, 3vw, 44px); }
+.steps > li { margin-right: 18px; }
+
+/* v0.8: "Carlson" (and each case title) wears out toward the end: s a little, o more, n most, strongest at the top of each letter */
+.lab-name .er { display: inline-block; font-style: inherit; padding: .16em .08em 0; margin: -.16em -.08em 0; }
+.lab-name .er1 { filter: url(#er1); text-shadow: 0 -1px 1px color-mix(in srgb, currentColor 14%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.94), #000 40%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.94), #000 40%); }
+.lab-name .er2 { filter: url(#er2); text-shadow: 0 -1px 2px color-mix(in srgb, currentColor 20%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), #000 44%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), #000 44%); }
+.lab-name .er3 { filter: url(#er3); text-shadow: 0 -1px 3px color-mix(in srgb, currentColor 28%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.82), #000 48%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.82), #000 48%); }
+.lab-name .er4 { filter: url(#er4); text-shadow: 0 -2px 6px color-mix(in srgb, currentColor 38%, transparent), 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.66), #000 55%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.66), #000 55%); }
+.lab-name .er5 { filter: url(#er5); text-shadow: 0 -3px 10px color-mix(in srgb, currentColor 50%, transparent), 0 0 5px color-mix(in srgb, currentColor 32%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.45), #000 62%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.45), #000 62%); }
+.lab-grid > .lab-meta { padding-right: 0; }
+
+/* v0.10: interactive type, pink ink band, selected work as figure plates */
+[data-smudge] .lt { display: inline-block; font-style: inherit; will-change: filter, transform; }
+.mk-ink { position: relative; display: inline-block; isolation: isolate; }
+.pinkblob { position: absolute; left: -0.05em; bottom: -0.03em; width: calc(100% + .1em); height: .34em; z-index: -1; overflow: visible; pointer-events: none; }
+
+.plates { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; row-gap: clamp(46px, 6vw, 96px); }
+.plate { display: block; min-width: 0; margin-right: 14px; text-decoration: none; color: var(--ink); }
+.plate.pl-1 { grid-column: 1 / 9; }
+.plate.pl-2 { grid-column: 9 / 13; align-self: end; }
+.plate.pl-3 { grid-column: 2 / 7; }
+.plate.pl-4 { grid-column: 7 / 13; margin-top: clamp(0px, 7vw, 110px); }
+.plate-fig { margin: 0; border: 1px solid var(--ink); background: var(--paper-2); overflow: hidden; }
+.plate-fig img { display: block; width: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); mix-blend-mode: multiply; transition: filter .35s; }
+.pl-1 .plate-fig img { aspect-ratio: 16 / 10; }
+.pl-3 .plate-fig img { aspect-ratio: 1 / 1; }
+.pl-4 .plate-fig img { aspect-ratio: 4 / 3; object-position: 50% 0; }
+.pl-2 .stand-in { aspect-ratio: 4 / 5; border: 0; }
+.plate:hover .plate-fig img, .plate:focus-visible .plate-fig img { filter: none; mix-blend-mode: normal; }
+.plate:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.plate-cap { margin-top: 10px; border-top: 2px solid var(--ink); padding-top: 8px; }
+.cap-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.plate h3 { margin: 14px 0 0; font-size: clamp(38px, 4.8vw, 76px); font-weight: 500; letter-spacing: -0.045em; line-height: .9; font-variation-settings: "wdth" 88; }
+.plate .thesis { margin: 10px 0 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; max-width: 32ch; }
+.keyline { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 8px; border-top: 1px solid rgba(22, 21, 20, .25); }
+.keyline b { font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+.plate .go { display: inline-block; margin-top: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: background .2s, color .2s; }
+.plate:hover .go { background: var(--ink); color: var(--paper); }
+@media (max-width: 820px) {
+  .plate.pl-1, .plate.pl-2, .plate.pl-3, .plate.pl-4 { grid-column: 1 / 13; margin-top: 0; align-self: start; }
+  .pl-2 .stand-in { aspect-ratio: 4 / 3; }
+}
+
+/* v0.11 */
+/* (v0.11's whole-name wobble removed: the wear lives only in the last letters now) */
+
+/* pink under HELLO: a plain marker band at rest; the ink shape only takes over while the pointer is on it */
+.mk-ink::before { content: ""; position: absolute; left: 0; right: 0; bottom: .05em; height: .2em; background: var(--stamp); z-index: -1; transition: opacity .25s; }
+.pinkblob { opacity: 0; transition: opacity .25s; }
+.mk-ink.inking .pinkblob { opacity: 1; }
+.mk-ink.inking::before { opacity: 0; }
+
+/* selected work: one case per row, image and caption alternating sides */
+.plates { row-gap: clamp(96px, 12vw, 180px); padding-top: clamp(10px, 2vw, 30px); }
+.plate.pl-1, .plate.pl-2, .plate.pl-3, .plate.pl-4 {
+  grid-column: 1 / 13; margin: 0; align-self: auto;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; align-items: end;
+}
+.plate .plate-fig { grid-column: 1 / 9; grid-row: 1; margin-right: 14px; }
+.plate .plate-cap { grid-column: 9 / 13; grid-row: 1; margin: 0 14px 0 0; }
+.plate.pl-2 .plate-fig, .plate.pl-4 .plate-fig { grid-column: 5 / 13; margin-right: 0; }
+.plate.pl-2 .plate-cap, .plate.pl-4 .plate-cap { grid-column: 1 / 5; }
+.plate .plate-fig img, .plate.pl-2 .stand-in { aspect-ratio: 16 / 10; }
+.plate.pl-3 .plate-fig img { object-position: 50% 4%; }
+.plate h3 { font-size: clamp(36px, 3.9vw, 62px); margin-top: 18px; }
+.plate .thesis { margin-top: 14px; }
+.keyline { margin-top: 22px; }
+.plate .go { margin-top: 20px; }
+
+/* more vertical room between and inside sheets */
+.sec { margin-top: clamp(96px, 11vw, 180px); }
+.sec-head { margin-bottom: clamp(36px, 5vw, 76px); }
+.bring li { padding-block: 26px 36px; }
+.statement .sub { margin-top: clamp(30px, 4vw, 54px); }
+.lab-meta { margin-top: clamp(40px, 5vw, 70px); }
+.lab-sub { margin-top: 26px; }
+
+@media (max-width: 820px) {
+  .plate.pl-1, .plate.pl-2, .plate.pl-3, .plate.pl-4 { display: block; }
+  .plate .plate-fig, .plate.pl-2 .plate-fig, .plate.pl-4 .plate-fig { margin-right: 0; }
+  .plate .plate-cap, .plate.pl-2 .plate-cap, .plate.pl-4 .plate-cap { margin: 14px 0 0; }
+  .plates { row-gap: 72px; }
+}
+
+/* v0.12: smaller case images: image 5 columns, caption 4, one empty column between */
+.plate .plate-fig { grid-column: 1 / 6; }
+.plate .plate-cap { grid-column: 7 / 11; }
+.plate.pl-2 .plate-fig, .plate.pl-4 .plate-fig { grid-column: 8 / 13; }
+.plate.pl-2 .plate-cap, .plate.pl-4 .plate-cap { grid-column: 3 / 7; }
+.plates { row-gap: clamp(80px, 10vw, 150px); }
+
+/* v0.13: the liquid ink band under HELLO is always on (no plain rectangle) */
+.mk-ink::before { display: none; }
+.pinkblob, .mk-ink.inking .pinkblob { opacity: 1; }
+
+/* v0.14: comment fixes */
+.sec-head { color: var(--gray); }
+.plate h3.bleed { filter: url(#bleed-soft); }
+.plate .plate-fig { margin-right: 0; }
+.stats .bar.s { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px); border: 1.5px solid var(--ink); }
+@media (max-width: 820px) { .hide-m { display: none !important; } }
+
+/* v0.15: snap the date row and Fig. 2 to the 12-column grid */
+.lab-sub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+.lab-grid > .lab-sub { padding-right: 0; }
+.lab-sub > * { padding-right: 14px; }
+.lab-sub > :nth-child(2) { grid-column: 3; }
+.lab-sub > .barcode { grid-column: 4; justify-self: end; padding-right: 0; }
+.fig { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; }
+.fig > .type { grid-column: 1; padding-right: 14px; }
+.fig > p { grid-column: 2 / 13; }
+@media (max-width: 820px) {
+  .lab-sub { display: flex; }
+  .fig { grid-template-columns: minmax(0, 1fr); }
+  .fig > p, .fig > .type { grid-column: 1; }
+}
+
+/* ===== v0.16: type system, five styles =====
+   1 Display   Archivo 500, huge, tight     the name, case names, (SAY HELLO)
+   2 Headline  Archivo 500, ~56px           section statements, case titles and headings, big numbers
+   3 Lead      Archivo 500, ~23px           principles, meta values, sub, theses, step titles, small stats
+   4 Body      Archivo 400, 17px            paragraphs, tables, key results
+   5 Label     Courier Prime 13px caps      every label, table header, axis, caption, contact
+   Placed last and marked !important so it wins over the older per-component sizes above. */
+:root {
+  --t-display: clamp(64px, 13vw, 200px);
+  --t-head: clamp(34px, 3.9vw, 56px);
+  --t-lead: clamp(19px, 1.6vw, 23px);
+}
+/* 1 Display */
+.lab-name, .close h2, .case-name, .case-name.long {
+  font-size: var(--t-display) !important; font-weight: 500 !important; letter-spacing: -0.045em !important;
+  line-height: .85 !important; font-variation-settings: "wdth" 86 !important;
+}
+/* 2 Headline */
+.statement h2, .plate h3, .case-h, .case-thesis, .end-link, .persona, .hub-split h3,
+.num b, .outcomes .big-num, table.stats.outcomes td.big-num {
+  font-size: var(--t-head) !important; font-weight: 500 !important; letter-spacing: -0.035em !important;
+  line-height: .95 !important; font-variation-settings: "wdth" 88 !important;
+}
+.persona span { font-weight: inherit !important; font-style: normal !important; color: var(--gray); }
+/* 3 Lead */
+.statement .sub, .fig p, .bring h3, .plate .thesis, .lab-meta div b, .lab-meta div b *, .stand-in p, .case-p,
+.num b.small, .steps h3 {
+  font-family: var(--font-sans) !important; font-size: var(--t-lead) !important; font-weight: 500 !important;
+  letter-spacing: -0.01em !important; line-height: 1.25 !important; text-transform: none !important;
+  font-variation-settings: normal !important;
+}
+.case-p em { font-style: normal; }
+.case-p { font-size: clamp(17px, 1.42vw, 20px) !important; } /* a smidge under lead */
+.bring h3 { margin-bottom: 4px !important; }
+/* 4 Body */
+body, .bring p, .steps p, .num span, .case-note, table.stats, table.stats td, .stats td:first-child,
+.stats tfoot td, .outcomes td, .keyline b, .keyline {
+  font-size: 17px !important; font-weight: 400 !important; letter-spacing: 0 !important; line-height: 1.45 !important;
+}
+/* 5 Label */
+.type, .type *, .facts dd, .axis, .axis *, .stats th, .stats caption, .lv-table td:first-child {
+  font-family: var(--font-type) !important; font-size: 13px !important; font-weight: 400 !important;
+  text-transform: uppercase !important; letter-spacing: .02em !important; line-height: 1.3 !important;
+}
+.stats caption { padding-bottom: 12px; }
+@media (max-width: 820px) {
+  :root { --t-display: 15vw; }
+}
+
+/* v0.17: Docker case rework. Two-up image rows, and a mark for draft copy to confirm */
+.shots2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(28px, 4vw, 50px); }
+.case-p + .case-p { margin-top: -10px; }
+.shots2 .stand-in { aspect-ratio: 16 / 10; }
+.gov-fig + .case-p { margin-top: clamp(28px, 4vw, 50px); }
+.shots1 { grid-template-columns: minmax(0, 1fr); max-width: calc(50% - 9px); }
+@media (max-width: 820px) { .shots1 { max-width: none; } }
+@media (max-width: 820px) { .shots2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* v0.18: case contents styled like the principles list; the Docker arc diagram */
+.contents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: clamp(24px, 3vw, 40px); }
+.contents button { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 8px; align-items: baseline; text-align: left; padding: 14px 14px 20px 0; margin-right: 14px; border: 0; border-top: 1px solid var(--ink); }
+.contents button:hover { border-bottom-color: transparent; }
+.contents .ct { font-family: var(--font-sans); font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; text-transform: none; }
+.contents button:hover .ct { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .15em; }
+.arc-fig { margin-top: clamp(28px, 4vw, 50px); }
+.arc { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) 40px minmax(0, 2fr) 40px minmax(0, 1.4fr); align-items: stretch; border: 1px dashed var(--ink); background: var(--paper-2); padding: clamp(36px, 4vw, 56px) clamp(16px, 2.5vw, 32px) clamp(18px, 2.5vw, 32px); }
+.arc-tag { position: absolute; top: 10px; right: 12px; background: var(--paper); padding: 2px 6px; }
+.arc-col { display: flex; flex-direction: column; gap: 10px; }
+.arc-col > .type { margin-bottom: 4px; }
+.arc-col button { font: inherit; font-family: var(--font-sans); font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); text-align: left; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; align-items: baseline; padding: 14px; background: var(--paper); border: 1.5px solid var(--ink); flex: 1; }
+.arc-col button:hover { background: var(--ink); color: var(--paper); }
+.arc-col button:hover .gray { color: var(--paper); }
+.arc-col button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.arc-to { display: flex; align-items: center; justify-content: center; font-size: 22px !important; }
+.copy-in { aspect-ratio: auto; margin: 0 0 24px; grid-column: 1 / -1; background-image: none; }
+.copy-in p { max-width: 60ch; }
+@media (max-width: 640px) { .copy-in { padding-top: 44px; } }
+@media (max-width: 820px) {
+  .contents { grid-template-columns: minmax(0, 1fr); }
+  .contents button { margin-right: 0; padding: 10px 0 12px; }
+  .arc { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .arc-to { transform: rotate(90deg); }
+}
+
+/* v0.19: comment fixes */
+/* the name reacts to the pointer, so show a pointer, not a text cursor */
+[data-smudge] { cursor: pointer; }
+/* principles: subheads in the typewriter face, all caps */
+.bring h3 { font-family: var(--font-type) !important; text-transform: uppercase !important; letter-spacing: .01em !important; font-weight: 700 !important; line-height: 1.2 !important; }
+/* selected work: centred on the grid, one empty column each side */
+.plate .plate-fig { grid-column: 2 / 7; }
+.plate .plate-cap { grid-column: 8 / 12; margin-right: 0; }
+.plate.pl-2 .plate-fig, .plate.pl-4 .plate-fig { grid-column: 7 / 12; }
+.plate.pl-2 .plate-cap, .plate.pl-4 .plate-cap { grid-column: 2 / 6; }
+/* printer's colour bar: pink stepping to black, then a registration target. Gives the pink a reason to be there */
+.lab-sub > .colorbar { grid-column: 2; display: flex; align-items: center; gap: 0; padding-right: 14px; }
+.colorbar i { display: block; width: 14px; height: 14px; }
+.colorbar i:nth-child(1) { background: var(--stamp); }
+.colorbar i:nth-child(2) { background: color-mix(in srgb, var(--stamp) 83%, var(--ink)); }
+.colorbar i:nth-child(3) { background: color-mix(in srgb, var(--stamp) 66%, var(--ink)); }
+.colorbar i:nth-child(4) { background: color-mix(in srgb, var(--stamp) 50%, var(--ink)); }
+.colorbar i:nth-child(5) { background: color-mix(in srgb, var(--stamp) 33%, var(--ink)); }
+.colorbar i:nth-child(6) { background: color-mix(in srgb, var(--stamp) 16%, var(--ink)); }
+.colorbar i:nth-child(7) { background: var(--ink); }
+.colorbar svg { width: 18px; height: 18px; margin-left: 10px; flex: none; }
+@media (max-width: 820px) {
+  .plate .plate-cap, .plate.pl-2 .plate-cap, .plate.pl-4 .plate-cap { margin: 14px 0 0; }
+}
+
+/* v0.20: comment fixes */
+/* facts rules run to the column line */
+.grid12 > .facts { padding-right: 0; }
+/* arc arrows centred on the boxes, not on label + boxes */
+.arc-to { padding-top: calc(13px * 1.3 + 14px); }
+/* case end row: back link, barcode centred, next link */
+.end-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.end-row .next-link { justify-self: end; }
+/* career table: ten columns, centred */
+#career .tablewrap { margin-inline: calc(100% / 12); }
+@media (max-width: 820px) {
+  .arc-to { padding-top: 0; }
+  .end-row { display: flex; }
+  #career .tablewrap { margin-inline: 0; }
+}
+
+/* v0.21: case headers like the home header (ink blob, framed image, ink push), pink band on the theses */
+.hero-fig .blob { position: absolute; width: 95%; left: -42%; top: -24%; z-index: 0; pointer-events: none; }
+.hero-fig > img.print, .hero-fig > .stand-in { position: relative; z-index: 1; border: 10px solid var(--panel); }
+.hero-fig img.print, .case-fig.hero-fig:hover img.print { filter: grayscale(1) contrast(1.35) brightness(1.08); mix-blend-mode: normal; transition: none; }
+.hero-fig > .stand-in { background: var(--paper-2); }
+.hero-fig figcaption { position: relative; z-index: 1; }
+.case-thesis .mk-ink { white-space: nowrap; }
+.case-thesis .pinkblob { height: .3em; bottom: -0.02em; }
+@media (max-width: 820px) {
+  .hero-fig .blob { width: 80%; left: -12%; top: -18%; }
+}
+
+/* v0.22: case studies are dark: the panel colour as the page, paper where the ink was. The ink transition between views */
+body.dark { --paper: #262523; --paper-2: #31302d; --ink: #e8e6de; --gray: #a3a097; --panel: #e8e6de; --panel-fg: #262523; --grid: rgba(232, 230, 222, 0.05); }
+body.dark::after { mix-blend-mode: screen; opacity: .1; }
+.blob g { fill: var(--ink); }
+.barcode rect { fill: var(--ink); }
+body.dark .stats td, body.dark .lv-table tr { border-bottom-color: rgba(232, 230, 222, .22); }
+body.dark .stats .track { background-image: repeating-linear-gradient(to right, rgba(232, 230, 222, .2) 0 1px, transparent 1px 6.25%); }
+body.dark .case-fig img.print { mix-blend-mode: normal; }
+body.dark .stand-in { background-image: linear-gradient(to top right, transparent calc(50% - .5px), rgba(232,230,222,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), rgba(232,230,222,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.ink-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 49; pointer-events: none; display: none; }
+
+/* v0.14 (KK review): bigger header type, a nav you can find, roomier About, sRGB blobs */
+header.typed, header.typed * { font-size: 15px !important; }
+header.typed nav { border-top: 2px solid var(--ink); padding-top: 8px; display: inline-block; }
+header.typed nav a { font-weight: 700 !important; padding: 1px 0; }
+header.typed nav a::after { content: " \2192"; }
+.co-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; color: inherit; }
+.co-links a:hover { text-decoration-color: var(--stamp); text-decoration-thickness: 2px; }
+.statement h2 { font-variation-settings: "wdth" 100 !important; }
+.statement .sub { margin-top: clamp(14px, 1.6vw, 22px); }
+.lab + .sec { margin-top: clamp(36px, 4vw, 60px); }
+.statement .facts { grid-row: 1 / span 2; align-self: start; }
+.statement .sub { grid-row: 2; }
+@media (max-width: 820px) { .statement .facts { order: 2; grid-row: auto; } .statement .sub { grid-row: auto; } }
+</style>
+
+<style>[hidden]{display:none!important}img{max-width:100%}/* v0.23 */
+.pinkblob g { fill: var(--stamp); }
+body.dark { --stamp: #f78fab; }
+/* v0.24 rails diagram (Docker fig. 2) */
+.arc.rails { display: block; position: relative; padding: clamp(20px, 3vw, 40px) clamp(16px, 2.5vw, 32px); }
+.rails-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--ink); pointer-events: none; }
+.rails-svg .rail { fill: none; stroke: currentColor; stroke-width: 1; }
+.rails-svg .seg-solid { fill: currentColor; }
+.rails-svg .edge { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-dasharray: 1 1; }
+.rails-svg .spoke { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; }
+.rails-svg .tip { fill: currentColor; stroke: currentColor; stroke-width: 1; stroke-linejoin: round; }
+.rail-box { position: absolute; top: 0; left: 0; z-index: 1; white-space: nowrap; font-family: var(--font-sans); font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); cursor: pointer; display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1.5px solid var(--ink);
+  background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); background-size: 3px 3px; will-change: transform; }
+.rail-box:hover { background: var(--ink); color: var(--paper); }
+.rail-box:hover .gray { color: var(--paper); }
+.rail-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.rail-phase { position: absolute; top: 0; left: 0; z-index: 1; background: var(--paper-2); padding: 0 0 0 4px; white-space: nowrap; }
+@media (max-width: 640px) { .rail-box { font-size: 16px; padding: 9px 11px; gap: 9px; } }
+/* v0.25 hidden for now, not deleted: the case pages' meta strip and Docker's 01-08 contents */
+.case-hero .lab-meta, .case-hero .contents { display: none; }
+html.pre-case { background: #262523; }
+html.pre-case #view-home { display: none !important; }
+/* v0.26 */
+.hero-frame { display: block; position: relative; z-index: 1; border: 10px solid var(--panel); line-height: 0; }
+.hero-frame > img.print { border: 0; }
+/* fig. 3 spoke diagram, same drawing language as fig. 2 */
+.spider { position: relative; border: 1px dashed var(--ink); background: var(--paper-2); }
+.spider .rail-box { cursor: default; font-size: clamp(15px, 1.25vw, 18px); padding: 8px 11px; white-space: normal; width: max-content; max-width: 8.2em; text-align: center; justify-content: center; }
+.spider .spider-hub { max-width: none; }
+.spider .rail-box:hover { background-color: var(--paper); color: var(--ink); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); }
+.spider .spider-hub { font-size: clamp(20px, 1.9vw, 28px); padding: 10px 16px; border-width: 2px; }
+.spider-node { opacity: 0; transition: opacity .35s; }
+.spider-node.on { opacity: 1; }
+@media (max-width: 640px) { .spider .rail-box { font-size: 13px; padding: 6px 8px; } .spider .spider-hub { font-size: 18px; } }
+/* fig. 7 define once, propagate everywhere */
+.gov-fig { grid-column: 1 / 13; margin: clamp(10px, 2vw, 24px) 0 0; }
+.gov { display: grid; grid-template-columns: minmax(0, 1fr) clamp(60px, 9vw, 140px) minmax(0, 1.25fr); align-items: center; border: 1px dashed var(--ink); background: var(--paper-2); padding: clamp(18px, 3vw, 40px); }
+.gov-card { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border: 1.5px solid var(--ink); background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); background-size: 3px 3px; min-width: 0; }
+.gov-title { font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; }
+.gov-status { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 4px 8px; border: 1px dashed var(--gray); color: var(--gray); background: var(--paper); transition: color .3s, border-color .3s; }
+.gov-status svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: none; }
+.gov-status svg path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s cubic-bezier(.65, 0, .35, 1) .15s; }
+.gov-status .g-ok { display: none; font-style: normal; } .gov-status .g-pend { font-style: normal; animation: govblink 1.1s steps(2) infinite; }
+.gov.ok .gov-status { color: var(--ink); border: 1.5px solid var(--ink); }
+.gov.ok .gov-status svg { display: block; } .gov.ok .gov-status svg path { stroke-dashoffset: 0; }
+.gov.ok .gov-status .g-ok { display: inline; } .gov.ok .gov-status .g-pend { display: none; }
+@keyframes govblink { 50% { opacity: .35; } }
+.gov-scope { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+.gov-scope .chip { border: 1px solid var(--ink); padding: 2px 6px; background: var(--paper); }
+.gov-wire { position: relative; height: 12px; border: 1px solid var(--ink); margin: 0 -1px; overflow: hidden; background: repeating-linear-gradient(90deg, transparent 0 5px, color-mix(in srgb, var(--ink) 45%, transparent) 5px 6px); }
+.gov-wire i { position: absolute; top: 1px; bottom: 1px; left: 0; width: 28%; background: var(--ink); transform: translateX(-110%); }
+.gov.send .gov-wire i { animation: govsend .9s cubic-bezier(.5, 0, .3, 1) both; }
+@keyframes govsend { to { transform: translateX(380%); } }
+.gov-head { display: flex; justify-content: space-between; gap: 10px; }
+.gov-live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; background: var(--stamp); border-radius: 50%; animation: govblink 1.4s steps(2) infinite; }
+.gov-grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3px; margin: 6px 0 2px; }
+.gov-grid i { aspect-ratio: 1; border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); transition: background-color .25s; }
+.gov-grid i.on { background: var(--ink); border-color: var(--ink); }
+.gov-count { display: flex; align-items: baseline; gap: 8px; }
+.gov-count b { font-size: clamp(28px, 3vw, 44px); font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+@media (max-width: 820px) {
+  .gov { grid-template-columns: minmax(0, 1fr); }
+  .gov-wire { height: 48px; width: 12px; justify-self: center; margin: -1px 0; background: repeating-linear-gradient(180deg, transparent 0 5px, color-mix(in srgb, var(--ink) 45%, transparent) 5px 6px); }
+  .gov-wire i { left: 1px; right: 1px; top: 0; width: auto; height: 30%; transform: translateY(-110%); }
+  @keyframes govsend { to { transform: translateY(380%); } }
+  .gov-grid { gap: 2px; }
+}
+.shots2 + .tablewrap { margin-top: clamp(30px, 4vw, 56px); }
+@media (max-width: 820px) { .side-fig:has(.spider) { width: 100%; } }
+/* v0.27 */
+.ai-fig { padding-right: 0; }
+.case-note { font-family: var(--font-type); text-transform: uppercase; letter-spacing: .02em; font-size: 15px; line-height: 1.45; }
+.case-note em { font-style: italic; }
+.end-row { display: flex; justify-content: space-between; align-items: flex-end; }
+/* v0.28 (comment round: KK + Earl) */
+/* page grid as real 1px borders on 12 columns: the old 1px gradient stripes landed on fractional pixels and dropped out at some widths */
+.page::before { display: none; }
+.page > .gridlines { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.gridlines i { border-left: 1px solid var(--grid); }
+.gridlines i:last-child { border-right: 1px solid var(--grid); }
+/* one link style for the typewriter links, the same as "Read case →": a rule under, ink fill on hover */
+header.typed nav, footer.typed nav { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 7px; border-top: 0; padding-top: 0; }
+header.typed nav a, footer.typed nav a { font-weight: 400 !important; padding: 0 0 1px !important; }
+.typed nav a, .co-links a, .case-hero .back { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: background .2s, color .2s; }
+.typed nav a:hover, .co-links a:hover, .case-hero .back:hover { text-decoration: none; background: var(--ink); color: var(--paper); }
+@media (max-width: 820px) { header.typed nav, footer.typed nav { align-items: flex-start; } }
+/* case pages: the header keeps only the name block, so the case title comes up first */
+body.dark header.typed .b { display: none; }
+/* work history: the line is an intro above the table, the figure label a plain caption below it */
+.career-intro { margin: 0 calc(100% / 12) clamp(18px, 2.4vw, 30px); max-width: 40ch; font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
+.career-cap { margin: 10px calc(100% / 12) 0; }
+@media (max-width: 820px) { .career-intro, .career-cap { margin-inline: 0; } }
+.lv-table caption { white-space: nowrap; }
+/* Docker fig. 4: two versions stacked like cards, the second over the first one's corner */
+.case-fig.card-stack img.card-back { width: 64%; position: relative; z-index: 1; }
+.card-stack .card-front { width: 64%; margin: -35% 0 0 36%; aspect-ratio: 640 / 834; position: relative; z-index: 2; border-style: solid; }
+.card-stack .card-front p { font-size: clamp(15px, 1.2vw, 18px) !important; }
+/* full-width image surfaces */
+.shots1.full { max-width: none; }
+.shots1.tall .stand-in { aspect-ratio: 3 / 2; }
+.shots2 { align-items: start; }
+</style>
+<script>if (["docker", "digitalocean", "facebook", "nokia-rebel"].indexOf(location.hash.slice(1)) >= 0) document.documentElement.classList.add("pre-case");</script>
+<style>
+/* one-page layout */
+#view-home .lab-name { font-size: clamp(60px, 10.5vw, 164px) !important; grid-row: 1; }
+#view-home .lab-pitch { grid-row: 2; align-self: start; }
+#view-home .lab-fig { grid-row: 1 / span 2; align-self: end; }
+#view-home .lab-fig img { aspect-ratio: 1 / 1; }
+#view-home .lab { padding-top: clamp(20px, 3vw, 44px); }
+@media (max-width: 960px) { #view-home .lab-fig { grid-row: auto; } #view-home .lab-pitch { grid-row: auto; } }
+.lab-pitch { grid-column: 1 / 9; margin: clamp(18px, 2.4vw, 32px) 0 0; font-size: clamp(21px, 1.9vw, 28px); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; max-width: 34ch; text-wrap: pretty; }
+.lab-meta { margin-top: clamp(24px, 3vw, 40px); }
+.figrow { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; }
+.figrow > div { border-top: 1px solid var(--ink); padding: 10px 14px 0 0; }
+.figrow dd { margin: 0; max-width: 24ch; }
+.figrow .n { font-size: clamp(44px, 5.4vw, 84px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 12px; font-variant-numeric: tabular-nums; }
+.spread { align-items: start; }
+.spread-text { grid-column: 1 / 7; }
+.spread-text .case-h { grid-column: auto; font-size: clamp(30px, 3.4vw, 52px); }
+.spread-text .case-h.small { font-size: clamp(26px, 2.6vw, 38px); }
+.spread-text .case-p { max-width: 50ch; }
+.spread-figs { grid-column: 7 / 13; display: grid; gap: 18px; padding-left: clamp(0px, 1.5vw, 24px); }
+.spread-figs .shots2 { margin-top: 0; }
+.spread.compact .spread-figs { grid-column: 9 / 13; }
+.spread.compact .spread-text { grid-column: 1 / 8; }
+.case-fig img.color { display: block; width: 100%; height: auto; border: 1px solid var(--ink); background: var(--paper-2); }
+.case-fig.phone img.color { aspect-ratio: 4 / 3; object-fit: contain; padding: 12px 0; }
+.spread-figs .stand-in { aspect-ratio: 4 / 3; padding: 16px; }
+.spread-figs .stand-in p { font-size: 15px; }
+.spread .flow-note { margin-top: 18px; }
+@media (max-width: 960px) {
+  .lab-pitch { grid-column: 1 / 13; }
+  .figrow { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .spread-text, .spread-figs, .spread.compact .spread-text, .spread.compact .spread-figs { grid-column: 1 / 13; }
+  .spread-figs { padding-left: 0; margin-top: 30px; }
+}
+@media (max-width: 820px) { .spread-figs .shots2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<script>/* on a direct load of a case page, go dark before first paint and keep the home view from flashing; route() takes over */
+if (document.documentElement.classList.contains("pre-case")) document.body.classList.add("dark");</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="bleed" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.7" result="b"/>
+    <feComponentTransfer in="b"><feFuncA type="linear" slope="1.7" intercept="-0.15"/></feComponentTransfer>
+  </filter>
+  <filter id="bleed-soft" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.4" result="b"/>
+    <feComponentTransfer in="b"><feFuncA type="linear" slope="1.5" intercept="-0.1"/></feComponentTransfer>
+  </filter>
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="speck"/>
+    <feComposite in="d" in2="speck" operator="arithmetic" k1="1.6" k2="0" k3="0" k4="0"/>
+  </filter>
+</svg>
+
+<div class="page" id="top">
+  <div class="gridlines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wavebleed" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="wv"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="wv" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.7" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="1.7" intercept="-0.15"/></feComponentTransfer></filter><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.55" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.9" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.75" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.8" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.9" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.64" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er4" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er5" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter></svg>
+
+  <header class="typed type">
+    <div class="a">
+      <p>Earl Carlson<br>Product design leader<br>Ann Arbor, MI · Remote</p>
+      <p class="hide-m">Portfolio<br>Est. 2010</p>
+    </div>
+    <div class="b">
+      <p class="co-links">Most recently<br>Senior product design manager<br><a href="#docker">Docker</a> · 2024–2026</p>
+      <p class="co-links">Previously<br><a href="#facebook">Facebook</a> · <a href="#digitalocean">DigitalOcean</a> · <a href="#nokia-rebel">Nokia</a><br>Wikia · Neighborland</p>
+    </div>
+    <div class="c hide-m">
+      <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#career">Career</a><a href="#hello">Contact</a><a href="resume.html">Resume</a></nav>
+    </div>
+  </header>
+
+  <div id="view-home" class="view">
+  <section class="lab" aria-label="Earl Carlson, product design leader">
+    <div class="lab-grid">
+      <h1 class="lab-name" aria-label="Earl Carlson" data-smudge data-inkpush><span>Earl</span><span>Ca<i class="er er1">r</i><i class="er er2">l</i><i class="er er3">s</i><i class="er er4">o</i><i class="er er5">n</i></span></h1>
+      <figure class="lab-fig">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true">
+          <defs><filter id="goo" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs>
+          <g filter="url(#goo)" fill="#161514"><circle cx="110" cy="190" r="62"/><circle cx="196" cy="128" r="40"/><circle cx="268" cy="186" r="66"/><circle cx="330" cy="96" r="30"/><circle cx="60" cy="150" r="20"/><circle cx="70" cy="235" r="22"/><circle cx="150" cy="240" r="24"/><circle cx="160" cy="100" r="16"/><circle cx="230" cy="90" r="18"/><circle cx="225" cy="232" r="20"/><circle cx="300" cy="250" r="22"/><circle cx="345" cy="170" r="24"/><circle cx="365" cy="80" r="14"/><circle cx="40" cy="195" r="16"/><circle cx="120" cy="128" r="18"/><circle cx="290" cy="128" r="20"/></g>
+        </svg>
+        <img alt="Earl Carlson in a cap and white t-shirt, in black and white" src="assets/portrait-light.jpg" data-inkpush data-ink-r="0.34">
+        <figcaption class="type">Fig. 1 — Subject, Ann Arbor</figcaption>
+      </figure>
+      <p class="lab-pitch">Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+      <div class="lab-meta type">
+        <div><span class="gray">Seeking</span><b>Director · Senior Design Manager</b></div>
+        <div><span class="gray">Sample</span><b>16 years · 12-person org at peak</b></div>
+        <div><span class="gray">Most recent</span><b>Docker · 2024–26</b></div>
+      </div>
+      <div class="lab-sub">
+        <span class="type gray">→ Selected work, 2010–2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-label="By the numbers">
+    <div class="sec-head type"><span>By the numbers</span><span class="gray">Sheet 01</span></div>
+    <dl class="figrow">
+      <div><dt class="type gray">Docker</dt><dd class="n">$13.6M</dd><dd>net-new ARR across the revenue and retention work I led design on</dd></div>
+      <div><dt class="type gray">Docker</dt><dd class="n">75K+</dd><dd>subscriptions moved to new plans, every change shown before it was charged</dd></div>
+      <div><dt class="type gray">DigitalOcean</dt><dd class="n">8 → 16</dd><dd>designers, with a new layer of design leads I built</dd></div>
+      <div><dt class="type gray">Facebook</dt><dd class="n">25</dd><dd>fact-checking partners across 14 countries</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="work" aria-label="Docker: the org and Docker Hub">
+    <div class="sec-head type"><span>Docker · 2024–2026 · Senior Product Design Manager</span><span class="gray">Sheet 02</span></div>
+    <div class="grid12 spread">
+      <div class="spread-text">
+        <h2 class="case-h">Leading a senior design org through Docker’s turn to AI.</h2>
+        <p class="case-p">For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+        <div class="tablewrap">
+          <table class="stats lv-table"><tbody>
+            <tr><td>Docker Hub</td><td>The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</td></tr>
+            <tr><td>Billing</td><td>75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</td></tr>
+            <tr><td>System</td><td>Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</td></tr>
+            <tr><td>The team</td><td>Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</td></tr>
+          </tbody></table>
+        </div>
+        <p class="type flow-note"><a class="next-link" href="#docker">Full Docker case study →</a></p>
+      </div>
+      <div class="spread-figs">
+        <figure class="case-fig"><img class="color" alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant" src="assets/hub-after.jpg"><figcaption class="type">Fig. 2 — Docker Hub, redesign</figcaption></figure>
+        <div class="shots2 tight">
+          <figure class="case-fig"><img class="color" alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images" src="assets/hub-before.jpg"><figcaption class="type">Fig. 3 — Hub, before</figcaption></figure>
+          <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the plan-change screen that shows what changes before it’s billed.</p></div><figcaption class="type">Fig. 4 — Subscription migration</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="w-agents" aria-label="Docker: agents and governance">
+    <div class="sec-head type"><span>Docker · Agents and governance</span><span class="gray">Sheet 03</span></div>
+    <div class="grid12 spread">
+      <div class="spread-text">
+        <h2 class="case-h">Designing for a new kind of user: agents.</h2>
+        <p class="case-p">My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+        <div class="tablewrap">
+          <table class="stats lv-table"><tbody>
+            <tr><td>Tested</td><td>Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</td></tr>
+            <tr><td>Result</td><td>In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</td></tr>
+            <tr><td>Shipped into</td><td>The delegation, approval and control patterns behind Docker’s first generation of agentic products.</td></tr>
+          </tbody></table>
+        </div>
+        <p class="type gray flow-note">R&amp;D prototype, not a shipped flow.</p>
+      </div>
+      <div class="spread-figs">
+        <figure class="case-fig"><img class="color" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="assets/v1.jpg"><figcaption class="type">Fig. 5 — Agents vs. Docker Hub</figcaption></figure>
+        <div class="shots2 tight">
+          <figure class="case-fig"><img class="color" alt="Prototype screen with an approval request" src="assets/v3.jpg"><figcaption class="type">Fig. 6 — Escalation at the spend limit</figcaption></figure>
+          <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: agent spend limits and permissions in team settings.</p></div><figcaption class="type">Fig. 7 — Governing what an agent can do</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="w-digitalocean" aria-label="DigitalOcean">
+    <div class="sec-head type"><span>DigitalOcean · 2015–17, 2019–22 · Design Manager, then Senior Product Design Manager</span><span class="gray">Sheet 04</span></div>
+    <div class="grid12 spread">
+      <div class="spread-text">
+        <h2 class="case-h">Growing the product and the design org at the same time.</h2>
+        <p class="case-p">I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+        <div class="tablewrap">
+          <table class="stats lv-table"><tbody>
+            <tr><td>The org</td><td>Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</td></tr>
+            <tr><td>Acquisitions</td><td>A framework for bringing acquired products into one experience and brand, used across three of them.</td></tr>
+            <tr><td>System</td><td>A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</td></tr>
+            <tr><td>Earlier</td><td>Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</td></tr>
+          </tbody></table>
+        </div>
+        <p class="type flow-note"><a class="next-link" href="#digitalocean">Full DigitalOcean case study →</a></p>
+      </div>
+      <div class="spread-figs">
+        <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: team and roles settings, before and after.</p></div><figcaption class="type">Fig. 8 — One account becomes a company</figcaption></figure>
+        <div class="shots2 tight">
+          <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</p></div><figcaption class="type">Fig. 9 — The design org, 2019 → 2022</figcaption></figure>
+          <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: an acquired product before and after joining DigitalOcean.</p></div><figcaption class="type">Fig. 10 — Bringing an acquisition in</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="w-facebook" aria-label="Facebook">
+    <div class="sec-head type"><span>Facebook · 2017–2018 · Lead Product Designer, News credibility</span><span class="gray">Sheet 05</span></div>
+    <div class="grid12 spread">
+      <div class="spread-text">
+        <h2 class="case-h">Making credibility visible on a feed of a billion people.</h2>
+        <p class="case-p">I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+        <div class="tablewrap">
+          <table class="stats lv-table"><tbody>
+            <tr><td>Partners</td><td>25 fact-checking partners across 14 countries.</td></tr>
+            <tr><td>Result</td><td>Views dropped about 80% once an article was rated false. A team result.</td></tr>
+            <tr><td>Shipped</td><td>Publisher logos, About This Publisher, Trust Project indicators.</td></tr>
+          </tbody></table>
+        </div>
+        <p class="type flow-note"><a class="next-link" href="#facebook">Full Facebook case study →</a></p>
+      </div>
+      <div class="spread-figs">
+        <div class="shots2 tight">
+          <figure class="case-fig phone"><img class="color" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview" src="assets/fb-phone.jpg"><figcaption class="type">Fig. 11 — Publisher logos in the feed</figcaption></figure>
+          <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the About This Publisher panel, as shipped.</p></div><figcaption class="type">Fig. 12 — About This Publisher</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="w-nokia" aria-label="Earlier work">
+    <div class="sec-head type"><span>Earlier · Nokia REBEL · 2014–2015 · Sole product designer</span><span class="gray">Sheet 06</span></div>
+    <div class="grid12 spread compact">
+      <div class="spread-text">
+        <h2 class="case-h small">The brief said maps. The problem was sharing.</h2>
+        <p class="case-p">On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel. It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+        <p class="type flow-note"><a class="next-link" href="#nokia-rebel">Full Nokia case study →</a></p>
+      </div>
+      <div class="spread-figs">
+        <figure class="case-fig"><img class="color" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips" src="assets/nokia.jpg"><figcaption class="type">Fig. 13 — Session map and profile, web</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" aria-label="How I lead">
+    <div class="sec-head type"><span>How I lead</span><span class="gray">Sheet 07</span></div>
+    <div class="grid12 spread">
+      <div class="spread-text">
+        <h2 class="case-h">I put the people closest to the work in charge.</h2>
+        <p class="case-p">With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+        <div class="tablewrap">
+          <table class="stats lv-table"><tbody>
+            <tr><td>Set</td><td>Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</td></tr>
+            <tr><td>Clarified</td><td>Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</td></tr>
+            <tr><td>Grew</td><td>Leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</td></tr>
+            <tr><td>Kept</td><td>A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <figure class="case-fig spread-figs">
+        <div class="spider" data-spider aria-label="Docker, with the product areas the org covered around it">
+          <svg class="rails-svg" aria-hidden="true"></svg>
+          <span class="rail-box spider-hub">Docker</span>
+          <span class="rail-box spider-node">AI Governance</span>
+          <span class="rail-box spider-node">Accounts and Billing</span>
+          <span class="rail-box spider-node">Docker Hub</span>
+          <span class="rail-box spider-node">Docker Desktop</span>
+          <span class="rail-box spider-node">Agentic Platform</span>
+          <span class="rail-box spider-node">Build Cloud</span>
+          <span class="rail-box spider-node">Sandboxes</span>
+        </div>
+        <figcaption class="type">Fig. 14 — The product areas the Docker org covered, one Staff owner each</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="career" aria-label="Where I've worked">
+    <div class="sec-head type"><span>My work history</span><span class="gray">Sheet 08</span></div>
+    <p class="career-intro">From connected hardware and consumer products to global platforms and emerging technology.</p>
+    <div class="tablewrap">
+      <table class="stats">
+        <caption>Summary Career Statistics</caption>
+        <thead><tr><th scope="col">Company</th><th scope="col">Years</th><th scope="col" style="text-align:right">Duration</th><th scope="col"><div class="axis"><span>2010</span><span>2014</span><span>2018</span><span>2022</span><span>2026</span></div></th></tr></thead>
+        <tbody id="stats-body"></tbody>
+        <tfoot><tr><td>Total</td><td>2010–2026</td><td class="num" id="stats-total"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="type career-cap">Fig. 15 — Work history, 2010–2026</p>
+  </section>
+
+  <section class="sec close" id="hello" aria-label="Contact">
+    <div class="sec-head type"><span>Contact</span><span class="gray">Sheet 09</span></div>
+    <h2 class="bleed" aria-label="Say hello" data-smudge>(SAY <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink" color-interpolation-filters="sRGB" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink)" fill="#f0507a"><circle cx="12" cy="31" r="16"/><circle cx="34" cy="33" r="18"/><circle cx="56" cy="32" r="20"/><circle cx="78" cy="31" r="17"/><circle cx="100" cy="33" r="19"/><circle cx="122" cy="32" r="16"/><circle cx="144" cy="31" r="18"/><circle cx="166" cy="33" r="20"/><circle cx="188" cy="32" r="17"/><circle cx="210" cy="31" r="19"/><circle cx="232" cy="33" r="16"/><circle cx="254" cy="32" r="18"/><circle cx="276" cy="31" r="20"/><circle cx="298" cy="33" r="17"/><circle cx="320" cy="32" r="19"/><circle cx="342" cy="31" r="16"/><circle cx="364" cy="33" r="18"/><circle cx="386" cy="32" r="20"/><circle cx="408" cy="31" r="17"/><circle cx="430" cy="33" r="19"/><circle cx="452" cy="32" r="16"/><circle cx="474" cy="31" r="18"/><circle cx="496" cy="33" r="20"/><circle cx="518" cy="32" r="17"/><circle cx="540" cy="31" r="19"/><circle cx="562" cy="33" r="16"/><circle cx="584" cy="32" r="18"/></g></svg>HELLO</span>)</h2>
+    <p class="type contact-line"><a href="mailto:hi@earlc.com">hi@earlc.com</a> · <a href="resume.html">Resume</a></p>
+  </section>
+
+  </div>
+
+  <div id="view-docker" class="view" hidden>
+  <section class="lab case-hero" aria-label="Docker case study">
+    <a class="type back" href="#work">← Selected work</a>
+    <div class="lab-grid">
+      <h1 class="lab-name case-name" aria-label="Docker" data-smudge data-inkpush><span>D<i class="er er1">o</i><i class="er er2">c</i><i class="er er3">k</i><i class="er er4">e</i><i class="er er5">r</i></span></h1>
+      <figure class="case-fig hero-fig">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c1" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c1)" fill="#161514"><circle cx="235" cy="128" r="61"/><circle cx="94" cy="108" r="42"/><circle cx="257" cy="104" r="68"/><circle cx="179" cy="99" r="41"/><circle cx="247" cy="147" r="13"/><circle cx="148" cy="63" r="20"/><circle cx="242" cy="55" r="25"/><circle cx="314" cy="71" r="15"/><circle cx="347" cy="200" r="21"/><circle cx="56" cy="187" r="21"/><circle cx="228" cy="52" r="15"/><circle cx="48" cy="182" r="25"/><circle cx="93" cy="114" r="18"/><circle cx="98" cy="178" r="13"/><circle cx="317" cy="118" r="20"/><circle cx="374" cy="86" r="13"/></g></svg>
+        <span class="hero-frame"><img class="print" data-inkpush data-ink-r="0.34" alt="Collage of Docker Desktop, logs and Compose app screens" src="assets/collage.jpg"></span>
+        <figcaption class="type">Fig. 1 — Docker product surfaces, 2024–26</figcaption>
+      </figure>
+      <p class="case-thesis">Setting the foundation and <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c1" color-interpolation-filters="sRGB" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c1)" fill="#f0507a"><circle cx="12" cy="34" r="19"/><circle cx="31" cy="31" r="17"/><circle cx="58" cy="31" r="16"/><circle cx="81" cy="32" r="17"/><circle cx="102" cy="33" r="15"/><circle cx="123" cy="31" r="15"/><circle cx="146" cy="31" r="19"/><circle cx="168" cy="33" r="15"/><circle cx="186" cy="34" r="17"/><circle cx="207" cy="32" r="17"/><circle cx="230" cy="34" r="20"/><circle cx="257" cy="34" r="15"/><circle cx="276" cy="30" r="17"/><circle cx="300" cy="32" r="16"/><circle cx="322" cy="31" r="17"/><circle cx="340" cy="34" r="17"/><circle cx="366" cy="32" r="18"/><circle cx="389" cy="31" r="19"/><circle cx="406" cy="33" r="18"/><circle cx="431" cy="30" r="16"/><circle cx="453" cy="31" r="19"/><circle cx="477" cy="34" r="15"/><circle cx="493" cy="33" r="19"/><circle cx="517" cy="30" r="16"/><circle cx="543" cy="31" r="18"/><circle cx="562" cy="30" r="18"/><circle cx="586" cy="32" r="19"/></g></svg>building what's next.</span></p>
+      <div class="lab-meta type">
+        <div><span class="gray">Role</span><b>Senior Product Design Manager</b></div>
+        <div><span class="gray">Team</span><b>12 designers &amp; engineers</b></div>
+        <div><span class="gray">Years</span><b>2024–2026</b></div>
+      </div>
+      <nav class="contents" aria-label="Case study sheets">
+        <button type="button" data-go="d-brief"><span class="type gray">—</span><span class="ct">The brief</span></button>
+        <button type="button" data-go="d-org"><span class="type gray">00</span><span class="ct">Leading the org</span></button>
+        <button type="button" data-go="d-core"><span class="type gray">01</span><span class="ct">Stabilize</span></button>
+        <button type="button" data-go="d-billing"><span class="type gray">02</span><span class="ct">Accounts and billing</span></button>
+        <button type="button" data-go="d-ai"><span class="type gray">03</span><span class="ct">AI-native design team</span></button>
+        <button type="button" data-go="d-hub"><span class="type gray">04</span><span class="ct">Docker Hub</span></button>
+        <button type="button" data-go="d-agentic"><span class="type gray">05</span><span class="ct">Agentic platform</span></button>
+        <button type="button" data-go="d-real"><span class="type gray">06</span><span class="ct">Agents and governance</span></button>
+        <button type="button" data-go="d-reflect"><span class="type gray">07</span><span class="ct">Looking back</span></button>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sec" id="d-brief" aria-label="The brief">
+    <div class="sec-head type"><span>The brief</span><span class="gray">Sheet —</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">I helped lead Docker's design org through its transformation into an AI platform.</h2>
+      <p class="case-p">Docker was changing shape, from a developer tool into an AI platform that companies depend on. The product ran on a theme held together by overrides and custom code. I stepped in to lead the design org for six months while our head of design was on leave, and took the team through that change. It was a senior, capable group. What it needed from me was clear direction, clear ownership, and room to do its best work.</p>
+    </div>
+    <div class="tablewrap">
+      <table class="stats lv-table">
+        <caption>At a glance</caption>
+        <tbody>
+          <tr><td>Team</td><td>12 people: 10 product designers, 8 of them Staff-level, and 2 design-system engineers.</td></tr>
+          <tr><td>Scope</td><td>Docker Hub, Docker Desktop, accounts, billing, AI and agentic products, and the design system.</td></tr>
+          <tr><td>Partners</td><td>Product and engineering leaders across every department, in executive planning and prioritization.</td></tr>
+          <tr><td>Outcomes</td><td>$13.6M net-new ARR across revenue and retention work. The first major Docker Hub redesign in 5+ years. A design-system reset with 76% fewer theme overrides. The whole team moved to working with AI tooling.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="case-fig arc-fig">
+      <div class="arc rails" data-rails>
+        <svg class="rails-svg" aria-hidden="true"></svg>
+        <button type="button" class="rail-box" data-go="d-core" data-x="0" data-minw=".4" data-phase="Foundation"><span class="type gray">01</span>Stabilize</button>
+        <button type="button" class="rail-box" data-go="d-billing" data-x=".26"><span class="type gray">02</span>Accounts and billing</button>
+        <button type="button" class="rail-box" data-go="d-ai" data-x=".4" data-phase="Moving forward"><span class="type gray">03</span>AI-native design team</button>
+        <button type="button" class="rail-box" data-go="d-hub" data-x=".56"><span class="type gray">04</span>Docker Hub</button>
+        <button type="button" class="rail-box" data-go="d-agentic" data-x=".8" data-phase="Looking forward"><span class="type gray">05</span>Agentic platform</button>
+        <button type="button" class="rail-box" data-go="d-real" data-x="1"><span class="type gray">06</span>Agents and governance</button>
+      </div>
+      <figcaption class="type">Fig. 2 — Leading the org</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="d-org" aria-label="Leading the org">
+    <div class="sec-head type"><span>Leading the org</span><span class="gray">Sheet 00</span></div>
+    <div class="grid12 case-split">
+      <div class="case-text">
+        <h2 class="case-h">I put the people closest to the work in charge of quality and decisions.</h2>
+        <p class="case-p">With eight Staff designers on the team, reviewing harder wasn't going to raise the bar. Giving them broader product responsibility would, as long as everyone was pointed at the same priorities. <span class="guess">I set direction with product and engineering leadership, made the trade-offs visible, and pushed each Staff designer to own the calls in their area. I still held the bar for quality.</span></p>
+        <div class="tablewrap">
+          <table class="stats lv-table">
+            <tbody>
+              <tr><td>Set</td><td>Direction, in executive planning with product and engineering leadership, so design priorities were the company's priorities.</td></tr>
+              <tr><td>Clarified</td><td>Who owns what. Each Staff designer owned a product area end to end, and the system team owned tokens, components and primitives.</td></tr>
+              <tr><td>Shifted</td><td>Ownership to Staff designers, stretching each one with broader product responsibility. I also rebalanced who worked on what, based on each person's interests and strengths. Shared priorities and a shared quality bar kept everyone aligned.</td></tr>
+              <tr><td>Kept</td><td><span class="guess">A weekly critique and a shared roadmap view, so twelve people working on six surfaces still read as one team.</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figure class="case-fig side-fig">
+        <div class="spider" data-spider aria-label="Docker, with the product areas the org covered around it">
+          <svg class="rails-svg" aria-hidden="true"></svg>
+          <span class="rail-box spider-hub">Docker</span>
+          <span class="rail-box spider-node">AI Governance</span>
+          <span class="rail-box spider-node">Accounts and Billing</span>
+          <span class="rail-box spider-node">Docker Hub</span>
+          <span class="rail-box spider-node">Docker Desktop</span>
+          <span class="rail-box spider-node">Agentic Platform</span>
+          <span class="rail-box spider-node">Build Cloud</span>
+          <span class="rail-box spider-node">Sandboxes</span>
+        </div>
+        <figcaption class="type">Fig. 3 — The product areas the org covered</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="d-core" aria-label="Stabilize">
+    <div class="sec-head type"><span>Stabilize</span><span class="gray">Sheet 01</span></div>
+    <div class="grid12 case-split">
+      <div class="case-text">
+        <h2 class="case-h">We made foundational changes to the design system and visual direction for Docker's next chapter.</h2>
+        <div class="tablewrap">
+          <table class="stats lv-table">
+            <tbody>
+              <tr><td>Led</td><td>Explorations into Docker's design direction, and a reset of the design system and the theme underneath it.</td></tr>
+              <tr><td>Established</td><td>Visual design patterns for Docker to use, including for agents to consume.</td></tr>
+              <tr><td>Brought in</td><td>Design-system engineering into the design org, with a clear split. The system team owns tokens, components and primitives. Product designers own IA, flows and product-specific quality.</td></tr>
+              <tr><td>Prepared</td><td>The design system for consumption across all of Docker, by product teams and by agents.</td></tr>
+              <tr><td>Opened up</td><td>Room to experiment with new product directions, including early work toward Docker's agentic platform. Pieces of that exploration show up in Docker's newer products.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="figures-row">
+          <div class="num"><b>76%</b><span>fewer MUI theme overrides (~2,000 lines removed)</span></div>
+          <div class="num"><b class="small">Storybook, Chromatic, a11y checks</b><span>shipped as part of the reset, with a contribution model used across five product areas</span></div>
+        </div>
+      </div>
+      <figure class="case-fig side-fig card-stack">
+        <img class="print card-back" alt="Docker Design System documentation site, overview page" src="assets/ds.jpg">
+        <div class="stand-in card-front"><span class="type">Stand-in</span><p>Needed: a second version of the design system, overlapping the first.</p></div>
+        <figcaption class="type">Fig. 4 — Docker Design System</figcaption>
+      </figure>
+    </div>
+    <div class="shots2 shots1 full">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the visual design board from the reset, full width.</p></div><figcaption class="type">Fig. 5 — Visual design board</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="d-billing" aria-label="Accounts and billing">
+    <div class="sec-head type"><span>Accounts and billing</span><span class="gray">Sheet 02</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">Making complicated products easier to manage.</h2>
+      <p class="case-p">My team owned billing and subscriptions, and organization structure. Getting these wrong costs people money and trust. Whoever pays the bill needs to know what they'll be charged, and why, before it happens.</p>
+      <p class="case-p"><span class="guess">The subscription migration is a good example. Moving 75K+ subscriptions onto new plans is a change people feel in their bill. We made sure every customer could see what was changing, when, and what it would cost before they were charged. That kept the move from turning into support tickets and cancellations.</span></p>
+    </div>
+    <div class="shots2 shots1 full tall">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the plan-change or migration flow, showing what changes before it's billed.</p></div><figcaption class="type">Fig. 6 — Subscription migration</figcaption></figure>
+    </div>
+    <div class="tablewrap">
+      <table class="stats outcomes">
+        <caption>Summary Outcome Statistics</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Net-new ARR from the revenue &amp; retention work I led design across</td><td class="big-num">$13.6M</td></tr>
+          <tr><td>Subscriptions migrated</td><td class="big-num">75K+</td></tr>
+          <tr><td>Enterprise churn risk mitigated</td><td class="big-num">$3.5M</td></tr>
+          <tr><td>Revenue preserved through churn experimentation</td><td class="big-num">$300K+</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="d-ai" aria-label="AI-native design team">
+    <div class="sec-head type"><span>AI-native design team</span><span class="gray">Sheet 03</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">I moved the design team to AI-native product development.</h2>
+      <p class="case-p">I didn't prescribe one AI workflow. Each designer owned a different area to explore, and we shared what we learned often enough that nobody had to figure it out alone. What started as individual curiosity turned into a shared practice. By the end, designers worked in Claude Code as their main environment, with Figma and Miro for visual exploration and collaboration.</p>
+      <figure class="case-fig ai-fig">
+        <img class="print" alt="Slide titled A folder of notes your agent reads, showing a four-step flow" src="assets/ai.jpg">
+        <figcaption class="type">Fig. 7 — An agent-readable vault</figcaption>
+      </figure>
+      <p class="case-note">A designer built and shared his way of working with Obsidian to create a <em>Design Brain</em>.</p>
+    </div>
+    <div class="shots2">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a designer's working session in Claude Code: a prototype built straight from the brief.</p></div><figcaption class="type">Fig. 8 — Designing in code</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: a team show-and-tell or the shared library of patterns that came out of it.</p></div><figcaption class="type">Fig. 9 — Shared practice</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="d-hub" aria-label="Docker Hub">
+    <div class="sec-head type"><span>Docker Hub</span><span class="gray">Sheet 04</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">The first major redesign of Docker Hub in more than five years.</h2>
+      <p class="case-p">Hub is Docker's most visible surface. It handles billions of downloads a month, yet it's rarely where anyone decides what to use. Engineers search Google, ask in Slack, and keep spreadsheets for their security audits, then come to Hub once they already know the name. Years of features layered on features had left an interface that read like a history of miscellaneous decisions and broken promises.</p>
+      <p class="case-p">It started with a reframe. I asked Sean Brady, the Staff designer who owns Hub, to step back and look at it as a whole: it wasn't working, and it wasn't modern. He recast it, from a storage system with a search bar to a marketplace where trust is the currency. My job was giving him the room to pursue that, backing the direction, and getting it in front of the people who could move it.</p>
+    </div>
+    <div class="shots2">
+      <figure class="case-fig"><img class="print" alt="Docker Hub before the redesign: a blue welcome banner, create-repository and organization cards, and a grid of official images" src="assets/hub-before.jpg"><figcaption class="type">Fig. 10 — Hub, before</figcaption></figure>
+      <figure class="case-fig"><img class="print" alt="Redesigned Docker Hub: &quot;What are you building?&quot; with a search for Nginx showing matching filters, trusted results and an option to ask Gordon, Docker's AI assistant" src="assets/hub-after.jpg"><figcaption class="type">Fig. 11 — Hub, redesigned</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="d-agentic" aria-label="Agentic platform">
+    <div class="sec-head type"><span>Agentic platform</span><span class="gray">Sheet 05</span></div>
+    <div class="grid12">
+      <div class="stand-in copy-in"><span class="type">Copy needed</span><p>A paragraph on the agentic platform Docker built: what it is, how Hub connects to it, and the design team's part in it. Moved here from the Hub sheet so you can decide whether it needs its own section.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="d-real" aria-label="Agents and governance">
+    <div class="sec-head type"><span>Agents and governance</span><span class="gray">Sheet 06</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">We have an entirely new set of users to support: agents.</h2>
+      <p class="case-p">With agents taking on new roles in a company, the trust problem gets bigger. My team owned AI governance: an admin needs a clear view of what their people and agents are doing, and what they're allowed to do, set once and applied everywhere.</p>
+      <figure class="case-fig gov-fig" data-gov>
+        <div class="gov">
+          <div class="gov-card">
+            <span class="type gray">Org policy</span>
+            <b class="gov-title">postgres / mcp-server</b>
+            <span class="type gray">8 tools · read and write</span>
+            <span class="gov-status type"><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3.5 8.5l3 3 6-7"/></svg><i class="g-pend">Pending</i><i class="g-ok">Approved</i></span>
+            <span class="gov-scope type"><span class="gray">Scope</span><span class="chip">Engineering</span><span class="chip">Data science</span></span>
+          </div>
+          <div class="gov-wire" aria-hidden="true"><i></i></div>
+          <div class="gov-card">
+            <span class="gov-head"><span class="type gray">Developer machines</span><span class="type gov-live">Live</span></span>
+            <span class="gov-grid" aria-hidden="true"></span>
+            <span class="gov-count"><b>0</b><span class="type gray">/ 1,280 machines updated</span></span>
+          </div>
+        </div>
+        <figcaption class="type">Fig. 12 — Define once, propagate everywhere (illustrative)</figcaption>
+      </figure>
+      <p class="case-p">So we prototyped the riskiest version: an agent that finds, buys and applies what a team needs. The design work was making it easy for a person to set the limits and rules up front, so agents can work inside those bounds without someone approving every step. It's the delegation, approvals and control work behind Docker's first generation of agentic products. <span class="guess">What's shown here is an R&amp;D prototype, not a shipped flow.</span></p>
+    </div>
+    <div class="shots3">
+      <figure class="case-fig"><img class="print" alt="Research table: Agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="assets/v1.jpg"><figcaption class="type">Fig. 13 — Agents vs. Docker Hub</figcaption></figure>
+      <figure class="case-fig"><img class="print" alt="Prototype screen asking What are you building?" src="assets/v2.jpg"><figcaption class="type">Fig. 14 — Prototype entry</figcaption></figure>
+      <figure class="case-fig"><img class="print" alt="Prototype screen with an approval request" src="assets/v3.jpg"><figcaption class="type">Fig. 15 — Escalation</figcaption></figure>
+    </div>
+    <div class="shots2 shots1">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: agent spend limits and permissions in team settings.</p></div><figcaption class="type">Fig. 16 — Governing what an agent can do</figcaption></figure>
+    </div>
+    <ol class="steps">
+      <li><span class="type gray">01</span><h3>Sets budget &amp; permissions</h3><p>A platform engineer defines what the agent can spend and touch.</p></li>
+      <li><span class="type gray">02</span><h3>Agent finds the work</h3><p>Scans for vulnerabilities against real, structured data.</p></li>
+      <li><span class="type gray">03</span><h3>Escalates at the ceiling</h3><p>Hits its spend limit, asks a human for approval.</p></li>
+      <li><span class="type gray">04</span><h3>Applies the policy</h3><p>In the prototype: four minutes, two human decisions, and an audit trail for work that used to take weeks.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="d-reflect" aria-label="Looking back">
+    <div class="sec-head type"><span>Looking back</span><span class="gray">Sheet 07</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">What I'd keep, and what I'd do sooner.</h2>
+      <div class="stand-in copy-in"><span class="type">Note for Earl</span><p>Add your own content here: the lessons in your words. The three rows below are placeholders.</p></div>
+    </div>
+    <div class="tablewrap">
+      <table class="stats lv-table">
+        <tbody>
+          <tr><td>Hardest</td><td><span class="guess">Leading a senior org in an interim role. The authority was real but temporary, so the work had to stand on clarity and trust, not on the title.</span></td></tr>
+          <tr><td>Keep</td><td><span class="guess">Handing ownership to Staff designers early. Decisions got faster and the work got better once the people closest to it were the ones deciding.</span></td></tr>
+          <tr><td>Sooner</td><td><span class="guess">Put numbers on the Hub work from day one. We had conviction before we had measures, and measures are what move a roadmap.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec case-end" aria-label="Next">
+    <div class="sec-head type"><span>End of case</span><span class="gray">Sheet 08</span></div>
+    <div class="end-row">
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#digitalocean">Next: DigitalOcean →</a>
+    </div>
+  </section>
+  </div>
+
+  <div id="view-digitalocean" class="view" hidden>
+  <section class="lab case-hero" aria-label="DigitalOcean case study">
+    <a class="type back" href="#work">← Selected work</a>
+    <div class="lab-grid">
+      <h1 class="lab-name case-name long" aria-label="DigitalOcean" data-smudge data-inkpush><span>Digital</span><span><i class="er er1">O</i><i class="er er2">c</i><i class="er er3">e</i><i class="er er4">a</i><i class="er er5">n</i></span></h1>
+      <figure class="case-fig hero-fig">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c2" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c2)" fill="#161514"><circle cx="147" cy="156" r="42"/><circle cx="237" cy="133" r="37"/><circle cx="280" cy="194" r="40"/><circle cx="122" cy="122" r="56"/><circle cx="267" cy="188" r="19"/><circle cx="235" cy="93" r="15"/><circle cx="187" cy="200" r="26"/><circle cx="373" cy="125" r="17"/><circle cx="243" cy="63" r="22"/><circle cx="290" cy="246" r="25"/><circle cx="276" cy="143" r="13"/><circle cx="130" cy="186" r="15"/><circle cx="42" cy="91" r="13"/><circle cx="67" cy="88" r="16"/><circle cx="170" cy="118" r="23"/><circle cx="156" cy="81" r="21"/></g></svg>
+        <div class="stand-in" data-inkpush data-ink-r="0.34"><span class="type">Stand-in</span><p>Needed: a real DigitalOcean account/team settings screen, or the design-system documentation site, circa 2019–2022.</p></div>
+        <figcaption class="type">Fig. 1 — Image to come</figcaption>
+      </figure>
+      <p class="case-thesis">Raising the standard <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c2" color-interpolation-filters="sRGB" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c2)" fill="#f0507a"><circle cx="12" cy="32" r="16"/><circle cx="32" cy="33" r="19"/><circle cx="58" cy="32" r="19"/><circle cx="77" cy="33" r="20"/><circle cx="103" cy="34" r="15"/><circle cx="125" cy="31" r="20"/><circle cx="147" cy="30" r="18"/><circle cx="164" cy="31" r="20"/><circle cx="187" cy="31" r="17"/><circle cx="212" cy="34" r="19"/><circle cx="229" cy="30" r="19"/><circle cx="251" cy="33" r="17"/><circle cx="279" cy="31" r="15"/><circle cx="300" cy="32" r="20"/><circle cx="320" cy="31" r="19"/><circle cx="344" cy="30" r="15"/><circle cx="361" cy="31" r="20"/><circle cx="384" cy="30" r="17"/><circle cx="407" cy="31" r="19"/><circle cx="427" cy="34" r="19"/><circle cx="450" cy="33" r="15"/><circle cx="473" cy="33" r="16"/><circle cx="493" cy="30" r="18"/><circle cx="515" cy="33" r="18"/><circle cx="538" cy="30" r="15"/><circle cx="560" cy="30" r="18"/><circle cx="586" cy="33" r="18"/></g></svg>as the company scaled.</span></p>
+      <div class="lab-meta type">
+        <div><span class="gray">Role</span><b>Senior Product Design Manager</b></div>
+        <div><span class="gray">Years</span><b>2015–17 · 2019–22</b></div>
+        <div><span class="gray">Sheets</span><b>6</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="The case">
+    <div class="sec-head type"><span>The case</span><span class="gray">Sheet 01</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">Growing the product and the design org at the same time.</h2>
+    </div>
+    <div class="tablewrap">
+      <table class="stats lv-table">
+        <tbody>
+          <tr><td>Challenge</td><td>DigitalOcean was growing from a tool for individual developers into a public company with five business units. The product and the design org had to grow up at the same time.</td></tr>
+          <tr><td>Contribution</td><td>I led the redesign of account and team identity, billing, and roles and permissions. I grew the design team from 8 to 16 with a new leadership layer, and built the framework we used to bring three acquired products into one experience.</td></tr>
+          <tr><td>Design system</td><td>A new design system that cut page-load time 75%, met WCAG AA, and improved screen-reader support.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="do-tours" aria-label="Two tours">
+    <div class="sec-head type"><span>Two tours</span><span class="gray">Sheet 02</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">I joined a developer tool, left, and came back to a company.</h2>
+      <p class="case-p">My first stretch, from 2015 to 2017, was as Design Manager and lead product designer, while DigitalOcean repositioned its product and brand beyond its early developer audience. <span class="guess">I managed five designers and a content strategist,</span> led design across the new web properties and product experiences behind the move upmarket, and designed DigitalOcean's first alerting product.</p>
+      <p class="case-p"><span class="guess">When I came back in 2019, after two years at Facebook, the company had five business units and was on its way to going public. The problems had moved from individual screens to how the whole product fit together.</span></p>
+    </div>
+  </section>
+
+  <section class="sec" id="do-org" aria-label="Growing the org">
+    <div class="sec-head type"><span>Growing the org</span><span class="gray">Sheet 03</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">I doubled the design team and built the leadership layer it needed to keep growing.</h2>
+      <p class="case-p">Between 2019 and 2022 the design team grew from 8 to 16 designers, and I added a leadership layer as the product portfolio expanded. <span class="guess">Sixteen designers across five business units can't all report to one person and still get real support, so the new layer put a design leader close to each part of the product.</span></p>
+      <div class="stand-in copy-in"><span class="type">Note for Earl</span><p>This is the sheet a head of design will read hardest. Add: how many leads you created, and whether they were promotions or hires; how you hired (what you looked for, how you ran the loop); one person you grew and what changed for them; and one hard people call you made.</p></div>
+    </div>
+    <div class="tablewrap">
+      <table class="stats lv-table">
+        <tbody>
+          <tr><td>Grew</td><td>The team from 8 to 16 designers, as DigitalOcean expanded into new business areas.</td></tr>
+          <tr><td>Built</td><td><span class="guess">A layer of design leads between me and the team, so every designer had a manager close to their product area.</span></td></tr>
+          <tr><td>Developed</td><td>Senior designers into broader product and leadership roles as the company expanded.</td></tr>
+          <tr><td>Organized</td><td><span class="guess">Design around the five business units, with a shared quality bar and a shared system so the product still felt like one company.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="shots2 shots1">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the design org before and after: 8 designers, then 16 with the leadership layer. This can be drawn as a diagram once you confirm the shape.</p></div><figcaption class="type">Fig. 2 — The design org, 2019 and 2022</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="do-accounts" aria-label="Accounts and teams">
+    <div class="sec-head type"><span>Accounts and teams</span><span class="gray">Sheet 04</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">From one developer's account to a whole company's.</h2>
+      <p class="case-p">DigitalOcean grew up as a tool for individual developers. Larger organizations needed teams, roles and shared billing. I led the rework of how people, teams, projects and infrastructure fit together in the product: identity and secure sign-in, billing, roles and permissions, and account management.</p>
+      <p class="case-p"><span class="guess">The hard part was changing the model under people who already depended on it. Every existing account had to keep working while teams, roles and shared billing were added around it.</span></p>
+      <div class="stand-in copy-in"><span class="type">Note for Earl</span><p>Name one design decision here and what it changed, for example how you modelled teams against projects, or how permissions were shown. A metric or a customer quote would make this sheet.</p></div>
+    </div>
+    <div class="shots2">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: team and roles settings, before and after.</p></div><figcaption class="type">Fig. 3 — Teams and roles</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the account model: how people, teams, projects and resources relate.</p></div><figcaption class="type">Fig. 4 — The account model</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="do-system" aria-label="Acquisitions and the system">
+    <div class="sec-head type"><span>Acquisitions and the system</span><span class="gray">Sheet 05</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">One experience out of three acquisitions, on a faster, accessible system.</h2>
+      <p class="case-p">I created the framework we used to bring acquired products into the DigitalOcean experience and brand, and we used it across three major acquisitions. Alongside it, we built a new design system that cut page-load time by 75%, met WCAG AA, and improved screen-reader support.</p>
+      <p class="case-p"><span class="guess">The framework set what had to match on day one, like brand, navigation, sign-in and billing, and what could keep its own patterns until the product team was ready to move.</span></p>
+      <div class="stand-in copy-in"><span class="type">Note for Earl</span><p>Which three acquisitions? Name them if you can. Also confirm the 75% and WCAG AA figures; they're still marked Confirm on the resume.</p></div>
+    </div>
+    <div class="shots2">
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: an acquired product before and after it joined the DigitalOcean experience.</p></div><figcaption class="type">Fig. 5 — Bringing an acquisition in</figcaption></figure>
+      <figure class="case-fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the design system documentation site, circa 2021.</p></div><figcaption class="type">Fig. 6 — The design system</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="By the numbers">
+    <div class="sec-head type"><span>By the numbers</span><span class="gray">Sheet 06</span></div>
+    <div class="tablewrap">
+      <table class="stats outcomes">
+        <caption>Summary Outcome Statistics</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Design team, with a new leadership layer</td><td class="big-num">8 → 16</td></tr>
+          <tr><td>Page-load time cut by the new design system</td><td class="big-num">75%</td></tr>
+          <tr><td>Accessibility standard met</td><td class="big-num">AA</td></tr>
+          <tr><td>Acquired products brought into one experience</td><td class="big-num">3</td></tr>
+          <tr><td>Business units designed across</td><td class="big-num">5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote type gray">Note: DigitalOcean's $650M+ ARR and 34% YoY growth are the company's results during this period, not metrics this work alone produced.</p>
+  </section>
+
+  <section class="sec case-end" aria-label="Next">
+    <div class="sec-head type"><span>End of case</span><span class="gray">Sheet 07</span></div>
+    <div class="end-row">
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#facebook">Next: Facebook →</a>
+    </div>
+  </section>
+  </div>
+
+  <div id="view-facebook" class="view" hidden>
+  <section class="lab case-hero" aria-label="Facebook case study">
+    <a class="type back" href="#work">← Selected work</a>
+    <div class="lab-grid">
+      <h1 class="lab-name case-name" aria-label="Facebook" data-smudge data-inkpush><span>Fac<i class="er er1">e</i><i class="er er2">b</i><i class="er er3">o</i><i class="er er4">o</i><i class="er er5">k</i></span></h1>
+      <figure class="case-fig hero-fig">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c3" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c3)" fill="#161514"><circle cx="155" cy="149" r="53"/><circle cx="315" cy="137" r="68"/><circle cx="234" cy="213" r="64"/><circle cx="214" cy="108" r="55"/><circle cx="236" cy="119" r="20"/><circle cx="279" cy="53" r="23"/><circle cx="336" cy="260" r="23"/><circle cx="371" cy="149" r="25"/><circle cx="168" cy="121" r="20"/><circle cx="373" cy="102" r="13"/><circle cx="53" cy="121" r="26"/><circle cx="170" cy="94" r="26"/><circle cx="58" cy="231" r="17"/><circle cx="88" cy="207" r="17"/><circle cx="149" cy="171" r="16"/><circle cx="188" cy="41" r="17"/></g></svg>
+        <span class="hero-frame"><img class="print" data-inkpush data-ink-r="0.34" alt="Grid of nine research participants photographed during sessions in India" src="assets/fb-research.jpg"></span>
+        <figcaption class="type">Fig. 1 — Research participants in India</figcaption>
+      </figure>
+      <p class="case-thesis">Making <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c3" color-interpolation-filters="sRGB" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c3)" fill="#f0507a"><circle cx="14" cy="30" r="15"/><circle cx="36" cy="32" r="16"/><circle cx="54" cy="31" r="20"/><circle cx="75" cy="34" r="15"/><circle cx="101" cy="33" r="15"/><circle cx="119" cy="30" r="16"/><circle cx="142" cy="34" r="19"/><circle cx="163" cy="34" r="16"/><circle cx="190" cy="34" r="18"/><circle cx="208" cy="33" r="19"/><circle cx="231" cy="30" r="16"/><circle cx="256" cy="33" r="17"/><circle cx="275" cy="31" r="16"/><circle cx="301" cy="32" r="15"/><circle cx="317" cy="33" r="15"/><circle cx="341" cy="32" r="19"/><circle cx="363" cy="30" r="20"/><circle cx="386" cy="34" r="15"/><circle cx="408" cy="30" r="19"/><circle cx="429" cy="34" r="17"/><circle cx="453" cy="31" r="20"/><circle cx="471" cy="30" r="20"/><circle cx="494" cy="32" r="15"/><circle cx="521" cy="31" r="15"/><circle cx="540" cy="32" r="18"/><circle cx="564" cy="32" r="16"/><circle cx="583" cy="32" r="16"/></g></svg>credibility visible.</span></p>
+      <div class="lab-meta type">
+        <div><span class="gray">Area</span><b>News credibility</b></div>
+        <div><span class="gray">Years</span><b>2017–2019</b></div>
+        <div><span class="gray">Sheets</span><b>3</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="The case">
+    <div class="sec-head type"><span>The case</span><span class="gray">Sheet 01</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">Designing for trust on a feed of over a billion people.</h2>
+    </div>
+    <div class="tablewrap">
+      <table class="stats lv-table">
+        <tbody>
+          <tr><td>Challenge</td><td>Designing for trust and misinformation on a feed of over a billion people, as "fake news" became a global crisis.</td></tr>
+          <tr><td>Contribution</td><td>I went to India myself instead of designing from a brief shaped by the US and EU teams. People there got their news through WhatsApp and Facebook groups more than links. I pushed for partnering with independent fact-checkers instead of building an internal "truth engine."</td></tr>
+          <tr><td>Outcome</td><td>Shipped publisher logos, About This Publisher, and Trust Project indicators.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Research in India">
+    <div class="sec-head type"><span>Research in India</span><span class="gray">Sheet 02</span></div>
+    <div class="grid12">
+      <div class="case-text">
+        <h2 class="case-h">The problem looked different outside the US and EU.</h2>
+        <p class="case-p" style="max-width:46ch">Research in India showed people got news through WhatsApp and Facebook groups, not links. So instead of building an internal "truth engine," we partnered with independent fact-checkers.</p>
+      </div>
+      <figure class="case-fig side-fig phone-fig">
+        <img class="print" alt="Phone showing a Facebook feed post with a news publisher's logo on the link preview" src="assets/fb-phone.jpg">
+        <figcaption class="type">Fig. 2 — Publisher brand awareness experiment</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="Outcomes">
+    <div class="sec-head type"><span>Outcomes</span><span class="gray">Sheet 03</span></div>
+    <div class="tablewrap">
+      <table class="stats outcomes">
+        <caption>Summary Outcome Statistics</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Drop in views once an article was rated as containing misinformation</td><td class="big-num">~80%</td></tr>
+          <tr><td>Fact-checking partners, across 14 countries</td><td class="big-num">25</td></tr>
+          <tr><td>Publisher logos, About This Publisher, Trust Project indicators</td><td class="big-num">Shipped</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote type gray">Note: the ~80% drop was a program-level result from the team's combined work, including a label-vs-demote call that was a group decision, not mine alone.</p>
+  </section>
+
+  <section class="sec case-end" aria-label="Next">
+    <div class="sec-head type"><span>End of case</span><span class="gray">Sheet 04</span></div>
+    <div class="end-row">
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#nokia-rebel">Next: Nokia REBEL →</a>
+    </div>
+  </section>
+  </div>
+
+  <div id="view-nokia-rebel" class="view" hidden>
+  <section class="lab case-hero" aria-label="Nokia REBEL case study">
+    <a class="type back" href="#work">← Selected work</a>
+    <div class="lab-grid">
+      <h1 class="lab-name case-name" aria-label="Nokia REBEL" data-smudge data-inkpush><span>Nokia</span><span><i class="er er1">R</i><i class="er er2">E</i><i class="er er3">B</i><i class="er er4">E</i><i class="er er5">L</i></span></h1>
+      <figure class="case-fig hero-fig">
+        <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true"><defs><filter id="goo-c4" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs><g filter="url(#goo-c4)" fill="#161514"><circle cx="109" cy="192" r="38"/><circle cx="187" cy="128" r="38"/><circle cx="85" cy="107" r="56"/><circle cx="97" cy="97" r="44"/><circle cx="305" cy="115" r="20"/><circle cx="193" cy="222" r="26"/><circle cx="72" cy="141" r="23"/><circle cx="270" cy="132" r="14"/><circle cx="266" cy="159" r="25"/><circle cx="63" cy="157" r="23"/><circle cx="303" cy="198" r="13"/><circle cx="246" cy="97" r="17"/><circle cx="284" cy="153" r="24"/><circle cx="165" cy="79" r="13"/><circle cx="329" cy="130" r="26"/><circle cx="60" cy="195" r="17"/></g></svg>
+        <span class="hero-frame"><img class="print" data-inkpush data-ink-r="0.34" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared adventure clips" src="assets/nokia.jpg"></span>
+        <figcaption class="type">Fig. 1 — Final web design</figcaption>
+      </figure>
+      <p class="case-thesis">Challenging the brief to find <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink-c4" color-interpolation-filters="sRGB" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink-c4)" fill="#f0507a"><circle cx="9" cy="32" r="20"/><circle cx="37" cy="31" r="18"/><circle cx="55" cy="30" r="18"/><circle cx="79" cy="33" r="19"/><circle cx="97" cy="34" r="18"/><circle cx="123" cy="32" r="19"/><circle cx="147" cy="34" r="18"/><circle cx="166" cy="31" r="15"/><circle cx="191" cy="30" r="15"/><circle cx="210" cy="31" r="15"/><circle cx="230" cy="34" r="18"/><circle cx="252" cy="33" r="19"/><circle cx="277" cy="32" r="19"/><circle cx="296" cy="33" r="15"/><circle cx="317" cy="34" r="15"/><circle cx="340" cy="30" r="16"/><circle cx="363" cy="32" r="15"/><circle cx="387" cy="34" r="15"/><circle cx="411" cy="34" r="20"/><circle cx="432" cy="30" r="15"/><circle cx="455" cy="34" r="18"/><circle cx="477" cy="32" r="17"/><circle cx="497" cy="33" r="16"/><circle cx="516" cy="30" r="17"/><circle cx="537" cy="34" r="17"/><circle cx="561" cy="31" r="20"/><circle cx="585" cy="30" r="19"/></g></svg>the real problem.</span></p>
+      <div class="lab-meta type">
+        <div><span class="gray">Role</span><b>Sole designer</b></div>
+        <div><span class="gray">Years</span><b>2014–2015</b></div>
+        <div><span class="gray">Product</span><b>Outdoor adventure camera</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="The case">
+    <div class="sec-head type"><span>The case</span><span class="gray">Sheet 01</span></div>
+    <div class="grid12">
+      <h2 class="case-h wide">The brief said maps. The problem was sharing.</h2>
+    </div>
+    <div class="tablewrap">
+      <table class="stats lv-table">
+        <tbody>
+          <tr><td>The fight</td><td>As the only designer on the project, I pushed back on a "mappiness" mandate handed down from Nokia HERE's maps brand.</td></tr>
+          <tr><td>The insight</td><td>About 99% of GoPro footage never got shared. The real problem was how hard it was to get from capture to share, not navigation.</td></tr>
+          <tr><td>The work</td><td>Quick capture → auto-upload → session mapping → shareable reels with music, assembled before Strava or Instagram Reels existed in this form.</td></tr>
+          <tr><td>Honest outcome</td><td>It never shipped. The project was wound down in a Nokia layoff right before launch. The only validation was the craft: Best of Behance and 56,229 views.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-label="The flow">
+    <div class="sec-head type"><span>The flow</span><span class="gray">Sheet 02</span></div>
+    <ol class="steps">
+      <li><span class="type gray">01</span><h3>Quick capture</h3></li>
+      <li><span class="type gray">02</span><h3>Auto-upload</h3></li>
+      <li><span class="type gray">03</span><h3>Session mapping</h3></li>
+      <li><span class="type gray">04</span><h3>Shareable reels with music</h3></li>
+    </ol>
+    <p class="case-p flow-note">Assembled before Strava or Instagram Reels existed in this form.</p>
+  </section>
+
+  <section class="sec" aria-label="Outcomes">
+    <div class="sec-head type"><span>Outcomes</span><span class="gray">Sheet 03</span></div>
+    <div class="tablewrap">
+      <table class="stats outcomes">
+        <caption>Summary Outcome Statistics</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col" style="text-align:right">Value</th></tr></thead>
+        <tbody>
+          <tr><td>GoPro footage that never got shared, the insight behind the work</td><td class="big-num">~99%</td></tr>
+          <tr><td>Behance views, featured in Best of Behance</td><td class="big-num">56,229</td></tr>
+          <tr><td>Shipped</td><td class="big-num">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec case-end" aria-label="Next">
+    <div class="sec-head type"><span>End of case</span><span class="gray">Sheet 04</span></div>
+    <div class="end-row">
+      <a class="type next-link" href="#work">← Back to selected work</a>
+      <a class="end-link" href="#docker">Next: Docker →</a>
+    </div>
+  </section>
+  </div>
+
+  <footer class="typed type">
+    <div class="a"><p>© Earl Carlson · 2026</p></div>
+    <div class="c"><nav aria-label="Footer"><a href="#top">Back to top ↑</a></nav></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var jobs = [
+    ["Neighborland", "2010–13", [[2010, 2013]]],
+    ["Wikia", "2013–14", [[2013, 2014]]],
+    ["Nokia", "2014–15", [[2014, 2015]]],
+    ["DigitalOcean", "2015–17 · 2019–22", [[2015, 2017], [2019, 2022]]],
+    ["Facebook", "2017–18", [[2017, 2018]]],
+    ["Creative sabbatical", "2023–24", [[2023, 2024]], "s"],
+    ["Docker", "2024–26", [[2024, 2026]]]
+  ];
+  var A = 2010, B = 2026, body = document.getElementById("stats-body"), total = 0;
+  jobs.forEach(function (j) {
+    var yrs = j[2].reduce(function (s, p) { return s + (p[1] - p[0]); }, 0); total += yrs;
+    var tr = document.createElement("tr");
+    var td = function (t, c) { var e = document.createElement("td"); if (c) e.className = c; e.textContent = t; tr.appendChild(e); return e; };
+    td(j[0]); td(j[1]); td(yrs + (yrs === 1 ? " yr" : " yrs"), "num");
+    var cell = td(""), track = document.createElement("div"); track.className = "track";
+    j[2].forEach(function (p, i) {
+      var b = document.createElement("div"); b.className = "bar" + (j[3] ? " " + j[3] : "");
+      b.style.left = ((p[0] - A) / (B - A) * 100) + "%"; b.style.width = ((p[1] - p[0]) / (B - A) * 100) + "%";
+      track.appendChild(b);
+    });
+    cell.appendChild(track); body.appendChild(tr);
+  });
+  // total is the span of the career, 2010 to 2026, now that the sabbatical accounts for the long gap
+  document.getElementById("stats-total").textContent = (B - A) + " yrs";
+
+})();
+
+(function () {
+  // one page, two views: the homepage and the Docker case study (#docker)
+  // one page, several views: the homepage and one per case study (#docker, #digitalocean, #facebook, #nokia-rebel)
+  var cases = ["docker", "digitalocean", "facebook", "nokia-rebel"], current = null;
+  function view(name) { return document.getElementById("view-" + name); }
+  function show(el) { el.hidden = false; el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); }
+  // view changes: the visible page breaks into ink particles, a splash of ink in the next page's colour spreads from
+  // where you clicked until it covers the screen, then the next page gathers back out of particles. Case studies are
+  // dark (body.dark), so going in floods the screen with the panel colour and coming back floods it with paper.
+  var noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, busy = false;
+  var fxc = document.createElement("canvas"); fxc.className = "ink-fx"; fxc.setAttribute("aria-hidden", "true"); document.body.appendChild(fxc);
+  var fx = fxc.getContext("2d"), lastPt = null;
+  window.addEventListener("pointerdown", function (e) { lastPt = { x: e.clientX, y: e.clientY, at: Date.now() }; }, true);
+  var BG = { light: "#e8e6de", dark: "#262523" };
+  function theme(name) { document.body.classList.toggle("dark", name === "dark"); }
+  function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
+
+  // render what is on screen inside root into particles: boxes, borders, svg ink and text go to a canvas that is
+  // sampled into small squares; images become tiles drawn from a pre-rendered copy
+  function capture(root) {
+    var W = innerWidth, H = innerHeight, c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d", { willReadFrequently: true }), pageBg = getComputedStyle(document.body).backgroundColor, imgs = [];
+    function onScreen(r) { return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W; }
+    function solid(col) { return col && col !== "transparent" && !/rgba\(.*,\s*0\)$/.test(col) && col !== pageBg; }
+    root.querySelectorAll("*").forEach(function (el) {
+      if (el.closest("svg")) return;
+      var r = el.getBoundingClientRect(); if (!onScreen(r)) return;
+      var cs = getComputedStyle(el); if (cs.visibility === "hidden" || +cs.opacity === 0) return;
+      if (solid(cs.backgroundColor) && el.tagName !== "IMG") { g.fillStyle = cs.backgroundColor; g.fillRect(r.left, r.top, r.width, r.height); }
+      var bt = parseFloat(cs.borderTopWidth), br = parseFloat(cs.borderRightWidth), bb = parseFloat(cs.borderBottomWidth), bl = parseFloat(cs.borderLeftWidth);
+      if (bt && cs.borderTopStyle !== "none") { g.fillStyle = cs.borderTopColor; g.fillRect(r.left, r.top, r.width, bt); }
+      if (bb && cs.borderBottomStyle !== "none") { g.fillStyle = cs.borderBottomColor; g.fillRect(r.left, r.bottom - bb, r.width, bb); }
+      if (bl && cs.borderLeftStyle !== "none") { g.fillStyle = cs.borderLeftColor; g.fillRect(r.left, r.top, bl, r.height); }
+      if (br && cs.borderRightStyle !== "none") { g.fillStyle = cs.borderRightColor; g.fillRect(r.right - br, r.top, br, r.height); }
+      if (el.tagName === "IMG" && el.complete && el.naturalWidth) imgs.push({ el: el, cs: cs, x: r.left + bl + parseFloat(cs.paddingLeft), y: r.top + bt + parseFloat(cs.paddingTop), w: r.width - bl - br - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), h: r.height - bt - bb - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) });
+    });
+    // svg ink: circles (blurred and thresholded below when their group is gooey, like the svg) and rects
+    root.querySelectorAll("svg").forEach(function (svg) {
+      var sr = svg.getBoundingClientRect(); if (!onScreen(sr)) return;
+      var groups = svg.querySelectorAll("g[filter]"), parts = groups.length ? groups : [svg];
+      var pad = 40, bx = Math.floor(sr.left - pad), by = Math.floor(sr.top - pad), bw = Math.ceil(sr.width + pad * 2), bh = Math.ceil(sr.height + pad * 2);
+      Array.prototype.forEach.call(parts, function (grp) {
+        var t = document.createElement("canvas"); t.width = Math.ceil(bw / 2); t.height = Math.ceil(bh / 2); var tg = t.getContext("2d"), blur = 0;
+        var fm = /url\(["']?#([^"')]+)/.exec(grp.getAttribute && grp.getAttribute("filter") || ""), f = fm && document.getElementById(fm[1]);
+        grp.querySelectorAll("circle, rect").forEach(function (sh) {
+          var m = sh.getScreenCTM(); if (!m) return;
+          tg.fillStyle = getComputedStyle(sh).fill; if (tg.fillStyle === "none") return;
+          tg.setTransform(m.a / 2, m.b / 2, m.c / 2, m.d / 2, (m.e - bx) / 2, (m.f - by) / 2);
+          if (sh.tagName === "circle") { tg.beginPath(); tg.arc(+sh.getAttribute("cx"), +sh.getAttribute("cy"), +sh.getAttribute("r"), 0, 7); tg.fill(); }
+          else tg.fillRect(+sh.getAttribute("x") || 0, +sh.getAttribute("y") || 0, +sh.getAttribute("width") || 0, +sh.getAttribute("height") || 0);
+          if (f && !blur) { var gb = f.querySelector("feGaussianBlur"); blur = gb ? +gb.getAttribute("stdDeviation") * Math.sqrt(Math.abs(m.a * m.d)) : 0; }
+        });
+        if (blur) { // blur at half size on a canvas just big enough, then thresholding in the sampler makes it goo
+          var t2 = document.createElement("canvas"); t2.width = t.width; t2.height = t.height; var t2g = t2.getContext("2d");
+          t2g.filter = "blur(" + (blur / 2).toFixed(1) + "px)"; t2g.drawImage(t, 0, 0); t = t2;
+        }
+        g.drawImage(t, bx, by, bw, bh);
+      });
+    });
+    // text, one glyph at a time at its laid-out position
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), range = document.createRange(), n;
+    while ((n = walker.nextNode())) {
+      var par = n.parentElement; if (!par || par.closest("svg") || !n.textContent.trim()) continue;
+      range.selectNodeContents(n); var nr = range.getBoundingClientRect(); if (!onScreen(nr)) continue;
+      var cs = getComputedStyle(par); if (cs.visibility === "hidden") continue;
+      g.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily; g.fillStyle = cs.color; g.textBaseline = "alphabetic";
+      var txt = n.textContent, up = cs.textTransform === "uppercase", ls = parseFloat(cs.letterSpacing) || 0;
+      for (var i = 0; i < txt.length; i++) {
+        var ch = txt[i]; if (!ch.trim()) continue;
+        range.setStart(n, i); range.setEnd(n, i + 1); var r = range.getClientRects()[0]; if (!r || !onScreen(r)) continue;
+        if (up) ch = ch.toUpperCase();
+        var m = g.measureText(ch), fa = m.fontBoundingBoxAscent || parseFloat(cs.fontSize) * .9, fd = m.fontBoundingBoxDescent || parseFloat(cs.fontSize) * .25;
+        // canvas ignores font-variation-settings (the headings' narrowed "wdth"), so squeeze each glyph to its real advance
+        var k = m.width > 0 ? Math.max(.6, Math.min(1.2, (r.width - ls) / m.width)) : 1;
+        g.setTransform(k, 0, 0, 1, r.left, r.top + (r.height - fa - fd) / 2 + fa); g.fillText(ch, 0, 0);
+      }
+      g.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    // sample into particles: one pass on a 2px grid, then thin to a coarser grid if there are too many
+    var data = g.getImageData(0, 0, W, H).data, cap = Math.ceil(W / 2) * Math.ceil(H / 2), sx2 = new Int16Array(cap), sy2 = new Int16Array(cap), sk = new Int32Array(cap), m2 = 0, x, y, o;
+    for (y = 0; y < H; y += 2) for (x = 0, o = y * W * 4; x < W; x += 2, o += 8) {
+      if (data[o + 3] <= 110) continue;
+      sx2[m2] = x; sy2[m2] = y; sk[m2++] = o; }
+    var step = Math.max(2, 2 * Math.round(Math.sqrt(m2 / 16000))), keep = step / 2, pal = [], palIx = new Map(), buckets = [];
+    for (var i = 0; i < m2; i++) {
+      x = sx2[i]; y = sy2[i]; if ((x / 2) % keep || (y / 2) % keep) continue;
+      o = sk[i]; var key = (data[o] >> 3) << 10 | (data[o + 1] >> 3) << 5 | (data[o + 2] >> 3), ci = palIx.get(key);
+      if (ci === undefined) { ci = pal.length; palIx.set(key, ci); pal.push("rgb(" + data[o] + "," + data[o + 1] + "," + data[o + 2] + ")"); buckets.push([]); }
+      buckets[ci].push(x, y);
+    }
+    var P = { pal: pal, x: [], y: [], c: [], s: step, tiles: [] };
+    buckets.forEach(function (b, ci) { for (var j = 0; j < b.length; j += 2) { P.x.push(b[j]); P.y.push(b[j + 1]); P.c.push(ci); } });
+    // image tiles
+    var area = imgs.reduce(function (a, im) { return a + im.w * im.h; }, 0), T = Math.max(8, Math.ceil(Math.sqrt(area / 3000)));
+    imgs.forEach(function (im) {
+      var off = document.createElement("canvas"); off.width = Math.max(1, Math.round(im.w / 2)); off.height = Math.max(1, Math.round(im.h / 2));
+      var og = off.getContext("2d"), el = im.el, nw = el.naturalWidth, nh = el.naturalHeight;
+      og.filter = (im.cs.filter || "none").replace(/url\([^)]*\)/g, "").trim() || "none";
+      var sx = 0, sy = 0, sw = nw, sh = nh;
+      if (im.cs.objectFit === "cover") {
+        var sc = Math.max(im.w / nw, im.h / nh), pos = im.cs.objectPosition.split(" ").map(parseFloat);
+        sw = im.w / sc; sh = im.h / sc; sx = (nw - sw) * (pos[0] || 50) / 100; sy = (nh - sh) * (isNaN(pos[1]) ? 50 : pos[1]) / 100;
+      }
+      og.drawImage(el, sx, sy, sw, sh, 0, 0, off.width, off.height);
+      for (var ty = 0; ty < im.h; ty += T) for (var tx = 0; tx < im.w; tx += T) {
+        var X = im.x + tx, Y = im.y + ty; if (Y + T < 0 || Y > H || X + T < 0 || X > W) continue;
+        P.tiles.push({ img: off, sx: tx / 2, sy: ty / 2, sw: Math.min(T, im.w - tx) / 2, sh: Math.min(T, im.h - ty) / 2, w: Math.min(T, im.w - tx), h: Math.min(T, im.h - ty), x: X, y: Y });
+      }
+    });
+    return P;
+  }
+
+  // particle motion: a pure function of age (0 = in place, 1 = gone), so the same field runs forwards and backwards
+  function flow(x, y) { return Math.sin(x * .0061 + Math.cos(y * .0047) * 2.1) * 3.1 + Math.cos(y * .0053 - x * .0021) * 2.3; }
+  function drawP(P, ox, oy, ageAt, land) {
+    var n = P.x.length, last = -1, s = P.s;
+    for (var i = 0; i < n; i++) {
+      var x = P.x[i], y = P.y[i], a = ageAt(i, x, y); if (a >= 1 || (land && a <= 0)) continue;
+      if (a > 0) {
+        var dx = x - ox, dy = y - oy, d = Math.sqrt(dx * dx + dy * dy) || 1, th = flow(x, y) + a * 2.2 * (rnd(i, 3) - .5);
+        var reach = (50 + rnd(i, 1) * 190) * a * a, ux = dx / d * .55 + Math.cos(th), uy = dy / d * .55 + Math.sin(th) - .45;
+        x += ux * reach; y += uy * reach;
+      }
+      if (P.c[i] !== last) { last = P.c[i]; fx.fillStyle = P.pal[last]; }
+      // landing dots melt into the real page instead of settling into a pixel grid
+      fx.globalAlpha = (1 - a * a) * (land ? Math.min(1, a / .35) : 1); var z = s * (1 - .55 * a);
+      // in place they're square so the page reads seamless; once they move they're round drops of ink
+      if (a <= 0) fx.fillRect(x, y, z, z);
+      else { var zr = z * .62; fx.beginPath(); fx.arc(x + z / 2, y + z / 2, zr, 0, 6.2832); fx.fill(); }
+    }
+    P.tiles.forEach(function (t, j) {
+      var a = ageAt(j + 7919, t.x, t.y); if (a >= 1 || (land && a <= 0)) return;
+      var x = t.x, y = t.y, k = 1 - .7 * a;
+      if (a > 0) {
+        var dx = x - ox, dy = y - oy, d = Math.sqrt(dx * dx + dy * dy) || 1, th = flow(x, y), reach = (40 + rnd(j, 5) * 150) * a * a;
+        x += (dx / d * .55 + Math.cos(th)) * reach; y += (dy / d * .55 + Math.sin(th) - .45) * reach;
+      }
+      fx.globalAlpha = (1 - a * a) * (land ? Math.min(1, a / .35) : 1);
+      var tx = x + t.w * (1 - k) / 2, ty = y + t.h * (1 - k) / 2, tw = t.w * k, th2 = t.h * k;
+      if (a > 0 && fx.roundRect) { // image tiles round off into drops as they leave
+        fx.save(); fx.beginPath(); fx.roundRect(tx, ty, tw, th2, Math.min(tw, th2) / 2 * Math.min(1, a * 8)); fx.clip();
+        fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, tx, ty, tw, th2); fx.restore();
+      } else fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, tx, ty, tw, th2);
+    });
+    fx.globalAlpha = 1;
+  }
+
+  // the splash: a lumpy blot with satellite drops that spreads from the click point and swallows them
+  function drawSplash(p, ox, oy, col, seed) {
+    if (p <= 0) return;
+    var W = innerWidth, H = innerHeight;
+    if (p >= 1) { fx.fillStyle = col; fx.fillRect(0, 0, W, H); return; }
+    var far = Math.max(Math.hypot(ox, oy), Math.hypot(W - ox, oy), Math.hypot(ox, H - oy), Math.hypot(W - ox, H - oy));
+    var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, R = far * 1.6 * e, ph = [rnd(seed, 1) * 6.3, rnd(seed, 2) * 6.3, rnd(seed, 3) * 6.3, rnd(seed, 4) * 6.3];
+    fx.fillStyle = col; fx.beginPath();
+    for (var k = 0; k <= 420; k++) {
+      var th = k / 420 * Math.PI * 2;
+      var lump = 1 + .13 * Math.sin(3 * th + ph[0]) + .09 * Math.sin(5 * th + ph[1]) + .06 * Math.sin(9 * th + ph[2] + p * 2) + .04 * Math.sin(17 * th + ph[3]) + .012 * Math.sin(29 * th + ph[1] * 3 + p * 3);
+      var rr = R * lump * (1 - .28 * (1 - p)), X = ox + Math.cos(th) * rr, Y = oy + Math.sin(th) * rr;
+      if (k) fx.lineTo(X, Y); else fx.moveTo(X, Y);
+    }
+    fx.fill();
+    for (var j = 0; j < 34; j++) {
+      var a = rnd(seed + j, 7) * Math.PI * 2, dist = R * (1.02 + rnd(seed + j, 8) * .55), rad = R * (.015 + rnd(seed + j, 9) * .07) * Math.min(1, p * 4);
+      fx.beginPath(); fx.arc(ox + Math.cos(a) * dist, oy + Math.sin(a) * dist, rad, 0, 7); fx.fill();
+      if (rnd(seed + j, 10) > .55) { // a trail back toward the blot
+        fx.beginPath(); fx.arc(ox + Math.cos(a) * (dist - rad * 2.2), oy + Math.sin(a) * (dist - rad * 2.2), rad * .55, 0, 7); fx.fill();
+      }
+    }
+  }
+
+  function inkGo(out, nextTheme, swap, done) {
+    busy = true;
+    var dpr = Math.min(2, window.devicePixelRatio || 1); fxc.width = innerWidth * dpr; fxc.height = innerHeight * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var o = lastPt && Date.now() - lastPt.at < 1500 ? lastPt : { x: innerWidth / 2, y: innerHeight / 2 };
+    var maxD = Math.hypot(innerWidth, innerHeight), seed = Math.floor(Math.random() * 1000);
+    var A = capture(out), splash = document.body.classList.contains("dark") !== (nextTheme === "dark") ? BG[nextTheme] : null;
+    out.classList.remove("enter"); out.style.opacity = "0"; fxc.style.display = "block";
+    var S0 = 300, SD = 560, SWAP = splash ? S0 + SD : 520, GATHER = 680, OUTEND = 820, t0 = performance.now(), B = null, inn = null, t1 = 0;
+    function outAge(i, x, y) { var d = Math.hypot(x - o.x, y - o.y) / maxD * 230 + rnd(i, 2) * 70, life = 300 + rnd(i, 4) * 220; return Math.max(0, Math.min(1, (t - d) / life)); }
+    function inAge(i, x, y) { var d = Math.hypot(x - o.x, y - o.y) / maxD * 160 + rnd(i, 6) * 60, life = 280 + rnd(i, 8) * 160; return Math.max(0, Math.min(1, 1 - (u - d) / life)); }
+    var t = 0, u = 0, mx = 0, my = 0;
+    (function frame(now) {
+      fx.clearRect(0, 0, innerWidth, innerHeight);
+      if (!inn) {
+        t = now - t0;
+        drawP(A, o.x, o.y, outAge);
+        if (splash) drawSplash((t - S0) / SD, o.x, o.y, splash, seed);
+        if (t >= SWAP) {
+          out.style.opacity = ""; inn = swap(); inn.style.opacity = "0";
+          B = capture(inn); t1 = now; var ib = inn.getBoundingClientRect(); mx = o.x - ib.left; my = o.y - ib.top;
+          fx.clearRect(0, 0, innerWidth, innerHeight);
+        }
+        return requestAnimationFrame(frame);
+      }
+      u = now - t1; t = now - t0;
+      if (t < OUTEND) drawP(A, o.x, o.y, outAge);
+      drawP(B, o.x, o.y, inAge, true);
+      // the real page ripples in from the click point, following the particles home as they melt into it
+      var f = Math.max(0, Math.min(1, (u - 240) / (GATHER - 280))), f2 = f * f * (3 - 2 * f), r1 = f2 * maxD * 1.35, r0 = Math.max(0, r1 - maxD * .35);
+      var m = f >= 1 ? "" : "radial-gradient(circle at " + mx.toFixed(1) + "px " + my.toFixed(1) + "px, #000 " + r0.toFixed(1) + "px, transparent " + r1.toFixed(1) + "px)";
+      inn.style.opacity = u > 240 ? "" : "0"; inn.style.webkitMaskImage = inn.style.maskImage = m;
+      if (u < GATHER) return requestAnimationFrame(frame);
+      inn.style.opacity = ""; inn.style.webkitMaskImage = inn.style.maskImage = ""; fxc.style.opacity = ""; fx.clearRect(0, 0, innerWidth, innerHeight); fxc.style.display = "none"; busy = false; done();
+    })(t0);
+  }
+  function targetY(next, h) {
+    if (next !== "home") return 0;
+    var t = h && document.getElementById(h); return t ? t.getBoundingClientRect().top + window.scrollY : 0;
+  }
+  function route() {
+    if (busy) return;
+    var h = location.hash.replace("#", "");
+    var next = cases.indexOf(h) >= 0 ? h : "home";
+    var changed = next !== current, prev = current, th = next === "home" ? "light" : "dark";
+    if (changed && prev && !noMotion) {
+      inkGo(view(prev), th, function () {
+        view(prev).hidden = true; theme(th);
+        var inn = view(next); inn.hidden = false; inn.classList.remove("enter");
+        window.scrollTo({ top: targetY(next, h), behavior: "instant" });
+        return inn;
+      }, function () { current = next; if (location.hash.replace("#", "") !== h) route(); });
+      return;
+    }
+    theme(th); document.documentElement.classList.remove("pre-case");
+    if (changed) {
+      ["home"].concat(cases).forEach(function (n) { if (n !== next) view(n).hidden = true; });
+      show(view(next));
+    }
+    current = next;
+    if (next !== "home") { window.scrollTo(0, 0); return; }
+    var t = h && document.getElementById(h);
+    if (t) t.scrollIntoView(); else if (changed) window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+  document.querySelectorAll("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () { var t = document.getElementById(b.getAttribute("data-go")); if (t) t.scrollIntoView({ behavior: "smooth" }); });
+  });
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) return;
+  function hiddenView(el) { var v = el.closest(".view"); return v && v.hidden; }
+
+  // ink shapes (svg[data-ink]): the pointer pushes the ink away, it springs back when the pointer leaves
+  document.querySelectorAll("svg[data-ink]").forEach(function (svg) {
+    var vb = svg.viewBox.baseVal, padX = vb.width * 0.2, padY = vb.height * 0.4;
+    var PUSH = +(svg.getAttribute("data-push") || 7.5), REACH = +(svg.getAttribute("data-reach") || 78), K = 0.055, DAMP = 0.84;
+    var dots = Array.prototype.map.call(svg.querySelectorAll("circle"), function (el) {
+      var x = +el.getAttribute("cx"), y = +el.getAttribute("cy"), r = +el.getAttribute("r");
+      return { el: el, rx: x, ry: y, r: r, x: x, y: y, vx: 0, vy: 0, m: Math.max(0.5, r / 30), s: 1, vs: 0 };
+    });
+    var p = null, running = false, pt = svg.createSVGPoint();
+    function toSvg(e) { pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : null; }
+    function step() {
+      var moving = false;
+      dots.forEach(function (d) {
+        var fx = (d.rx - d.x) * K, fy = (d.ry - d.y) * K, squash = 0;
+        if (p) {
+          var dx = d.x - p.x, dy = d.y - p.y, dist = Math.sqrt(dx * dx + dy * dy) || 0.001, R = d.r + REACH;
+          if (dist < R) { var f = Math.pow(1 - dist / R, 2) * PUSH / d.m; fx += dx / dist * f; fy += dy / dist * f; squash = Math.min(0.25, f * 0.04); }
+        }
+        d.vx = (d.vx + fx) * DAMP; d.vy = (d.vy + fy) * DAMP; d.x += d.vx; d.y += d.vy;
+        d.vs = (d.vs + ((1 - squash) - d.s) * 0.12) * 0.8; d.s += d.vs;
+        d.el.setAttribute("cx", d.x.toFixed(2)); d.el.setAttribute("cy", d.y.toFixed(2)); d.el.setAttribute("r", (d.r * d.s).toFixed(2));
+        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.02 || Math.abs(d.x - d.rx) + Math.abs(d.y - d.ry) > 0.05 || Math.abs(d.vs) > 0.001) moving = true;
+      });
+      if (moving || p) requestAnimationFrame(step); else { running = false; svg.parentElement.classList.remove("inking"); }
+    }
+    function kick() { if (!running) { running = true; svg.parentElement.classList.add("inking"); requestAnimationFrame(step); } }
+    window.addEventListener("pointermove", function (e) {
+      if (hiddenView(svg)) return;
+      var q = toSvg(e);
+      var inside = q && q.x > vb.x - padX && q.x < vb.x + vb.width + padX && q.y > vb.y - padY && q.y < vb.y + vb.height + padY;
+      if (inside) { p = q; kick(); } else if (p) { p = null; kick(); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { p = null; kick(); });
+    window.addEventListener("blur", function () { p = null; kick(); });
+  });
+
+  // big type ([data-smudge]): letters near the pointer blur and drift a little, then settle back
+  document.querySelectorAll("[data-smudge]").forEach(function (root) {
+    if (root.hasAttribute("data-inkpush")) return; // the name uses the ink push below instead
+    if (!root.getAttribute("aria-label")) root.setAttribute("aria-label", root.textContent.replace(/\s+/g, " ").trim());
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var par = n.parentElement;
+      if (!par || par.closest("svg") || par.classList.contains("er")) return;
+      var frag = document.createDocumentFragment();
+      Array.from(n.textContent).forEach(function (ch) {
+        if (!ch.trim()) { frag.appendChild(document.createTextNode(ch)); return; }
+        var i = document.createElement("i"); i.className = "lt"; i.setAttribute("aria-hidden", "true"); i.textContent = ch; frag.appendChild(i);
+      });
+      n.replaceWith(frag);
+    });
+    root.querySelectorAll(".er").forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    var letters = Array.prototype.map.call(root.querySelectorAll(".lt, .er"), function (el) {
+      var f = getComputedStyle(el).filter; return { el: el, base: f && f !== "none" ? f + " " : "", b: 0, vb: 0, t: 0, vt: 0, tx: 0, ty: 0 };
+    });
+    var p = null, running = false;
+    function step() {
+      var fs = parseFloat(getComputedStyle(root).fontSize), R = fs * 1.1, MAXB = fs * 0.028, PUSHPX = fs * 0.018, moving = false;
+      letters.forEach(function (L) {
+        var target = 0, dx = 0, dy = 0, dist = 1;
+        if (p) {
+          var r = L.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          dx = cx - p.x; dy = cy - p.y; dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          target = Math.max(0, 1 - dist / R); target = target * target;
+        }
+        L.vt = (L.vt + (target - L.t) * 0.16) * 0.72; L.t += L.vt;
+        var t = Math.max(0, L.t);
+        L.tx = dx / dist * PUSHPX * t; L.ty = dy / dist * PUSHPX * t;
+        L.el.style.filter = L.base + "blur(" + (MAXB * t).toFixed(2) + "px)";
+        if (Math.abs(L.vt) > 0.001 || L.t > 0.002) moving = true;
+      });
+      if (moving || p) requestAnimationFrame(step);
+      else { running = false; letters.forEach(function (L) { L.el.style.filter = ""; L.el.style.transform = ""; }); }
+    }
+    function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+    window.addEventListener("pointermove", function (e) {
+      if (hiddenView(root)) return;
+      var r = root.getBoundingClientRect(), m = parseFloat(getComputedStyle(root).fontSize) * 0.6;
+      var inside = e.clientX > r.left - m && e.clientX < r.right + m && e.clientY > r.top - m && e.clientY < r.bottom + m;
+      if (inside) { p = { x: e.clientX, y: e.clientY }; kick(); } else if (p) { p = null; kick(); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { p = null; kick(); });
+  });
+
+  // ink push ([data-inkpush]: the big name and the portrait): an ink blot that follows the pointer, done as an SVG
+  // filter stacked on the element's own filters: a lumpy, noise-warped displacement plus the ink blob's goo inside the
+  // blot. Its strength springs. data-ink-r sets the blot radius as a fraction of the element's height (else ~1em).
+  document.querySelectorAll("[data-inkpush]").forEach(function (el, idx) {
+    var id = "inkpush" + idx, N = 128, cvs = document.createElement("canvas"); cvs.width = cvs.height = N;
+    var c2 = cvs.getContext("2d"), im = c2.createImageData(N, N), mcv = document.createElement("canvas"); mcv.width = mcv.height = N;
+    var m2 = mcv.getContext("2d"), mim = m2.createImageData(N, N);
+    function hash(x, y) { var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
+    function vnoise(x, y) { var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+      var a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+    function fbm(x, y) { var s = 0, k = .5; for (var i = 0; i < 4; i++) { s += k * vnoise(x, y); x = x * 2.03 + 1.7; y = y * 2.03 + 1.7; k *= .5; } return s; }
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var dx = (x + .5) / N * 2 - 1, dy = (y + .5) / N * 2 - 1, r = Math.sqrt(dx * dx + dy * dy), th = Math.atan2(dy, dx);
+      // lumpy outline instead of a circle, so the edge of the disturbance reads as a blot, not a lens
+      var lump = .62 + .55 * fbm(Math.cos(th) * 1.6 + 4.1, Math.sin(th) * 1.6 + 2.3), rr = r / lump;
+      var f = Math.max(0, 1 - rr); f = f * f * (3 - 2 * f);
+      // domain-warped noise does most of the moving; the radial push is only a nudge (a strong one reads as Polar Coordinates)
+      var wx = fbm(x / 34 + 5.2, y / 34 + 1.3), wy = fbm(x / 34 + 9.7, y / 34 + 6.1);
+      var nx = fbm(x / 22 + wx * 1.4, y / 22 + wy * 1.4) - .5, ny = fbm(x / 22 + wy * 1.4 + 7.3, y / 22 + wx * 1.4 + 3.1) - .5;
+      var ux = r > 1e-4 ? dx / r : 0, uy = r > 1e-4 ? dy / r : 0;
+      // feDisplacementMap samples from P + scale*(C - .5): pull from toward the pointer so the ink is pushed outward
+      var ox = Math.max(-1, Math.min(1, (-ux * .22 + nx * .95) * f)), oy = Math.max(-1, Math.min(1, (-uy * .22 + ny * .95) * f)), o = (y * N + x) * 4;
+      im.data[o] = Math.round(128 + ox * 127); im.data[o + 1] = Math.round(128 + oy * 127); im.data[o + 2] = 128; im.data[o + 3] = 255;
+      mim.data[o] = mim.data[o + 1] = mim.data[o + 2] = 255; mim.data[o + 3] = Math.round(255 * Math.min(1, f * 3.2));
+    }
+    c2.putImageData(im, 0, 0); m2.putImageData(mim, 0, 0);
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
+    svg.innerHTML = '<filter id="' + id + '" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">' +
+      // "no shift" comes from an image as well, so any colour handling the browser applies to images hits the map and
+      // its neutral alike; the first pass undoes the neutral's (uniform) offset, the second applies the push.
+      '<feImage class="flat" preserveAspectRatio="none" result="flat"/>' +
+      '<feImage class="spot" preserveAspectRatio="none" result="spot"/>' +
+      '<feComposite in="spot" in2="flat" operator="over" result="map"/>' +
+      '<feDisplacementMap class="d0" in="SourceGraphic" in2="flat" scale="0" xChannelSelector="R" yChannelSelector="G" result="pre"/>' +
+      '<feDisplacementMap class="d1" in="pre" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="push"/>' +
+      // inside the blot, blur and re-harden the strokes (the same goo as the ink blob) so they bead and merge like wet ink;
+      // the sharp pushed layer sits on top, so the goo only adds ink (no fainter ring) and photos stay crisp
+      '<feImage class="mask" preserveAspectRatio="none" result="mask0"/>' +
+      '<feComponentTransfer in="mask0" result="mask"><feFuncA class="mk" type="linear" slope="0" intercept="0"/></feComponentTransfer>' +
+      '<feGaussianBlur class="gb" in="push" stdDeviation="0" result="soft"/>' +
+      '<feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9.5" result="goo"/>' +
+      '<feComposite in="goo" in2="mask" operator="in" result="gooIn"/>' +
+      '<feComposite in="push" in2="gooIn" operator="over"/></filter>';
+    document.body.appendChild(svg);
+    var fe = svg.querySelector("feImage.spot"), flat = svg.querySelector("feImage.flat"), d0 = svg.querySelector(".d0"), d1 = svg.querySelector(".d1");
+    var mask = svg.querySelector("feImage.mask"), mk = svg.querySelector(".mk"), gb = svg.querySelector(".gb");
+    var nc = document.createElement("canvas"); nc.width = nc.height = 4; var nx2 = nc.getContext("2d"); nx2.fillStyle = "rgb(128,128,128)"; nx2.fillRect(0, 0, 4, 4);
+    function setHref(node, u) { node.setAttribute("href", u); node.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", u); }
+    setHref(fe, cvs.toDataURL()); setHref(flat, nc.toDataURL()); setHref(mask, mcv.toDataURL());
+    var base = "", amt = 0, va = 0, mx = 0, my = 0, tx = 0, ty = 0, inside = false, running = false;
+    var rFrac = parseFloat(el.getAttribute("data-ink-r") || "0");
+    function radius() { return rFrac ? el.offsetHeight * rFrac : parseFloat(getComputedStyle(el).fontSize) * 0.95; }
+    function render() {
+      var R = radius(), a = Math.max(0, amt);
+      [fe, mask].forEach(function (n) {
+        n.setAttribute("x", (mx - R).toFixed(1)); n.setAttribute("y", (my - R).toFixed(1));
+        n.setAttribute("width", (2 * R).toFixed(1)); n.setAttribute("height", (2 * R).toFixed(1));
+      });
+      var sc = (R * 0.5 * a).toFixed(2); d0.setAttribute("scale", "-" + sc); d1.setAttribute("scale", sc);
+      mk.setAttribute("slope", Math.min(1, a).toFixed(3)); gb.setAttribute("stdDeviation", (R * 0.023 * a).toFixed(2));
+      var w = el.offsetWidth, h = el.offsetHeight; // neutral image covers the whole filter region
+      flat.setAttribute("x", (-0.2 * w).toFixed(1)); flat.setAttribute("y", (-0.3 * h).toFixed(1));
+      flat.setAttribute("width", (1.4 * w).toFixed(1)); flat.setAttribute("height", (1.6 * h).toFixed(1));
+    }
+    function step() {
+      va = (va + ((inside ? 1 : 0) - amt) * 0.1) * 0.74; amt += va;
+      mx += (tx - mx) * 0.22; my += (ty - my) * 0.22;
+      render();
+      if (inside || Math.abs(va) > 0.0005 || Math.abs(amt) > 0.003) requestAnimationFrame(step);
+      else { running = false; amt = 0; va = 0; el.style.filter = ""; }
+    }
+    function kick() {
+      if (running) return;
+      running = true; el.style.filter = "";
+      var f = getComputedStyle(el).filter; base = f && f !== "none" ? f + " " : "";
+      el.style.filter = base + "url(#" + id + ")"; render(); requestAnimationFrame(step);
+    }
+    window.addEventListener("pointermove", function (e) {
+      if (hiddenView(el)) return;
+      var r = el.getBoundingClientRect(), pad = radius() * 0.37;
+      var near = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
+      if (near) { tx = e.clientX - r.left; ty = e.clientY - r.top; if (!inside) { mx = tx; my = ty; } inside = true; kick(); }
+      else if (inside) { inside = false; kick(); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { inside = false; kick(); });
+  });
+
+
+  // fig. 2 rails diagram: one rail per step, stippled boxes drifting on their rails (after a technical-drawing GIF),
+  // connectors that draw themselves on, pink looping ones that redraw on a slow cycle (after a hand-drawn arrows GIF)
+  document.querySelectorAll("[data-rails]").forEach(function (root) {
+    var NS = "http://www.w3.org/2000/svg", svg = root.querySelector(".rails-svg"), boxes = [].slice.call(root.querySelectorAll(".rail-box"));
+    var EDGES = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]];
+    function el(tag, cls, parent) { var e = document.createElementNS(NS, tag); if (cls) e.setAttribute("class", cls); (parent || svg).appendChild(e); return e; }
+    var gRails = el("g"), gEdges = el("g");
+    var phases = boxes.map(function (b) { if (!b.dataset.phase) return null; var s = document.createElement("span"); s.className = "type gray rail-phase"; s.textContent = b.dataset.phase; root.appendChild(s); return s; });
+    var edges = EDGES.map(function (e, k) {
+      var loop = !!e[2], path = el("path", "edge" + (loop ? " loop" : ""), gEdges), tip = el("path", "tip" + (loop ? " loop" : ""), gEdges);
+      path.setAttribute("pathLength", "1");
+      return { a: e[0], b: e[1], loop: loop, path: path, tip: tip, start: k * 0.22, p: 0, hot: -1 };
+    });
+    var L = null, t0 = 0, seen = false, running = false, raf = 0;
+    function layout() {
+      var W = root.clientWidth, cs = getComputedStyle(root), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+      boxes.forEach(function (b) { if (b.dataset.minw) b.style.minWidth = Math.round(+b.dataset.minw * (W - pl - pr)) + "px"; });
+      var bh = boxes[0].offsetHeight, gap = Math.round(bh * .62), lane = bh + gap, top = pt + 22, inner = W - pl - pr;
+      L = { W: W, lane: lane, right: W - pr, rows: [] };
+      boxes.forEach(function (b, i) {
+        var w = b.offsetWidth, x = pl + (+b.dataset.x) * Math.max(0, inner - w), y = top + i * lane;
+        b.style.left = x + "px"; b.style.top = y + "px";
+        L.rows.push({ x: x, y: y, w: w, h: bh, cy: y + bh / 2, amp: Math.min(14, inner * .012) * (.6 + ((i * 37) % 10) / 25), per: 5200 + i * 830, ph: i * 1.9 });
+        if (phases[i]) { phases[i].style.left = (x + w - phases[i].offsetWidth) + "px"; phases[i].style.top = (y - 21) + "px"; }
+      });
+      root.style.height = (top + 6 * lane - gap + pb) + "px";
+      // rails with technical-drawing segments, seeded per lane so they never change
+      gRails.textContent = "";
+      L.rows.forEach(function (r, i) {
+        var y = r.cy - 6, x0 = pl - 6, x1 = W - pr + 6, rr = el("rect", "rail", gRails);
+        rr.setAttribute("x", x0); rr.setAttribute("y", y); rr.setAttribute("width", x1 - x0); rr.setAttribute("height", 12);
+        for (var k = 0; k < 7; k++) {
+          var f = rnd(i * 11 + k, 31), sx = x0 + f * (x1 - x0 - 50), sw = 16 + rnd(i * 11 + k, 32) * 46, kind = Math.floor(rnd(i * 11 + k, 33) * 4);
+          if (kind === 0) { var q = el("rect", "seg-solid", gRails); q.setAttribute("x", sx); q.setAttribute("y", y + 2); q.setAttribute("width", sw * .6); q.setAttribute("height", 8); }
+          else {
+            var d = "", step = kind === 1 ? 4 : 3;
+            for (var u = 0; u < sw; u += step) d += kind === 1 ? "M" + (sx + u) + " " + (y + 12) + "l6 -12" : kind === 2 ? "M" + (sx + u) + " " + y + "v12" : "";
+            if (kind === 3) d = "M" + sx + " " + y + "h10v12h-10zM" + sx + " " + y + "l10 12M" + (sx + 10) + " " + y + "l-10 12M" + (sx + sw) + " " + y + "v12";
+            var pth = el("path", "rail", gRails); pth.setAttribute("d", d);
+          }
+        }
+      });
+    }
+    function off(i, now) { var r = L.rows[i]; return noMotion ? 0 : Math.sin(now / r.per * 6.283 + r.ph) * r.amp; }
+    var xs = [];
+    function curve(e, xa, xb) {
+      var A = L.rows[e.a], B = L.rows[e.b];
+      var p3x = xb + Math.min(26, B.w * .2), p3y = B.y, p0x = Math.max(xa + 24, Math.min(xa + A.w * .62, p3x - 70)), p0y = A.y + A.h, dy = p3y - p0y;
+      // the line stops short of the box; a filled head closes the gap, pointing along the curve's end tangent (straight down)
+      // the horizontal travel happens high up; the last stretch is a straight drop into the head
+      var sy = p3y - Math.min(18, dy * .3);
+      return { d: "M" + p0x + " " + p0y + "C" + p0x + " " + (p0y + (sy - p0y) * .7) + " " + p3x + " " + (p0y + (sy - p0y) * .3) + " " + p3x + " " + sy + "L" + p3x + " " + (p3y - 9), tx: p3x, ty: p3y };
+    }
+    function frame(now) {
+      if (!root.offsetWidth) return;
+      if (!L || L.W !== root.clientWidth) layout();
+      var t = (now - t0) / 1000;
+      xs = L.rows.map(function (r, i) { var o = off(i, now), tr = o ? "translateX(" + o.toFixed(2) + "px)" : ""; boxes[i].style.transform = tr; if (phases[i]) phases[i].style.transform = tr; return r.x + o; });
+      edges.forEach(function (e) {
+        var c = curve(e, xs[e.a], xs[e.b]), p, head = 0;
+        e.path.setAttribute("d", c.d);
+        if (noMotion) p = 1;
+        else {
+          var u = t - e.start; p = Math.max(0, Math.min(1, u / .9)); p = p * p * (3 - 2 * p);
+          }
+        // draw from the start (offset 1 -> 0); erase from the start too (offset 0 -> -1)
+        e.path.style.strokeDashoffset = head ? (-head).toFixed(3) : (1 - p).toFixed(3);
+        e.tip.setAttribute("d", "M" + c.tx + " " + c.ty + "L" + (c.tx - 5.5) + " " + (c.ty - 11) + "L" + (c.tx + 5.5) + " " + (c.ty - 11) + "Z");
+        e.tip.style.opacity = Math.max(0, Math.min(1, (p - .85) / .15)).toFixed(2);
+      });
+      if (running && !noMotion) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis) L = null;
+      if (vis && !seen) { seen = true; t0 = performance.now(); }
+      running = vis && !root.closest("[hidden]");
+      if (running) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    }, { threshold: .25 }).observe(root);
+    window.addEventListener("resize", function () { L = null; requestAnimationFrame(frame); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; frame(performance.now()); });
+    frame(performance.now());
+  });
+
+  // fig. 3 spoke diagram: Docker in the middle, product areas on rails around it. Rails grow out when it scrolls in,
+  // each area appears as its rail reaches it, then the areas drift gently along their spokes.
+  document.querySelectorAll("[data-spider]").forEach(function (root) {
+    var NS = "http://www.w3.org/2000/svg", svg = root.querySelector(".rails-svg"), hub = root.querySelector(".spider-hub"), nodes = [].slice.call(root.querySelectorAll(".spider-node"));
+    var L = null, t0 = 0, seen = false, running = false, raf = 0, n = nodes.length;
+    function layout() {
+      var W = root.clientWidth, H = Math.round(Math.max(W * (W < 520 ? 1.2 : 1.08), 380));
+      root.style.height = H + "px";
+      var hw = hub.offsetWidth, hh = hub.offsetHeight, cx = W / 2, cy = H / 2;
+      hub.style.left = (cx - hw / 2) + "px"; hub.style.top = (cy - hh / 2) + "px";
+      L = { W: W, H: H, cx: cx, cy: cy, n: nodes.map(function (el, k) {
+        var w = el.offsetWidth, h = el.offsetHeight, a = -Math.PI / 2 + k * 2 * Math.PI / n;
+        var rx = W / 2 - w / 2 - 14, ry = H / 2 - h / 2 - 14;
+        return { el: el, w: w, h: h, a: a, bx: cx + Math.cos(a) * rx, by: cy + Math.sin(a) * ry, per: 6100 + k * 710, ph: k * 2.3 };
+      }) };
+      // push overlapping labels apart (and off the hub), then keep them inside the frame
+      var all = L.n.concat([{ w: hw, h: hh, bx: cx, by: cy, fixed: true }]), G = 10;
+      for (var it = 0; it < 60; it++) {
+        for (var i = 0; i < all.length; i++) for (var j = i + 1; j < all.length; j++) {
+          var A = all[i], B = all[j], ox = (A.w + B.w) / 2 + G - Math.abs(A.bx - B.bx), oy = (A.h + B.h) / 2 + G - Math.abs(A.by - B.by);
+          if (ox <= 0 || oy <= 0) continue;
+          var sa = A.fixed ? 0 : B.fixed ? 1 : .5, sb = 1 - sa;
+          if (ox < oy) { var dx = (A.bx < B.bx ? -1 : 1) * ox; A.bx += dx * sa; B.bx -= dx * sb; }
+          else { var dy = (A.by < B.by ? -1 : 1) * oy; A.by += dy * sa; B.by -= dy * sb; }
+        }
+        L.n.forEach(function (o) { o.bx = Math.max(o.w / 2 + 8, Math.min(W - o.w / 2 - 8, o.bx)); o.by = Math.max(o.h / 2 + 8, Math.min(H - o.h / 2 - 8, o.by)); });
+      }
+    }
+    function railD(len, k, p) {
+      // a single line along +x from 0 to len*p, like fig. 2's connectors without the head
+      return "M0 0H" + (len * p);
+    }
+    var paths = nodes.map(function () { var p = document.createElementNS(NS, "path"); p.setAttribute("class", "spoke"); svg.appendChild(p); return p; });
+    function frame(now) {
+      if (!root.offsetWidth) return;
+      if (!L || L.W !== root.clientWidth) layout();
+      var t = (now - t0) / 1000;
+      L.n.forEach(function (o, k) {
+        var p = noMotion ? 1 : Math.max(0, Math.min(1, (t - k * .14) / .7)); p = p * p * (3 - 2 * p);
+        var drift = noMotion ? 0 : Math.sin(now / o.per * 6.283 + o.ph) * .025;
+        var x = L.cx + (o.bx - L.cx) * (1 + drift), y = L.cy + (o.by - L.cy) * (1 + drift);
+        o.el.style.left = (x - o.w / 2) + "px"; o.el.style.top = (y - o.h / 2) + "px";
+        o.el.classList.toggle("on", p > .92);
+        var dx = x - L.cx, dy = y - L.cy, len = Math.sqrt(dx * dx + dy * dy);
+        paths[k].setAttribute("d", railD(len, k, p));
+        paths[k].setAttribute("transform", "translate(" + L.cx + " " + L.cy + ") rotate(" + (Math.atan2(dy, dx) * 180 / Math.PI) + ")");
+      });
+      if (running && !noMotion) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis) L = null;
+      if (vis && !seen) { seen = true; t0 = performance.now(); }
+      running = vis;
+      if (running) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    }, { threshold: .25 }).observe(root);
+    window.addEventListener("resize", function () { L = null; requestAnimationFrame(frame); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; frame(performance.now()); });
+  });
+
+  // fig. 7 define once, propagate everywhere: a policy is approved, the change travels down the wire,
+  // and the fleet of machines picks it up one by one while the count climbs. Plays once, when it scrolls in.
+  document.querySelectorAll("[data-gov]").forEach(function (fig) {
+    var gov = fig.querySelector(".gov"), grid = fig.querySelector(".gov-grid"), count = fig.querySelector(".gov-count b"), TOTAL = 1280, cells = [];
+    for (var i = 0; i < 64; i++) { var c = document.createElement("i"); grid.appendChild(c); cells.push(c); }
+    var order = cells.map(function (c, i) { return i; }).sort(function (a, b) { return rnd(a, 51) - rnd(b, 51); });
+    function done() { gov.classList.add("ok"); cells.forEach(function (c) { c.classList.add("on"); }); count.textContent = TOTAL.toLocaleString("en-US"); }
+    function play() {
+      if (noMotion) return done();
+      setTimeout(function () { gov.classList.add("ok"); }, 900);
+      setTimeout(function () { gov.classList.add("send"); }, 1500);
+      var F0 = 2250, STEP = 38;
+      order.forEach(function (ci, k) { setTimeout(function () { cells[ci].classList.add("on"); }, F0 + k * STEP); });
+      var dur = order.length * STEP + 300, start = performance.now() + F0;
+      (function tick(now) {
+        var t = Math.max(0, Math.min(1, (now - start) / dur));
+        count.textContent = Math.round((1 - Math.pow(1 - t, 2)) * TOTAL).toLocaleString("en-US");
+        if (t < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: .35 });
+    io.observe(gov);
+  });
+})();
+</script>
+
+</body>
+</html>
