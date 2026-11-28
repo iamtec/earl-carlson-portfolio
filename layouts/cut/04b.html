@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Layout 04b] Earl Carlson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout 04b: a book-like index. White page, one serif, black ink. A three-tier nav set as comma lists,
+   and the pages laid side by side: the open one sits on the centre column, its neighbours peek in at the edges.
+   Captions centred above, a small count under each plate, running text with indented paragraphs. */
+:root {
+  --paper: #fff;
+  --ink: #000;
+  --mute: #6b6b6b;
+  --tint: #f1f1ef;
+  --serif: "EB Garamond", "Garamond", "Times New Roman", Times, serif;
+  --t-nav: 22px;      /* nav, name, captions: the one large size */
+  --lh-nav: 27px;
+  --t-body: 18px;
+  --lh-body: 25px;
+  --t-small: 14px;
+  --colw: 600px;      /* the page column */
+  --textw: 556px;     /* the running text inside it */
+  --peek: 64px;       /* how much of a neighbouring page shows */
+  --pad-x: 36px;
+  --hh: 130px;        /* header height, measured by script */
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { overflow-x: hidden; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: var(--t-body); line-height: var(--lh-body);
+  font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0; }
+img { display: block; width: 100%; height: auto; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .03em; font-variant-numeric: oldstyle-nums; }
+.u, .ul a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- header: name on the right, the index as comma lists on the left ---------- */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--paper); font-size: var(--t-nav); line-height: var(--lh-nav); }
+.top .bar { display: flex; justify-content: space-between; align-items: flex-start; padding: 34px var(--pad-x) 0; }
+.name { white-space: nowrap; order: 2; }
+.name:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.menu { display: none; }
+.idx { order: 1; position: relative; width: 84%; }
+.idx ul { list-style: none; margin: 0; padding: 0; }
+.idx li { display: inline; }
+.idx li::after { content: ", "; }
+.idx li:last-child::after { content: ""; }
+.idx li.lbl::after { content: " "; }
+.idx a, .idx button { white-space: nowrap; }
+.idx a:hover, .idx button:hover, .idx .sel { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.idx .l2, .idx .l3 { position: absolute; left: 0; top: 100%; width: 100%; display: none; }
+.idx .l1 > li > .l2 { top: var(--lh-nav); }
+.idx .sel + .l2, .idx .sel + .l3 { display: block; }
+.idx .sort[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+
+/* ---------- pages ---------- */
+main { position: relative; }
+.track { position: relative; }
+.page { padding: 0 0 90px; }
+.cap { text-align: center; font-size: var(--t-nav); line-height: var(--lh-nav); font-weight: 400; margin: 0 0 var(--lh-nav); text-wrap: balance; }
+.cap span { display: block; }
+.plate { margin: 0 auto 58px; cursor: zoom-in; }
+.plate .ph { background: var(--tint); }
+.plate figcaption { display: flex; gap: 12px; margin-top: 5px; font-size: var(--t-small); line-height: 18px; }
+.plate .n { flex: none; }
+.plate .c { color: var(--mute); opacity: 0; transform: translateX(-4px); transition: opacity .25s, transform .25s; }
+.plate:hover .c, .plate:focus-within .c { opacity: 1; transform: none; }
+.plate .ph img { transition: opacity .3s; }
+.plate:hover .ph img { opacity: .94; }
+.w5 { width: 100%; } .w4 { width: 86%; } .w3 { width: 72%; } .w2 { width: 56%; } .w1 { width: 38%; }
+.stand { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); font-style: italic; cursor: default; }
+.plate.is-stand { cursor: default; }
+.txt { width: min(var(--textw), 100%); margin: 0 auto 58px; }
+.txt p + p { text-indent: 30px; }
+.txt .lede { font-style: italic; margin-bottom: var(--lh-body); text-indent: 0 !important; }
+.txt .lede + p { text-indent: 0; }
+.txt .run { font-variant-caps: all-small-caps; letter-spacing: .03em; margin-right: .25em; }
+.txt .note { margin-top: var(--lh-body); text-indent: 0 !important; color: var(--mute); }
+.txt .more { margin-top: var(--lh-body); text-indent: 0 !important; }
+.txt .more a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.txt .more a:hover { text-decoration: none; }
+.pn { display: flex; justify-content: space-between; gap: 20px; font-size: var(--t-small); line-height: 20px; width: min(var(--textw), 100%); margin: 0 auto; }
+.pn a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.pn .nx { margin-left: auto; text-align: right; }
+
+/* figures list (intro) and the work history table */
+.figs { width: min(var(--textw), 100%); margin: 0 auto 58px; border-top: 1px solid var(--ink); }
+.figs div { display: grid; grid-template-columns: 7.2em 1fr; gap: 0 16px; padding: 8px 0 9px; border-bottom: 1px solid var(--ink); }
+.figs dt { font-size: var(--t-nav); line-height: var(--lh-nav); font-variant-numeric: lining-nums; }
+.figs dd { margin: 0; }
+.figs dd .sc { display: block; color: var(--mute); }
+.hist { width: min(var(--textw), 100%); margin: 0 auto 58px; border-collapse: collapse; }
+.hist th, .hist td { text-align: left; font-weight: 400; padding: 7px 0 8px; border-bottom: 1px solid var(--ink); vertical-align: baseline; }
+.hist thead th { border-top: 1px solid var(--ink); font-size: var(--t-small); }
+.hist .r { text-align: right; }
+.hist tbody tr { transition: background .2s; }
+.hist tbody tr:hover { background: var(--tint); }
+.hist td:first-child { font-style: italic; padding-right: 12px; }
+.hist tfoot td { border-bottom: 0; }
+.areas { width: min(var(--textw), 100%); margin: 0 auto 58px; text-align: center; }
+.areas p:first-child { font-size: var(--t-small); color: var(--mute); margin-bottom: 6px; }
+.areas ul { list-style: none; margin: 0; padding: 0; font-size: var(--t-nav); line-height: var(--lh-nav); }
+.areas li { display: inline; }
+.areas li::after { content: ", "; }
+.areas li:last-child::after { content: ""; }
+.hello { text-align: center; font-size: var(--t-nav); line-height: var(--lh-nav); margin: 0 auto 58px; }
+.hello p + p { margin-top: var(--lh-nav); }
+.hello a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.hello a:hover { text-decoration: none; }
+
+/* ---------- desktop: pages side by side ---------- */
+@media (min-width: 900px) {
+  .track { overflow: hidden; padding-top: calc(var(--hh) + 26px); transition: height .45s ease; }
+  .page { position: absolute; top: calc(var(--hh) + 26px); left: calc(50% - var(--colw) / 2); width: var(--colw); transition: left .65s cubic-bezier(.6, .05, .25, 1), opacity .4s; }
+  .page[data-pos="prev"] { left: calc(var(--peek) - var(--colw)); }
+  .page[data-pos="next"] { left: calc(100% - var(--peek)); }
+  .page[data-pos="far-prev"] { left: calc(-1 * var(--colw) - 40px); visibility: hidden; }
+  .page[data-pos="far-next"] { left: calc(100% + 40px); visibility: hidden; }
+  .track.lean-next .page[data-pos="next"] { left: calc(100% - var(--peek) - 26px); }
+  .track.lean-prev .page[data-pos="prev"] { left: calc(var(--peek) + 26px - var(--colw)); }
+  .page > * { transition: opacity .3s .2s; }
+  .page.enter > * { opacity: 0; transition: none; }
+  .edge { position: fixed; top: var(--hh); bottom: 0; width: var(--peek); z-index: 10; display: block; }
+  .edge.p { left: 0; cursor: w-resize; }
+  .edge.n { right: 0; cursor: e-resize; }
+  .edge[hidden] { display: none; }
+}
+@media (min-width: 1600px) {
+  :root { --t-nav: 26px; --lh-nav: 33px; --colw: 640px; --textw: 580px; --pad-x: 40px; }
+}
+
+/* ---------- phones and narrow windows: one stacked page ---------- */
+@media (max-width: 899.98px) {
+  :root { --t-nav: 21px; --lh-nav: 26px; --t-body: 17px; --lh-body: 24px; --pad-x: 16px; --textw: 560px; }
+  html { scroll-padding-top: 64px; }
+  .top .bar { padding: 15px var(--pad-x) 13px; align-items: center; flex-wrap: wrap; }
+  .menu { display: block; order: 1; width: 26px; height: 26px; position: relative; }
+  .menu i { position: absolute; left: 2px; right: 2px; height: 1px; background: var(--ink); transition: transform .25s, opacity .2s; }
+  .menu i:nth-of-type(1) { top: 7px; } .menu i:nth-of-type(2) { top: 13px; } .menu i:nth-of-type(3) { top: 19px; }
+  .top.open .menu i:nth-of-type(1) { transform: translateY(6px) rotate(45deg); }
+  .top.open .menu i:nth-of-type(2) { opacity: 0; }
+  .top.open .menu i:nth-of-type(3) { transform: translateY(-6px) rotate(-45deg); }
+  .idx { display: none; order: 3; flex: 0 0 calc(100% + 2 * var(--pad-x)); position: static; width: auto; margin: 13px calc(-1 * var(--pad-x)) -13px; border-top: 1px solid var(--ink); max-height: calc(100dvh - 54px); overflow-y: auto; }
+  .top.open .idx { display: block; }
+  .idx li { display: block; }
+  .idx li::after, .idx li:last-child::after, .idx li.lbl::after { content: none; }
+  .idx .l1 > li { border-bottom: 1px solid var(--ink); padding: 8px var(--pad-x) 9px; }
+  .idx .l2, .idx .l3, .idx .sel + .l2, .idx .sel + .l3 { display: block; position: static; width: auto; padding-left: 24px; }
+  .idx .l3 li.lbl { color: var(--mute); }
+  .idx .sort { display: inline; }
+  .idx .l3 li:has(.sort) { display: inline; }
+  .idx .l3 li:has(.sort)::after { content: ", "; }
+  .idx .l3 li:has(.sort):last-child::after { content: ""; }
+  .track { padding-top: 76px; }
+  .page { padding: 18px var(--pad-x) 70px; }
+  .page + .page { border-top: 1px solid var(--ink); padding-top: 34px; }
+  .plate { margin-bottom: 40px; }
+  .w5, .w4, .w3 { width: 100%; } .w2 { width: 78%; } .w1 { width: 56%; }
+  .plate .c { opacity: 1; transform: none; }
+  .txt, .figs, .hist, .areas, .hello { margin-bottom: 40px; }
+  .pn, .edge { display: none; }
+}
+
+/* ---------- lightbox ---------- */
+.lb { position: fixed; inset: 0; z-index: 30; background: var(--paper); display: grid; grid-template-rows: auto 1fr auto; opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.lb.on { opacity: 1; visibility: visible; transition: opacity .25s; }
+.lb .lb-top { display: flex; justify-content: space-between; padding: 34px var(--pad-x) 0; font-size: var(--t-nav); line-height: var(--lh-nav); }
+.lb .lb-top button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+.lb .stage { position: relative; display: grid; place-items: center; padding: 24px var(--pad-x); min-height: 0; overflow: hidden; }
+.lb .stage img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 190px); object-fit: contain; }
+.lb .hit { position: absolute; top: 0; bottom: 0; width: 50%; }
+.lb .hit.p { left: 0; cursor: w-resize; } .lb .hit.n { right: 0; cursor: e-resize; }
+.lb .lb-cap { text-align: center; padding: 0 var(--pad-x) 30px; font-size: var(--t-small); line-height: 20px; }
+.lb .lb-cap em { font-size: var(--t-body); }
+@media (max-width: 899.98px) { .lb .lb-top { padding-top: 15px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="bar">
+    <a class="name" href="#intro" data-go="intro">Earl Carlson</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="idx"><span class="vh">Menu</span><i></i><i></i><i></i></button>
+    <nav class="idx" id="idx" aria-label="Index">
+      <ul class="l1">
+        <li><a href="#docker" data-key="work">Work</a><ul class="l2">
+          <li><a href="#docker" data-key="selected">Selected Work</a><ul class="l3">
+            <li><a href="#docker" data-key="docker">Docker</a></li>
+            <li><a href="#agents" data-key="agents">Agents and governance</a></li>
+            <li><a href="#digitalocean" data-key="digitalocean">DigitalOcean</a></li>
+            <li><a href="#facebook" data-key="facebook">Facebook</a></li>
+            <li><a href="#nokia" data-key="nokia">Nokia REBEL</a></li>
+          </ul></li>
+          <li><a href="#history" data-key="history">Work History</a><ul class="l3">
+            <li class="lbl">Sort by:</li>
+            <li><button class="sort" type="button" data-sort="name" aria-pressed="false">Company</button></li>
+            <li><button class="sort" type="button" data-sort="year" aria-pressed="true">Years</button></li>
+            <li><button class="sort" type="button" data-sort="dur" aria-pressed="false">Duration</button></li>
+          </ul></li>
+        </ul></li>
+        <li><a href="#intro" data-key="about">About</a><ul class="l2">
+          <li><a href="#intro" data-key="intro">Introduction</a></li>
+          <li><a href="#lead" data-key="lead">How I Lead</a></li>
+        </ul></li>
+        <li><a href="#contact" data-key="contact">Contact</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="track" id="track">
+
+  <section class="page" id="intro" data-path="about intro" data-title="Introduction" aria-label="Introduction">
+    <h1 class="cap"><span><em>Earl Carlson</em>, Product design leader</span><span class="sc">Ann Arbor, MI · Remote</span></h1>
+    <figure class="plate w3"><div class="ph"><img alt="Earl Carlson in a cap and white t-shirt, in black and white" src="../assets/portrait-light.jpg" width="668" height="662"></div><figcaption><span class="n sc"></span><span class="c">Earl Carlson, Ann Arbor</span></figcaption></figure>
+    <div class="txt">
+      <p class="lede">Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+      <p>Most recently Senior Product Design Manager at Docker, 2024–2026. Previously Facebook, DigitalOcean and Nokia, and before them Wikia and Neighborland: sixteen years in all, with a 12-person org at peak.</p>
+      <p>Seeking a Director or Senior Design Manager role.</p>
+    </div>
+    <dl class="figs" aria-label="By the numbers">
+      <div><dt>$13.6M</dt><dd>net-new ARR across the revenue and retention work I led design on<span class="sc">Docker</span></dd></div>
+      <div><dt>75K+</dt><dd>subscriptions moved to new plans, every change shown before it was charged<span class="sc">Docker</span></dd></div>
+      <div><dt>8 → 16</dt><dd>designers, with a new layer of design leads I built<span class="sc">DigitalOcean</span></dd></div>
+      <div><dt>25</dt><dd>fact-checking partners across 14 countries<span class="sc">Facebook</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="page" id="docker" data-path="work selected docker" data-title="Docker" aria-label="Docker">
+    <h2 class="cap"><span><em>Docker</em>, Senior Product Design Manager</span><span class="sc">2024–2026</span></h2>
+    <figure class="plate w5"><div class="ph"><img alt="Collage of Docker Desktop, logs and Compose app screens" src="../assets/collage.jpg" width="1400" height="788"></div><figcaption><span class="n sc"></span><span class="c">Docker product surfaces, 2024–26</span></figcaption></figure>
+    <div class="txt">
+      <p class="lede">Leading a senior design org through Docker’s turn to AI.</p>
+      <p>For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+      <p><span class="run">Docker Hub.</span> The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</p>
+    </div>
+    <figure class="plate w5"><div class="ph"><img alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant" src="../assets/hub-after.jpg" width="1600" height="1182"></div><figcaption><span class="n sc"></span><span class="c">Docker Hub, redesign</span></figcaption></figure>
+    <figure class="plate w3"><div class="ph"><img alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images" src="../assets/hub-before.jpg" width="1100" height="1100"></div><figcaption><span class="n sc"></span><span class="c">Docker Hub, before</span></figcaption></figure>
+    <div class="txt">
+      <p><span class="run">Billing.</span> 75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</p>
+      <p><span class="run">System.</span> Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</p>
+    </div>
+    <figure class="plate w2"><div class="ph"><img alt="Docker Design System documentation site, overview page" src="../assets/ds.jpg" width="640" height="834"></div><figcaption><span class="n sc"></span><span class="c">Docker Design System</span></figcaption></figure>
+    <div class="txt">
+      <p><span class="run">The team.</span> Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</p>
+    </div>
+    <figure class="plate w4"><div class="ph"><img alt="Slide titled A folder of notes your agent reads, showing a four-step flow" src="../assets/ai.jpg" width="770" height="434"></div><figcaption><span class="n sc"></span><span class="c">An agent-readable vault</span></figcaption></figure>
+    <figure class="plate w3 is-stand"><div class="ph stand">Stand-in. Needed: the plan-change screen that shows what changes before it’s billed.</div><figcaption><span class="n sc"></span><span class="c">Subscription migration</span></figcaption></figure>
+    <div class="txt"><p class="more"><a href="../one-page.html#docker">Full Docker case study</a></p></div>
+  </section>
+
+  <section class="page" id="agents" data-path="work selected agents" data-title="Agents and governance" aria-label="Docker: agents and governance">
+    <h2 class="cap"><span><em>Agents and governance</em>, Docker</span><span class="sc">R&amp;D prototype</span></h2>
+    <figure class="plate w5"><div class="ph"><img alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="../assets/v1.jpg" width="547" height="378"></div><figcaption><span class="n sc"></span><span class="c">Agents vs. Docker Hub</span></figcaption></figure>
+    <div class="txt">
+      <p class="lede">Designing for a new kind of user: agents.</p>
+      <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+      <p><span class="run">Tested.</span> Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</p>
+    </div>
+    <figure class="plate w4"><div class="ph"><img alt="Prototype screen asking What are you building?" src="../assets/v2.jpg" width="548" height="378"></div><figcaption><span class="n sc"></span><span class="c">Prototype entry</span></figcaption></figure>
+    <figure class="plate w4"><div class="ph"><img alt="Prototype screen with an approval request" src="../assets/v3.jpg" width="549" height="378"></div><figcaption><span class="n sc"></span><span class="c">Escalation at the spend limit</span></figcaption></figure>
+    <div class="txt">
+      <p><span class="run">Result.</span> In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</p>
+      <p><span class="run">Shipped into.</span> The delegation, approval and control patterns behind Docker’s first generation of agentic products.</p>
+      <p class="note">R&amp;D prototype, not a shipped flow.</p>
+    </div>
+    <figure class="plate w3 is-stand"><div class="ph stand">Stand-in. Needed: agent spend limits and permissions in team settings.</div><figcaption><span class="n sc"></span><span class="c">Governing what an agent can do</span></figcaption></figure>
+  </section>
+
+  <section class="page" id="digitalocean" data-path="work selected digitalocean" data-title="DigitalOcean" aria-label="DigitalOcean">
+    <h2 class="cap"><span><em>DigitalOcean</em>, Design Manager, then Senior Product Design Manager</span><span class="sc">2015–17, 2019–22</span></h2>
+    <figure class="plate w5 is-stand"><div class="ph stand">Stand-in. Needed: team and roles settings, before and after.</div><figcaption><span class="n sc"></span><span class="c">One account becomes a company</span></figcaption></figure>
+    <div class="txt">
+      <p class="lede">Growing the product and the design org at the same time.</p>
+      <p>I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+      <p><span class="run">The org.</span> Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</p>
+    </div>
+    <figure class="plate w3 is-stand"><div class="ph stand">Stand-in. Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</div><figcaption><span class="n sc"></span><span class="c">The design org, 2019 → 2022</span></figcaption></figure>
+    <div class="txt">
+      <p><span class="run">Acquisitions.</span> A framework for bringing acquired products into one experience and brand, used across three of them.</p>
+      <p><span class="run">System.</span> A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</p>
+      <p><span class="run">Earlier.</span> Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</p>
+    </div>
+    <figure class="plate w4 is-stand"><div class="ph stand">Stand-in. Needed: an acquired product before and after joining DigitalOcean.</div><figcaption><span class="n sc"></span><span class="c">Bringing an acquisition in</span></figcaption></figure>
+    <div class="txt"><p class="more"><a href="../one-page.html#digitalocean">Full DigitalOcean case study</a></p></div>
+  </section>
+
+  <section class="page" id="facebook" data-path="work selected facebook" data-title="Facebook" aria-label="Facebook">
+    <h2 class="cap"><span><em>Facebook</em>, Lead Product Designer, News credibility</span><span class="sc">2017–2018</span></h2>
+    <figure class="plate w4"><div class="ph"><img alt="Grid of nine research participants photographed during sessions in India" src="../assets/fb-research.jpg" width="745" height="753"></div><figcaption><span class="n sc"></span><span class="c">Research participants in India</span></figcaption></figure>
+    <div class="txt">
+      <p class="lede">Making credibility visible on a feed of a billion people.</p>
+      <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+      <p><span class="run">Partners.</span> 25 fact-checking partners across 14 countries.</p>
+      <p><span class="run">Result.</span> Views dropped about 80% once an article was rated false. A team result.</p>
+    </div>
+    <figure class="plate w1"><div class="ph"><img alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview" src="../assets/fb-phone.jpg" width="330" height="660"></div><figcaption><span class="n sc"></span><span class="c">Publisher logos in the feed</span></figcaption></figure>
+    <div class="txt">
+      <p><span class="run">Shipped.</span> Publisher logos, About This Publisher, Trust Project indicators.</p>
+    </div>
+    <figure class="plate w3 is-stand"><div class="ph stand">Stand-in. Needed: the About This Publisher panel, as shipped.</div><figcaption><span class="n sc"></span><span class="c">About This Publisher</span></figcaption></figure>
+    <div class="txt"><p class="more"><a href="../one-page.html#facebook">Full Facebook case study</a></p></div>
+  </section>
+
+  <section class="page" id="nokia" data-path="work selected nokia" data-title="Nokia REBEL" aria-label="Nokia REBEL">
+    <h2 class="cap"><span><em>Nokia REBEL</em>, Sole product designer</span><span class="sc">2014–2015</span></h2>
+    <figure class="plate w4"><div class="ph"><img alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips" src="../assets/nokia.jpg" width="651" height="663"></div><figcaption><span class="n sc"></span><span class="c">Session map and profile, web</span></figcaption></figure>
+    <div class="txt">
+      <p class="lede">The brief said maps. The problem was sharing.</p>
+      <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel. It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+      <p class="more"><a href="../one-page.html#nokia-rebel">Full Nokia case study</a></p>
+    </div>
+  </section>
+
+  <section class="page" id="lead" data-path="about lead" data-title="How I lead" aria-label="How I lead">
+    <h2 class="cap"><span><em>How I lead</em></span><span class="sc">Docker and DigitalOcean</span></h2>
+    <div class="txt">
+      <p class="lede">I put the people closest to the work in charge.</p>
+      <p>With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+      <p><span class="run">Set</span> direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</p>
+      <p><span class="run">Clarified</span> who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</p>
+      <p><span class="run">Grew</span> leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</p>
+      <p><span class="run">Kept</span> a weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</p>
+    </div>
+    <div class="areas">
+      <p>The product areas the Docker org covered, one Staff owner each</p>
+      <ul><li>AI Governance</li><li>Accounts and Billing</li><li>Docker Hub</li><li>Docker Desktop</li><li>Agentic Platform</li><li>Build Cloud</li><li>Sandboxes</li></ul>
+    </div>
+  </section>
+
+  <section class="page" id="history" data-path="work history" data-title="Work history" aria-label="Work history">
+    <h2 class="cap"><span><em>Work history</em></span><span class="sc">2010–2026</span></h2>
+    <div class="txt"><p class="lede">From connected hardware and consumer products to global platforms and emerging technology.</p></div>
+    <table class="hist">
+      <caption class="vh">Work history, 2010–2026</caption>
+      <thead><tr><th scope="col" class="sc">Company</th><th scope="col" class="sc">Years</th><th scope="col" class="sc r">Duration</th></tr></thead>
+      <tbody id="hist-body"></tbody>
+      <tfoot><tr><td>Total</td><td>2010–2026</td><td class="r" id="hist-total"></td></tr></tfoot>
+    </table>
+  </section>
+
+  <section class="page" id="contact" data-path="contact" data-title="Contact" aria-label="Contact">
+    <h2 class="cap"><span><em>Contact</em></span></h2>
+    <div class="hello">
+      <p><a href="mailto:hi@earlc.com">hi@earlc.com</a></p>
+      <p><a href="../resume.html">Resume</a></p>
+      <p class="sc">Ann Arbor, MI · Remote</p>
+    </div>
+  </section>
+
+</div>
+<button class="edge p" type="button" hidden aria-label="Previous page"></button>
+<button class="edge n" type="button" hidden aria-label="Next page"></button>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+  <div class="lb-top"><span class="lb-title"></span><button type="button" class="lb-close">Close</button></div>
+  <div class="stage"><img alt=""><button type="button" class="hit p" aria-label="Previous image"></button><button type="button" class="hit n" aria-label="Next image"></button></div>
+  <p class="lb-cap"><em class="lb-c"></em><br><span class="sc lb-n"></span></p>
+</div>
+
+<script>
+(function () {
+  var noMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var wide = window.matchMedia("(min-width: 900px)");
+  var root = document.documentElement, header = document.getElementById("top"), nav = document.getElementById("idx");
+  var menu = header.querySelector(".menu"), track = document.getElementById("track");
+  var pages = [].slice.call(track.querySelectorAll(".page"));
+  var ids = pages.map(function (p) { return p.id; });
+  var edgeP = document.querySelector(".edge.p"), edgeN = document.querySelector(".edge.n");
+  var cur = Math.max(0, ids.indexOf(location.hash.slice(1)));
+
+  // work history: rows, sortable from the index (Sort by: Company, Years, Duration)
+  var jobs = [
+    ["Neighborland", "2010–13", [[2010, 2013]]],
+    ["Wikia", "2013–14", [[2013, 2014]]],
+    ["Nokia", "2014–15", [[2014, 2015]]],
+    ["DigitalOcean", "2015–17 · 2019–22", [[2015, 2017], [2019, 2022]]],
+    ["Facebook", "2017–18", [[2017, 2018]]],
+    ["Creative sabbatical", "2023–24", [[2023, 2024]]],
+    ["Docker", "2024–26", [[2024, 2026]]]
+  ].map(function (j) { return { name: j[0], label: j[1], start: j[2][0][0], dur: j[2].reduce(function (s, p) { return s + p[1] - p[0]; }, 0) }; });
+  var body = document.getElementById("hist-body"), sortKey = "year", sortDir = -1;
+  function renderJobs() {
+    var list = jobs.slice().sort(function (a, b) {
+      var d = sortKey === "name" ? a.name.localeCompare(b.name) : sortKey === "dur" ? a.dur - b.dur || a.start - b.start : a.start - b.start;
+      return d * sortDir;
+    });
+    body.innerHTML = "";
+    list.forEach(function (j) {
+      var tr = document.createElement("tr");
+      [j.name, j.label, j.dur + (j.dur === 1 ? " yr" : " yrs")].forEach(function (t, i) { var td = document.createElement("td"); if (i === 2) td.className = "r"; td.textContent = t; tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    document.querySelectorAll(".sort").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sort") === sortKey ? "true" : "false"); });
+  }
+  document.getElementById("hist-total").textContent = (2026 - 2010) + " yrs";
+  document.querySelectorAll(".sort").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = b.getAttribute("data-sort");
+      if (k === sortKey) sortDir = -sortDir; else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
+      renderJobs();
+      if (ids[cur] !== "history" || !wide.matches) go(ids.indexOf("history"));
+    });
+  });
+  renderJobs();
+
+  // plate counts: n/total per page, the way a slide count sits under each image
+  pages.forEach(function (p) {
+    var plates = p.querySelectorAll(".plate");
+    plates.forEach(function (f, i) { f.querySelector(".n").textContent = (i + 1) + "/" + plates.length; });
+  });
+
+  // previous / next links at the foot of each page (desktop)
+  pages.forEach(function (p, i) {
+    var pn = document.createElement("nav"); pn.className = "pn"; pn.setAttribute("aria-label", "Pages");
+    if (i > 0) pn.innerHTML += '<a class="pv" href="#' + ids[i - 1] + '">← ' + pages[i - 1].getAttribute("data-title") + "</a>";
+    if (i < pages.length - 1) pn.innerHTML += '<a class="nx" href="#' + ids[i + 1] + '">' + pages[i + 1].getAttribute("data-title") + " →</a>";
+    p.appendChild(pn);
+  });
+
+  // header height drives where pages start
+  function measure() {
+    var b = 0;
+    if (wide.matches) {
+      nav.querySelectorAll("ul").forEach(function (u) { if (u.offsetParent !== null) b = Math.max(b, u.getBoundingClientRect().bottom); });
+      b = Math.max(b, header.querySelector(".name").getBoundingClientRect().bottom) + 14;
+    } else b = header.querySelector(".bar").getBoundingClientRect().bottom;
+    root.style.setProperty("--hh", Math.round(b) + "px");
+  }
+
+  // index selection follows the open page
+  function markNav(i) {
+    var path = pages[i].getAttribute("data-path").split(" ");
+    nav.querySelectorAll("[data-key]").forEach(function (a) {
+      var on = path.indexOf(a.getAttribute("data-key")) >= 0;
+      a.classList.toggle("sel", on);
+      if (on && a.getAttribute("data-key") === path[path.length - 1]) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    measure();
+  }
+
+  function fitHeight() {
+    if (!wide.matches) { track.style.height = ""; return; }
+    var p = pages[cur];
+    track.style.height = (p.offsetTop + p.offsetHeight) + "px";
+  }
+
+  function place() {
+    if (!wide.matches) {
+      pages.forEach(function (p) { p.removeAttribute("data-pos"); p.inert = false; p.classList.remove("enter"); });
+      edgeP.hidden = edgeN.hidden = true; fitHeight(); return;
+    }
+    pages.forEach(function (p, i) {
+      var d = i - cur;
+      p.setAttribute("data-pos", d === 0 ? "active" : d === -1 ? "prev" : d === 1 ? "next" : d < 0 ? "far-prev" : "far-next");
+      p.inert = d !== 0;
+    });
+    edgeP.hidden = cur === 0; edgeN.hidden = cur === pages.length - 1;
+    track.classList.remove("lean-next", "lean-prev");
+    fitHeight();
+  }
+
+  function go(i, opts) {
+    i = Math.max(0, Math.min(pages.length - 1, i));
+    opts = opts || {};
+    if (!wide.matches) {
+      cur = i; markNav(i);
+      pages[i].scrollIntoView({ behavior: noMotion || opts.instant ? "auto" : "smooth" });
+      history.replaceState(null, "", "#" + ids[i]);
+      return;
+    }
+    var changed = i !== cur;
+    cur = i; markNav(i); place();
+    if (changed && !noMotion) {
+      var p = pages[i]; p.classList.add("enter");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.remove("enter"); }); });
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+    history.replaceState(null, "", "#" + ids[i]);
+  }
+
+  // every in-page link (#id) opens its page
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var i = ids.indexOf(a.getAttribute("href").slice(1));
+    if (i < 0) return;
+    e.preventDefault(); closeMenu(); go(i);
+  });
+  edgeP.addEventListener("click", function () { go(cur - 1); });
+  edgeN.addEventListener("click", function () { go(cur + 1); });
+  edgeN.addEventListener("pointerenter", function () { track.classList.add("lean-next"); });
+  edgeN.addEventListener("pointerleave", function () { track.classList.remove("lean-next"); });
+  edgeP.addEventListener("pointerenter", function () { track.classList.add("lean-prev"); });
+  edgeP.addEventListener("pointerleave", function () { track.classList.remove("lean-prev"); });
+
+  // phones: menu toggle, and the index follows the scroll
+  function closeMenu() { header.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); }
+  menu.addEventListener("click", function () { var o = header.classList.toggle("open"); menu.setAttribute("aria-expanded", o ? "true" : "false"); });
+  window.addEventListener("scroll", function () {
+    if (wide.matches) return;
+    var y = window.innerHeight * .3, c = 0;
+    pages.forEach(function (p, i) { if (p.getBoundingClientRect().top <= y) c = i; });
+    if (c !== cur) { cur = c; markNav(c); }
+  }, { passive: true });
+
+  if ("ResizeObserver" in window) { var ro = new ResizeObserver(function () { fitHeight(); }); pages.forEach(function (p) { ro.observe(p); }); }
+  window.addEventListener("resize", function () { measure(); place(); });
+  wide.addEventListener("change", function () { closeMenu(); measure(); place(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); fitHeight(); });
+
+  // lightbox: click a plate to see it large, click either half or use the arrows to move through the page
+  var lb = document.getElementById("lb"), lbImg = lb.querySelector(".stage img"), lbC = lb.querySelector(".lb-c"), lbN = lb.querySelector(".lb-n"), lbT = lb.querySelector(".lb-title");
+  var set = [], at = 0, opener = null;
+  function show(k) {
+    at = (k + set.length) % set.length;
+    var f = set[at], img = f.querySelector("img");
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    lbC.textContent = f.querySelector(".c").textContent;
+    lbN.textContent = (at + 1) + "/" + set.length;
+  }
+  function openLb(fig) {
+    var page = fig.closest(".page");
+    set = [].slice.call(page.querySelectorAll(".plate:not(.is-stand)"));
+    lbT.textContent = page.getAttribute("data-title");
+    opener = fig; show(set.indexOf(fig));
+    lb.classList.add("on"); lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    lb.querySelector(".lb-close").focus();
+  }
+  function closeLb() {
+    if (!lb.classList.contains("on")) return;
+    lb.classList.remove("on"); lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (opener) { var b = opener.querySelector(".ph"); if (b) b.focus(); }
+  }
+  document.querySelectorAll(".plate:not(.is-stand) .ph").forEach(function (ph) {
+    ph.tabIndex = 0; ph.setAttribute("role", "button");
+    ph.setAttribute("aria-label", "View larger: " + ph.parentNode.querySelector(".c").textContent);
+    ph.addEventListener("click", function () { openLb(ph.parentNode); });
+    ph.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(ph.parentNode); } });
+  });
+  lb.querySelector(".lb-close").addEventListener("click", closeLb);
+  lb.querySelector(".hit.p").addEventListener("click", function () { show(at - 1); });
+  lb.querySelector(".hit.n").addEventListener("click", function () { show(at + 1); });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.target.closest && e.target.closest("input,textarea,[contenteditable]")) return;
+    if (lb.classList.contains("on")) {
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowRight") show(at + 1);
+      else if (e.key === "ArrowLeft") show(at - 1);
+      return;
+    }
+    if (e.key === "Escape") closeMenu();
+    if (!wide.matches) return;
+    if (e.key === "ArrowRight") go(cur + 1);
+    else if (e.key === "ArrowLeft") go(cur - 1);
+  });
+
+  markNav(cur); place();
+  if (!wide.matches && cur > 0) go(cur, { instant: true });
+})();
+</script>
+<script src="switcher.js"></script>
+</body>
+</html>

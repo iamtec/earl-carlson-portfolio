@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Layout 07b] Earl Carlson</title>
+<meta name="description" content="Earl Carlson, product design leader for developer platforms and AI products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<script>
+  /* theme before paint, so a stored dark choice doesn't flash white */
+  try { if (localStorage.getItem("ec07b-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+</script>
+<style>
+/* Layout 07b: the register, taken further. One five-column table runs the whole page: hairline rows at 13/16,
+   bold names, small pastel pills, flat gray hover that steps back out, images as contained tiles,
+   a light/dark toggle, and a floating pill nav on phones. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --solid: #0b0b0b;
+  --ink: rgba(0, 0, 0, .74);
+  --ink-strong: rgba(0, 0, 0, .86);
+  --muted: rgba(0, 0, 0, .46);
+  --line: rgba(0, 0, 0, .18);
+  --hover: #f1f1f0;
+  --tile-blend: multiply;
+  --p-docker: #bfe3ff;
+  --p-do: #c9f7a0;
+  --p-fb: #ffd0e2;
+  --p-nokia: #e6e6e3;
+  --p-proto: #ddc0ff;
+  --p-link: #f4f784;
+  --p-gray: rgba(30, 30, 30, .08);
+  --pill-ink: rgba(0, 0, 0, .84);
+  --font: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --pad: 8px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050505;
+  --solid: #e6e6e4;
+  --ink: rgba(232, 232, 230, .8);
+  --ink-strong: #ececea;
+  --muted: rgba(232, 232, 230, .46);
+  --line: rgba(232, 232, 230, .18);
+  --hover: #141414;
+  --tile-blend: normal;
+  --p-gray: rgba(232, 232, 230, .1);
+}
+:root[data-theme="dark"] .pill:not(.gray) { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 13px/16px var(--font); font-feature-settings: "ss03" 0, "cv11" 1;
+  padding: 0 max(var(--pad), env(safe-area-inset-right, 0px)) 0 max(var(--pad), env(safe-area-inset-left, 0px));
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--solid); outline-offset: -2px; }
+b, strong, .strong { font-weight: 700; color: var(--ink-strong); }
+p { margin: 0; }
+h1, h2, h3 { font: inherit; margin: 0; }
+.muted { color: var(--muted); }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--solid); color: var(--bg); padding: 8px; z-index: 1000; }
+.skip:focus { left: 8px; }
+
+/* the grid: five equal columns, every row a hairline */
+.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.row > * { padding: var(--pad); min-width: 0; }
+.span2 { grid-column: span 2; }
+.span3 { grid-column: span 3; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sec-title { border-top: 1px solid var(--line); padding: var(--pad); font-weight: 700; color: var(--ink-strong); display: flex; justify-content: space-between; gap: 16px; scroll-margin-top: 0; }
+.sec-title .aside { font-weight: 400; color: var(--muted); }
+.sec-title button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; font-weight: 400; }
+.sec-title button:hover { color: var(--ink-strong); text-decoration: underline; text-underline-offset: 2px; }
+
+/* hover: a flat gray that arrives at once and steps back out */
+.hv { transition: background-color .6s steps(12, end), color .6s steps(12, end); }
+.hv:hover { background-color: var(--hover); transition: none; }
+.hv:hover, .hv:hover :not(.pill) { color: var(--ink-strong); }
+@media (hover: none) { .hv:hover { background-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .hv { transition: none; } }
+
+.pill { --c: var(--p-gray); display: inline-block; background: var(--c); color: var(--pill-ink); border-radius: 999px; padding: 1px 8px; line-height: 16px; white-space: nowrap; }
+.pill.gray { background: var(--p-gray); color: var(--ink); }
+.pill.docker { --c: var(--p-docker); }
+.pill.do { --c: var(--p-do); }
+.pill.fb { --c: var(--p-fb); }
+.pill.proto { --c: var(--p-proto); }
+.pill.link { --c: var(--p-link); }
+a.pill:hover { text-decoration: underline; text-underline-offset: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; margin: -1px 0; }
+.cut { color: var(--muted) !important; text-decoration: line-through 1.5px; }
+
+/* header */
+.head { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-top: 8px; }
+.head > .cell { padding: var(--pad); font-weight: 700; color: var(--ink-strong); }
+.menu { display: contents; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { display: block; padding: var(--pad); border-bottom: 1px solid var(--line); }
+.menu li:last-child a { border-bottom: 0; }
+
+/* about */
+.about .portrait { margin: 0; }
+.about .portrait img { display: block; width: 100%; max-width: 168px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(1) contrast(1.02); mix-blend-mode: var(--tile-blend); }
+.facts { margin: 0; display: grid; gap: 8px; align-content: start; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+
+/* numbers */
+.num .fig { font-weight: 700; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+
+/* work: each row opens into its case notes */
+details.case > summary { list-style: none; cursor: pointer; }
+details.case > summary::-webkit-details-marker { display: none; }
+.case .tg { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.case .pm { color: var(--muted); font-variant-numeric: tabular-nums; width: 1ch; text-align: center; flex: none; }
+.case .pm::before { content: "+"; }
+.case[open] .pm::before { content: "–"; }
+.case[open] > summary { background: var(--hover); }
+.notes { border-top: 1px solid var(--line); }
+.notes .lede { padding-top: 16px; padding-bottom: 16px; }
+.notes .lede h3 { font-weight: 700; color: var(--ink-strong); margin-bottom: 8px; }
+.notes .lede p { max-width: 62ch; color: var(--ink-strong); }
+.notes .refs { padding-top: 16px; display: grid; gap: 4px; align-content: start; justify-items: start; }
+.notes .refs a:not(.pill) { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+.notes .refs a:not(.pill):hover { text-decoration-color: currentColor; }
+.lv .k { font-weight: 700; color: var(--ink-strong); }
+.lv .v { color: var(--ink-strong); }
+.notes .row.lv:last-child { padding-bottom: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  details.case[open] .notes { animation: drop .28s cubic-bezier(.2, 0, 0, 1); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-4px); } }
+}
+
+/* product areas: a list grid */
+.areas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.areas span { border-top: 1px solid var(--line); padding: var(--pad); }
+
+/* images: contained tiles */
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tile { margin: 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.tile a.im { display: block; padding: var(--pad); cursor: zoom-in; }
+.tile img { display: block; width: 100%; height: 20vw; max-height: 300px; object-fit: contain; mix-blend-mode: var(--tile-blend); transition: transform .35s cubic-bezier(.2, 0, 0, 1); }
+.tile a.im:hover img { transform: scale(1.03); }
+.tile figcaption { padding: 0 var(--pad) var(--pad); display: flex; gap: 8px; }
+.tile figcaption .muted { flex: none; }
+.tile:target { background: var(--hover); }
+@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } .tile a.im:hover img { transform: none; } }
+
+/* history */
+.hist .dur { text-align: left; }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); padding: 16px var(--pad) 120px; display: flex; justify-content: space-between; gap: 16px; }
+.foot a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 1001; display: none; align-items: center; justify-content: center; padding: 24px; background: color-mix(in srgb, var(--bg) 88%, transparent); cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb figure { margin: 0; max-width: min(1200px, 100%); background: var(--bg); border: 1px solid var(--line); }
+.lb img { display: block; max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; margin: 0 auto; }
+.lb figcaption { border-top: 1px solid var(--line); padding: var(--pad); display: flex; justify-content: space-between; gap: 16px; }
+
+/* theme toggle: a half-filled disc that turns */
+.tt { display: block; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--solid); -webkit-tap-highlight-color: transparent; }
+.tt svg { display: block; width: 100%; height: 100%; overflow: visible; transform: rotate(calc(var(--turns, 0) * 180deg)); transition: transform .3s cubic-bezier(.2, 0, 0, 1); }
+.tt .lt { fill: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .tt svg { transition: none; } }
+.tt.corner { position: fixed; right: 14px; bottom: 58px; z-index: 999; }
+
+/* phone pill nav */
+.mnav { display: none; }
+
+/* tablets: four visible columns of the five where it helps */
+@media (max-width: 991px) {
+  .tile img { height: 26vw; }
+}
+@media (max-width: 767px) {
+  .tiles, .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile img { height: 46vw; max-height: none; }
+  .tt.corner { display: none; }
+  .mnav { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); z-index: 999; gap: 8px; align-items: center; }
+  .mnav .bar { flex: 1; display: flex; justify-content: space-around; align-items: center; background: var(--solid); border-radius: 999px; padding: 4px 10px; }
+  .mnav .bar a { color: var(--bg); padding: 13px 4px; font-size: 12.5px; line-height: 13px; }
+  .mnav .tt { width: 47px; height: 47px; }
+  .foot { padding-bottom: 170px; }
+}
+@media (max-width: 599px) {
+  body { font-size: 12.5px; line-height: 16px; }
+  /* header: name, role, then the menu */
+  .head { grid-template-columns: 80px 104px minmax(0, 1fr) minmax(0, 1fr); }
+  .head .loc { display: none; }
+  /* rows collapse to an ID column plus content */
+  .row { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .row > * { grid-column: auto; }
+  .about { grid-template-columns: 80px minmax(0, 1fr); }
+  .about .bio { grid-column: 2; }
+  .about .facts { grid-column: 2; padding-top: 0; }
+  .about .portrait { grid-column: 2; padding-top: 0; }
+  .about .portrait img { max-width: 120px; }
+  .num .co { display: none; }
+  .num .desc { grid-column: 2 / -1; padding-top: 0; }
+  .num .fig { grid-column: 2 / -1; }
+  .case summary.row .yrs, .case summary.row .role { display: none; }
+  .case summary.row { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .notes .row { grid-template-columns: 56px minmax(0, 1fr); }
+  .notes .gap { display: none; }
+  .notes .lede, .notes .refs { grid-column: 1 / -1; }
+  .notes .refs { padding-top: 0; padding-bottom: 16px; }
+  .notes .row.lv { grid-template-columns: 80px minmax(0, 1fr); }
+  .notes .row.lv .v { grid-column: 2; }
+  .lead-rows .row { grid-template-columns: 80px minmax(0, 1fr); }
+  .lead-rows .row .id { display: none; }
+  .lead-rows .row .v { grid-column: 2; }
+  .lead-rows .lede { grid-column: 1 / -1 !important; }
+  .hist .row { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .hist .role { grid-column: 2 / -1; padding-top: 0; }
+  .hist .role:empty { display: none; }
+  .hist .dur { grid-row: 1; grid-column: 3; }
+  .hist .yrs { grid-row: 1; grid-column: 3; display: none; }
+  .hist .row .name small { display: block; color: var(--muted); font-weight: 400; }
+  .contact .row { grid-template-columns: 80px minmax(0, 1fr); }
+  .contact .row .id { display: none; }
+}
+@media (min-width: 600px) { .hist .row .name small { display: none; } }
+@media print { .tt, .mnav, .lb { display: none !important; } details.case .notes { display: block; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="head" id="top">
+  <p class="cell">Earl Carlson</p>
+  <p class="cell">Product design leader</p>
+  <p class="cell loc">Ann Arbor, MI<br>Remote</p>
+  <nav class="menu" aria-label="Sections">
+    <ul>
+      <li><a class="hv" href="#work">Work</a></li>
+      <li><a class="hv" href="#numbers">Numbers</a></li>
+      <li><a class="hv" href="#history">History</a></li>
+    </ul>
+    <ul>
+      <li><a class="hv" href="mailto:hi@earlc.com">Email</a></li>
+      <li><a class="hv" href="../resume.html">Resume</a></li>
+      <li><a class="hv" href="#images">Images</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="row about" aria-label="About">
+    <h1 class="strong">About</h1>
+    <p class="bio span2 strong" style="font-weight:400">Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+    <dl class="facts">
+      <div><dt>Seeking</dt><dd>Director · Senior Design Manager</dd></div>
+      <div><dt>Experience</dt><dd>16 years · 12-person org at peak</dd></div>
+      <div><dt>Most recent</dt><dd>Docker · 2024–26</dd></div>
+    </dl>
+    <figure class="portrait"><img alt="Earl Carlson in a cap and white t-shirt, in black and white" src="../assets/portrait-light.jpg" width="336" height="420"></figure>
+  </section>
+
+  <section id="numbers" aria-labelledby="numbers-h">
+    <h2 class="sec-title" id="numbers-h">By the Numbers</h2>
+    <div class="row num hv"><span class="muted">N-04</span><span class="fig">$13.6M</span><span class="co"><span class="pill docker">Docker</span></span><p class="desc span2">Net-new ARR across the revenue and retention work I led design on</p></div>
+    <div class="row num hv"><span class="muted">N-03</span><span class="fig">75K+</span><span class="co"><span class="pill docker">Docker</span></span><p class="desc span2">Subscriptions moved to new plans, every change shown before it was charged</p></div>
+    <div class="row num hv"><span class="muted">N-02</span><span class="fig">8 → 16</span><span class="co"><span class="pill do">DigitalOcean</span></span><p class="desc span2">Designers, with a new layer of design leads I built</p></div>
+    <div class="row num hv"><span class="muted">N-01</span><span class="fig">25</span><span class="co"><span class="pill fb">Facebook</span></span><p class="desc span2">Fact-checking partners across 14 countries</p></div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 class="sec-title" id="work-h"><span>Selected Work <span class="aside">2014–2026</span></span><button type="button" data-all>Open all</button></h2>
+
+    <details class="case" id="w-docker" open>
+      <summary class="row hv"><span class="muted">S-05</span><b class="ell">Docker</b><span class="yrs">2024–2026</span><span class="role ell">Senior Product Design Manager</span><span class="tg"><span class="pills"><span class="pill docker">Org lead</span></span><span class="pm" aria-hidden="true"></span></span></summary>
+      <div class="notes">
+        <div class="row">
+          <span class="gap"></span>
+          <div class="lede span3">
+            <h3>Leading a senior design org through Docker’s turn to AI.</h3>
+            <p>For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+          </div>
+          <div class="refs">
+            <a class="pill link" href="../one-page.html#docker">Full case study ↗</a>
+            <a href="#i-01">I-01 Product surfaces</a>
+            <a href="#i-02">I-02 Docker Hub, redesign</a>
+            <a href="#i-03">I-03 Docker Hub, before</a>
+            <a href="#i-04">I-04 Design system</a>
+          </div>
+        </div>
+        <div class="row lv"><span class="gap"></span><span class="k">Docker Hub</span><p class="v span2">The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Billing</span><p class="v span2">75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">System</span><p class="v span2">Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">The team</span><p class="v span2">Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</p></div>
+      </div>
+    </details>
+
+    <details class="case" id="w-agents">
+      <summary class="row hv"><span class="muted">S-04</span><b class="ell">Docker · Agents and governance</b><span class="yrs">2024–2026</span><span class="role ell">AI governance</span><span class="tg"><span class="pills"><span class="pill proto">R&amp;D prototype</span></span><span class="pm" aria-hidden="true"></span></span></summary>
+      <div class="notes">
+        <div class="row">
+          <span class="gap"></span>
+          <div class="lede span3">
+            <h3>Designing for a new kind of user: agents.</h3>
+            <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front. An R&amp;D prototype, not a shipped flow.</p>
+          </div>
+          <div class="refs">
+            <a href="#i-05">I-05 Agents vs. Docker Hub</a>
+            <a href="#i-06">I-06 Prototype entry</a>
+            <a href="#i-07">I-07 Escalation at the spend limit</a>
+            <a href="#i-08">I-08 An agent-readable vault</a>
+          </div>
+        </div>
+        <div class="row lv"><span class="gap"></span><span class="k">Tested</span><p class="v span2">Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Result</span><p class="v span2">In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Shipped into</span><p class="v span2">The delegation, approval and control patterns behind Docker’s first generation of agentic products.</p></div>
+      </div>
+    </details>
+
+    <details class="case" id="w-digitalocean">
+      <summary class="row hv"><span class="muted">S-03</span><b class="ell">DigitalOcean</b><span class="yrs">2015–17, 2019–22</span><span class="role ell">Design Manager, then Senior Product Design Manager</span><span class="tg"><span class="pills"><span class="pill do">Org builder</span></span><span class="pm" aria-hidden="true"></span></span></summary>
+      <div class="notes">
+        <div class="row">
+          <span class="gap"></span>
+          <div class="lede span3">
+            <h3>Growing the product and the design org at the same time.</h3>
+            <p>I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+          </div>
+          <div class="refs">
+            <a class="pill link" href="../one-page.html#digitalocean">Full case study ↗</a>
+          </div>
+        </div>
+        <div class="row lv"><span class="gap"></span><span class="k">The org</span><p class="v span2">Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Acquisitions</span><p class="v span2">A framework for bringing acquired products into one experience and brand, used across three of them.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">System</span><p class="v span2">A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Earlier</span><p class="v span2">Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</p></div>
+      </div>
+    </details>
+
+    <details class="case" id="w-facebook">
+      <summary class="row hv"><span class="muted">S-02</span><b class="ell">Facebook</b><span class="yrs">2017–2018</span><span class="role ell">Lead Product Designer, News credibility</span><span class="tg"><span class="pills"><span class="pill fb">Research-led</span></span><span class="pm" aria-hidden="true"></span></span></summary>
+      <div class="notes">
+        <div class="row">
+          <span class="gap"></span>
+          <div class="lede span3">
+            <h3>Making credibility visible on a feed of a billion people.</h3>
+            <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+          </div>
+          <div class="refs">
+            <a class="pill link" href="../one-page.html#facebook">Full case study ↗</a>
+            <a href="#i-09">I-09 Research participants in India</a>
+            <a href="#i-10">I-10 Publisher logos in the feed</a>
+          </div>
+        </div>
+        <div class="row lv"><span class="gap"></span><span class="k">Partners</span><p class="v span2">25 fact-checking partners across 14 countries.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Result</span><p class="v span2">Views dropped about 80% once an article was rated false. A team result.</p></div>
+        <div class="row lv"><span class="gap"></span><span class="k">Shipped</span><p class="v span2">Publisher logos, About This Publisher, Trust Project indicators.</p></div>
+      </div>
+    </details>
+
+    <details class="case" id="w-nokia">
+      <summary class="row hv"><span class="muted">S-01</span><b class="ell cut">Nokia REBEL</b><span class="yrs">2014–2015</span><span class="role ell">Sole product designer</span><span class="tg"><span class="pills"><span class="pill gray">Cut before launch</span></span><span class="pm" aria-hidden="true"></span></span></summary>
+      <div class="notes">
+        <div class="row">
+          <span class="gap"></span>
+          <div class="lede span3">
+            <h3>The brief said maps. The problem was sharing.</h3>
+            <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel. It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+          </div>
+          <div class="refs">
+            <a class="pill link" href="../one-page.html#nokia-rebel">Full case study ↗</a>
+            <a href="#i-11">I-11 Session map and profile</a>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section id="lead" class="lead-rows" aria-labelledby="lead-h">
+    <h2 class="sec-title" id="lead-h">How I Lead</h2>
+    <div class="row"><span class="id gap"></span><div class="lede span3" style="padding-top:16px;padding-bottom:16px"><p class="strong" style="margin-bottom:8px">I put the people closest to the work in charge.</p><p style="max-width:62ch;color:var(--ink-strong)">With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p></div></div>
+    <div class="row hv"><span class="id muted">L-04</span><span class="k strong">Set</span><p class="v span2">Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</p></div>
+    <div class="row hv"><span class="id muted">L-03</span><span class="k strong">Clarified</span><p class="v span2">Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</p></div>
+    <div class="row hv"><span class="id muted">L-02</span><span class="k strong">Grew</span><p class="v span2">Leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</p></div>
+    <div class="row hv"><span class="id muted">L-01</span><span class="k strong">Kept</span><p class="v span2">A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</p></div>
+  </section>
+
+  <section id="areas" aria-labelledby="areas-h">
+    <h2 class="sec-title" id="areas-h"><span>Docker Product Areas</span><span class="aside">One Staff owner each</span></h2>
+    <div class="areas">
+      <span class="hv">AI Governance</span><span class="hv">Accounts and Billing</span><span class="hv">Docker Hub</span><span class="hv">Docker Desktop</span><span class="hv">Agentic Platform</span><span class="hv">Build Cloud</span><span class="hv">Sandboxes</span>
+    </div>
+  </section>
+
+  <section id="images" aria-labelledby="images-h">
+    <h2 class="sec-title" id="images-h"><span>Images</span><span class="aside">Click to enlarge</span></h2>
+    <div class="tiles">
+      <figure class="tile" id="i-01"><a class="im" href="../assets/collage.jpg"><img loading="lazy" alt="Collage of Docker Desktop, logs and Compose app screens" src="../assets/collage.jpg"></a><figcaption><span class="muted">I-01</span><span>Docker product surfaces, 2024–26</span></figcaption></figure>
+      <figure class="tile" id="i-02"><a class="im" href="../assets/hub-after.jpg"><img loading="lazy" alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant" src="../assets/hub-after.jpg"></a><figcaption><span class="muted">I-02</span><span>Docker Hub, redesign</span></figcaption></figure>
+      <figure class="tile" id="i-03"><a class="im" href="../assets/hub-before.jpg"><img loading="lazy" alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images" src="../assets/hub-before.jpg"></a><figcaption><span class="muted">I-03</span><span>Docker Hub, before</span></figcaption></figure>
+      <figure class="tile" id="i-04"><a class="im" href="../assets/ds.jpg"><img loading="lazy" alt="Docker Design System documentation site, overview page" src="../assets/ds.jpg"></a><figcaption><span class="muted">I-04</span><span>Docker Design System</span></figcaption></figure>
+      <figure class="tile" id="i-05"><a class="im" href="../assets/v1.jpg"><img loading="lazy" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="../assets/v1.jpg"></a><figcaption><span class="muted">I-05</span><span>Agents vs. Docker Hub</span></figcaption></figure>
+      <figure class="tile" id="i-06"><a class="im" href="../assets/v2.jpg"><img loading="lazy" alt="Prototype screen asking What are you building?" src="../assets/v2.jpg"></a><figcaption><span class="muted">I-06</span><span>Prototype entry</span></figcaption></figure>
+      <figure class="tile" id="i-07"><a class="im" href="../assets/v3.jpg"><img loading="lazy" alt="Prototype screen with an approval request" src="../assets/v3.jpg"></a><figcaption><span class="muted">I-07</span><span>Escalation at the spend limit</span></figcaption></figure>
+      <figure class="tile" id="i-08"><a class="im" href="../assets/ai.jpg"><img loading="lazy" alt="Slide titled A folder of notes your agent reads, showing a four-step flow" src="../assets/ai.jpg"></a><figcaption><span class="muted">I-08</span><span>An agent-readable vault</span></figcaption></figure>
+      <figure class="tile" id="i-09"><a class="im" href="../assets/fb-research.jpg"><img loading="lazy" alt="Grid of nine research participants photographed during sessions in India" src="../assets/fb-research.jpg"></a><figcaption><span class="muted">I-09</span><span>Research participants in India</span></figcaption></figure>
+      <figure class="tile" id="i-10"><a class="im" href="../assets/fb-phone.jpg"><img loading="lazy" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview" src="../assets/fb-phone.jpg"></a><figcaption><span class="muted">I-10</span><span>Publisher logos in the feed</span></figcaption></figure>
+      <figure class="tile" id="i-11"><a class="im" href="../assets/nokia.jpg"><img loading="lazy" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips" src="../assets/nokia.jpg"></a><figcaption><span class="muted">I-11</span><span>REBEL session map and profile</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="history" class="hist" aria-labelledby="history-h">
+    <h2 class="sec-title" id="history-h"><span>Work History</span><span class="aside">2010–2026 · 16 yrs</span></h2>
+    <div id="hist-rows"></div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 class="sec-title" id="contact-h">Contact</h2>
+    <a class="row hv" href="mailto:hi@earlc.com"><span class="id muted">E</span><span class="strong">Email</span><span class="span3">hi@earlc.com</span></a>
+    <a class="row hv" href="../resume.html"><span class="id muted">R</span><span class="strong">Resume</span><span class="span3">Read the resume ↗</span></a>
+    <div class="row hv"><span class="id muted">L</span><span class="strong">Location</span><span class="span3">Ann Arbor, MI · Remote</span></div>
+  </section>
+</main>
+
+<footer class="foot"><span>© Earl Carlson · 2026</span><a href="#top">Back to top ↑</a></footer>
+
+<button class="tt corner" type="button" data-tt aria-label="Switch to dark theme"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="currentColor"/><path class="lt" d="M22 3.5a18.5 18.5 0 0 0 0 37z"/><circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+
+<nav class="mnav" aria-label="Sections, phone">
+  <div class="bar"><a href="#work">Work</a><a href="#numbers">Numbers</a><a href="#history">History</a><a href="#contact">Contact</a></div>
+  <button class="tt" type="button" data-tt aria-label="Switch to dark theme"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20.5" fill="currentColor"/><path class="lt" d="M22 3.5a18.5 18.5 0 0 0 0 37z"/><circle cx="22" cy="22" r="20.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+</nav>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Image" hidden>
+  <figure><img alt=""><figcaption><span data-cap></span><span class="muted">Esc to close</span></figcaption></figure>
+</div>
+
+<script>
+(function () {
+  // work history rows
+  var jobs = [
+    ["Docker", "2024–2026", "Senior Product Design Manager", 2],
+    ["Creative sabbatical", "2023–2024", "", 1, true],
+    ["DigitalOcean", "2015–17 · 2019–22", "Design Manager, then Senior Product Design Manager", 5],
+    ["Facebook", "2017–2018", "Lead Product Designer, News credibility", 1],
+    ["Nokia", "2014–2015", "Sole product designer, REBEL", 1],
+    ["Wikia", "2013–2014", "", 1],
+    ["Neighborland", "2010–2013", "", 3]
+  ];
+  var host = document.getElementById("hist-rows");
+  jobs.forEach(function (j, i) {
+    var r = document.createElement("div"); r.className = "row hv";
+    var id = "H-" + String(jobs.length - i).padStart(2, "0");
+    function c(cls, t, tag) { var e = document.createElement(tag || "span"); if (cls) e.className = cls; if (t) e.textContent = t; r.appendChild(e); return e; }
+    c("muted", id);
+    var n = c("name strong ell", j[0]); var sm = document.createElement("small"); sm.textContent = j[1]; n.appendChild(sm);
+    c("yrs", j[1]);
+    c("role", j[2]);
+    var d = c("dur"); var p = document.createElement("span"); p.className = "pill " + (j[4] ? "proto" : "gray"); p.textContent = j[4] ? "Sabbatical" : j[3] + (j[3] === 1 ? " yr" : " yrs"); d.appendChild(p);
+    host.appendChild(r);
+  });
+
+  // open / close all case rows
+  var all = document.querySelector("[data-all]"), cases = [].slice.call(document.querySelectorAll("details.case"));
+  function sync() { all.textContent = cases.every(function (d) { return d.open; }) ? "Close all" : "Open all"; }
+  all.addEventListener("click", function () { var open = all.textContent === "Open all"; cases.forEach(function (d) { d.open = open; }); sync(); });
+  cases.forEach(function (d) { d.addEventListener("toggle", sync); });
+  sync();
+  // a link to a case opens it
+  function openHash() { var t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; }
+  addEventListener("hashchange", openHash); openHash();
+
+  // theme toggle
+  var root = document.documentElement, turns = 0, tts = [].slice.call(document.querySelectorAll("[data-tt]"));
+  function label() { var dark = root.dataset.theme === "dark"; tts.forEach(function (b) { b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme"); b.style.setProperty("--turns", turns); }); }
+  if (root.dataset.theme === "dark") turns = 1;
+  tts.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dark = root.dataset.theme !== "dark";
+      if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+      turns++;
+      try { localStorage.setItem("ec07b-theme", dark ? "dark" : "light"); } catch (e) {}
+      label();
+    });
+  });
+  label();
+
+  // lightbox
+  var lb = document.querySelector(".lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("[data-cap]"), last = null;
+  function close() { lb.classList.remove("on"); lb.hidden = true; lbImg.removeAttribute("src"); if (last) last.focus(); }
+  document.querySelectorAll(".tile a.im").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); last = a;
+      var img = a.querySelector("img"), cap = a.parentNode.querySelector("figcaption");
+      lbImg.src = a.getAttribute("href"); lbImg.alt = img.alt; lbCap.textContent = cap ? cap.textContent.replace(/^(I-\d+)/, "$1  ") : "";
+      lb.hidden = false; lb.classList.add("on"); lb.tabIndex = -1; lb.focus();
+    });
+  });
+  lb.addEventListener("click", close);
+  addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("on")) close(); });
+})();
+</script>
+<script src="switcher.js"></script>
+</body>
+</html>

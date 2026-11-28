@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Layout 06b] Earl Carlson</title>
+<meta name="description" content="Earl Carlson, product design leader for developer platforms and AI products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Sofia+Sans+Condensed:wght@500;600;700&family=Sofia+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout 06b: version b, closer to the symposium-programme reference. Flat mid-gray stage, cut-tape
+   display letters in black and white, a running order that steps across the page, white detail
+   sheets, thick taped rules and a full-screen white menu behind a fat hamburger. */
+:root {
+  --stage: #8c8c8c;
+  --ink: #000;
+  --white: #fff;
+  --sheet: #fff;
+  --tape: "Londrina Solid", "Arial Narrow", Impact, sans-serif;
+  --grot: "Sofia Sans Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
+  --g: clamp(16px, 1.6vw, 24px);
+  --step: clamp(10px, 4.4vw, 66px);
+  --rule: clamp(8px, 0.9vw, 13px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--stage); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.4;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+body.menu-open { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-weight: inherit; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 300; background: var(--ink); color: var(--white); padding: 8px 12px; font: 700 15px var(--grot); }
+.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.sheet :focus-visible, .menu :focus-visible { outline-color: var(--ink); }
+
+/* ---------- type ---------- */
+.tape { font-family: var(--tape); font-weight: 900; text-transform: uppercase; line-height: .86; letter-spacing: .005em; }
+.tape .w { color: var(--white); }
+.tape .k { color: var(--ink); }
+.l { display: inline-block; transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); transition: transform .28s cubic-bezier(.3, 1.6, .5, 1); }
+.grot { font-family: var(--grot); font-weight: 600; text-transform: uppercase; line-height: .98; letter-spacing: .005em; }
+.white { color: var(--white); }
+
+/* taped rule: three strips laid end to end, each a little off */
+.rule { display: flex; align-items: center; height: calc(var(--rule) * 2.2); margin: 0 var(--g); }
+.rule i { flex: 1 1 0; height: var(--rule); background: var(--ink); transform-origin: left center; }
+.rule i:nth-child(1) { transform: translateY(1px) rotate(.12deg); }
+.rule i:nth-child(2) { height: calc(var(--rule) * 1.12); transform: translateY(2px) rotate(-.28deg); margin-left: -2px; }
+.rule i:nth-child(3) { height: calc(var(--rule) * .95); transform: translateY(-2px) rotate(.2deg); margin-left: -3px; }
+.rule.short { margin: 0; width: min(380px, 70%); }
+.rule.short i:nth-child(3) { display: none; }
+
+/* ---------- hamburger + menu ---------- */
+.burger {
+  position: fixed; top: clamp(12px, 2vw, 28px); right: clamp(12px, 1.6vw, 24px); z-index: 200;
+  width: clamp(44px, 4.6vw, 66px); height: clamp(40px, 4.4vw, 64px);
+  border: 0; padding: 0; background: transparent; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.burger i { display: block; width: 100%; height: 22%; background: var(--ink); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), opacity .2s; }
+.burger:hover i:nth-child(1) { transform: translateX(-4px) rotate(-1.5deg); }
+.burger:hover i:nth-child(3) { transform: translateX(3px) rotate(1.2deg); }
+.burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(170%) rotate(45deg); }
+.burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-170%) rotate(-45deg); }
+
+.menu {
+  position: fixed; inset: 0; z-index: 150; background: var(--sheet); color: var(--ink);
+  padding: clamp(14px, 1.6vw, 24px) var(--g) 90px; overflow-y: auto;
+  visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .2s;
+}
+.menu.open { visibility: visible; opacity: 1; transition: opacity .2s; }
+.menu ol { display: flex; flex-direction: column; gap: clamp(4px, .6vw, 8px); }
+.menu a { text-decoration: none; display: inline-block; }
+.menu .tape { font-size: clamp(36px, 4.2vw, 60px); display: block; }
+.menu small { display: block; font-family: var(--tape); font-weight: 900; text-transform: uppercase; font-size: clamp(14px, 1.3vw, 19px); line-height: 1.1; margin-top: 2px; }
+.menu li { transform: translateX(-24px); opacity: 0; transition: transform .35s cubic-bezier(.2, 1.3, .4, 1), opacity .25s; transition-delay: calc(var(--i) * 30ms); }
+.menu.open li { transform: none; opacity: 1; }
+.menu a:hover .tape, .menu a:focus-visible .tape { color: var(--stage); }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g);
+  grid-template-rows: auto auto 1fr auto auto;
+  padding: clamp(18px, 2.4vw, 34px) var(--g) 0; overflow: hidden;
+}
+.h-kick { grid-column: 1 / 6; grid-row: 1; font-size: clamp(40px, 4.4vw, 66px); color: var(--white); transform: rotate(2.2deg); transform-origin: left; align-self: start; }
+.h-kick .l:nth-child(n+9) { --y: .04em; }
+.h-loc { grid-column: 1 / 4; grid-row: 2; align-self: start; margin-top: clamp(28px, 6vw, 92px); font-size: clamp(22px, 2.1vw, 32px); color: var(--white); }
+.h-earl { grid-column: 5 / 10; grid-row: 1 / 3; font-size: clamp(120px, 19.5vw, 290px); align-self: start; margin-top: clamp(0px, .8vw, 12px); }
+.h-pitch { grid-column: 10 / 13; grid-row: 2; align-self: start; margin-top: clamp(20px, 4vw, 70px); font-size: clamp(22px, 2vw, 30px); max-width: 14ch; }
+.h-carlson { grid-column: 1 / 10; grid-row: 3; align-self: end; font-size: clamp(120px, 21vw, 310px); color: var(--white); margin-left: -.03em; }
+.h-seek { grid-column: 10 / 13; grid-row: 3; align-self: start; margin-top: clamp(24px, 3vw, 48px); font-size: clamp(20px, 1.9vw, 28px); position: relative; z-index: 2; }
+.h-tag { grid-column: 8 / 13; grid-row: 4; justify-self: end; font-size: clamp(48px, 5.4vw, 80px); margin: clamp(10px, 1.5vw, 20px) 0 clamp(14px, 1.6vw, 22px); text-align: left; }
+.h-tag a { text-decoration: none; }
+.hero .rule { grid-column: 1 / -1; grid-row: 5; margin: 0 0 clamp(16px, 2.2vw, 30px); }
+.h-seek span, .h-pitch span { display: block; }
+.h-earl .tape, .h-carlson { white-space: nowrap; }
+
+/* ---------- the big interstitial ---------- */
+.inter { position: relative; height: clamp(420px, 62vw, 900px); overflow: hidden; }
+.inter .big { position: absolute; font-size: clamp(180px, 30vw, 450px); line-height: .8; }
+.inter .big .l { transform: translate(var(--x, 0), calc(var(--y, 0) + var(--py, 0px))) rotate(calc(var(--r, 0deg) * (1 - var(--p, 0) * .7))); transition: none; }
+.inter .b1 { left: 3%; top: 8%; color: var(--white); }
+.inter .b2 { right: 4%; top: 2%; }
+.inter .cap { position: absolute; left: var(--g); bottom: var(--g); font-size: clamp(18px, 1.6vw, 24px); }
+
+/* ---------- programme ---------- */
+.prog { padding: clamp(12px, 2vw, 30px) var(--g) clamp(30px, 4vw, 60px); overflow: hidden; }
+.prog-h { font-size: clamp(44px, 7vw, 104px); }
+.prog-h + .rule { margin: 6px 0 0; }
+.session { margin-top: clamp(40px, 5.6vw, 84px); }
+.s-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--g); align-items: start; max-width: 1000px; }
+.s-title { font-size: clamp(34px, 3.4vw, 50px); color: var(--white); }
+.s-host { font-family: var(--tape); font-weight: 900; text-transform: uppercase; font-size: clamp(19px, 1.75vw, 26px); line-height: 1.05; margin-top: 8px; }
+.s-host a { text-decoration: none; border-bottom: 3px solid currentColor; }
+.s-host a:hover { color: var(--white); }
+.s-date { font-size: clamp(34px, 3.4vw, 50px); color: var(--white); text-align: left; }
+.run { margin-top: clamp(24px, 4vw, 64px); }
+.run > li {
+  display: grid; grid-template-columns: clamp(70px, 9vw, 132px) minmax(0, 34em); column-gap: clamp(10px, 1.6vw, 24px);
+  margin-left: calc(clamp(0px, 7vw, 132px) + var(--s, 0) * var(--step));
+  margin-bottom: clamp(22px, 2.6vw, 40px);
+}
+.t { font-family: var(--body); font-weight: 600; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.25; padding-top: .3em; white-space: nowrap; }
+.t small { display: block; font-weight: 400; font-size: .92em; }
+.e-title { font-size: clamp(24px, 2.1vw, 31px); line-height: .95; }
+.e-sub { font-family: var(--tape); font-weight: 400; text-transform: uppercase; font-size: clamp(16px, 1.32vw, 19px); line-height: 1.12; letter-spacing: .02em; margin-top: 6px; max-width: 40ch; }
+.e-sub.n { font-weight: 900; }
+.run > li.brk .e-title { font-size: clamp(22px, 1.9vw, 28px); }
+.run > li.brk a { text-decoration: none; }
+.run > li.brk a:hover, .run > li.brk a:focus-visible { color: var(--white); }
+.e-title.num { font-size: clamp(40px, 4vw, 60px); }
+.prog .rule.end { margin: clamp(30px, 4vw, 60px) 0 0; }
+
+/* ---------- detail sheets (white) ---------- */
+.sheets { background: var(--sheet); padding-bottom: 4px; }
+.sheet {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: clamp(20px, 2.6vw, 40px);
+  padding: clamp(56px, 6vw, 92px) var(--g) clamp(28px, 3vw, 44px);
+  scroll-margin-top: 0;
+}
+.sh-who { grid-column: 1 / 5; font-size: clamp(26px, 2.2vw, 32px); }
+.sh-who p { font-family: var(--grot); font-weight: 700; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.15; margin-top: 10px; letter-spacing: .02em; }
+.sh-title { grid-column: 6 / 12; font-size: clamp(26px, 2.2vw, 32px); line-height: .98; }
+.sh-text { grid-column: 1 / 5; font-weight: 700; font-size: 15px; line-height: 1.32; }
+.sh-text p + p { margin-top: 1em; }
+.sh-text .back { display: inline-block; margin-top: 1.4em; font-family: var(--grot); font-weight: 700; text-transform: uppercase; font-size: 14px; letter-spacing: .03em; text-decoration: none; border-bottom: 2px solid; }
+.sh-figs { grid-column: 6 / 12; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); align-items: start; }
+.sh-figs figure { margin: 0; grid-column: span 6; }
+.sh-figs figure.half { grid-column: span 3; }
+.sh-figs figure.third { grid-column: span 2; }
+.sh-figs figure.off { margin-top: clamp(30px, 5vw, 80px); }
+.sh-figs img { width: 100%; background: #e6e6e6; }
+.sh-figs figcaption { font-family: var(--grot); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; margin-top: 7px; line-height: 1.15; }
+.sh-link { grid-column: 6 / 13; justify-self: end; align-self: end; font-family: var(--body); font-weight: 700; font-size: 14px; text-decoration: none; }
+.sh-link:hover, .sh-link:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+.sh-note { font-weight: 400; font-style: italic; margin-top: 1em; }
+.sheets .rule { margin: 0 var(--g); }
+.do-nums { grid-column: 1 / -1; display: flex; flex-direction: column; gap: clamp(10px, 1.4vw, 20px); font-size: clamp(34px, 3.8vw, 58px); }
+.do-nums li:nth-child(2) { margin-left: clamp(16px, 5vw, 80px); }
+.do-nums li:nth-child(3) { margin-left: clamp(32px, 10vw, 160px); }
+.do-nums .w { color: var(--stage); }
+.sh-figs img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.sh-figs figure:hover img { transform: rotate(-.6deg) scale(1.01); }
+
+/* ---------- how I lead (about) ---------- */
+.about { padding: clamp(44px, 5vw, 80px) var(--g) clamp(30px, 4vw, 60px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: clamp(36px, 5vw, 80px); overflow: hidden; }
+.ab-name { grid-column: 1 / 7; grid-row: 1; font-size: clamp(48px, 5.4vw, 80px); align-self: start; }
+.ab-big { grid-column: 5 / 13; grid-row: 1; justify-self: end; font-size: clamp(96px, 12.5vw, 190px); color: var(--white); margin-top: clamp(60px, 9vw, 140px); white-space: nowrap; }
+.blk { font-family: var(--body); font-size: clamp(15px, 1.12vw, 17px); line-height: 1.32; }
+.blk h3 { font-family: var(--tape); font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 2vw, 30px); line-height: .95; margin-bottom: 12px; }
+.blk p + p { margin-top: .9em; }
+.b-pitch { grid-column: 8 / 13; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.22; }
+.b-lead { grid-column: 1 / 6; }
+.b-port { grid-column: 9 / 12; margin: 0; }
+.b-port img { width: 100%; filter: grayscale(1) contrast(1.05); }
+.b-port figcaption { font-family: var(--grot); font-weight: 600; text-transform: uppercase; font-size: 13px; margin-top: 6px; letter-spacing: .03em; }
+.b-list { grid-column: 4 / 10; }
+.b-list li { display: grid; grid-template-columns: clamp(86px, 8vw, 120px) 1fr; gap: 12px; padding: 10px 0; border-top: 3px solid var(--ink); }
+.b-list li:last-child { border-bottom: 3px solid var(--ink); }
+.b-list .lbl { font-family: var(--tape); font-weight: 900; text-transform: uppercase; font-size: clamp(20px, 1.6vw, 24px); line-height: 1; }
+.b-areas { grid-column: 1 / -1; }
+.b-areas .names { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(28px, 5vw, 80px); row-gap: clamp(6px, 1vw, 14px); font-size: clamp(30px, 3.2vw, 46px); margin-top: 10px; }
+.b-areas .names li:nth-child(2n) { margin-top: .5em; }
+.b-areas .names .hub { color: var(--white); }
+.b-areas .cap { text-align: center; font-family: var(--grot); font-weight: 600; text-transform: uppercase; font-size: 14px; margin-top: 18px; letter-spacing: .03em; }
+.about-rule { grid-column: 1 / -1; }
+.about .rule { margin: 0; }
+
+/* ---------- work history (participants) ---------- */
+.hist { padding: clamp(36px, 4vw, 60px) var(--g) clamp(30px, 4vw, 60px); overflow: hidden; }
+.hi-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+.hi-years { grid-column: 1 / 6; font-size: clamp(48px, 5.4vw, 80px); }
+.hi-big { grid-column: 2 / 13; justify-self: end; font-size: clamp(76px, 11.4vw, 172px); color: var(--white); margin-top: clamp(14px, 2vw, 30px); white-space: nowrap; }
+.hi-intro { max-width: 30em; margin: clamp(18px, 2.4vw, 34px) 0 0 auto; font-family: var(--grot); font-weight: 600; text-transform: uppercase; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.02; text-align: right; }
+.hi-list { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(30px, 6vw, 100px); row-gap: clamp(10px, 1.6vw, 22px); margin: clamp(34px, 4vw, 60px) 0 clamp(24px, 3vw, 44px); }
+.hi-list li { text-align: left; }
+.hi-list li:nth-child(3n+2) { margin-top: .9em; }
+.hi-list .nm { font-size: clamp(34px, 3.6vw, 54px); display: block; }
+.hi-list a { text-decoration: none; }
+.hi-list a:hover .nm, .hi-list a:focus-visible .nm { color: var(--white); }
+.hi-list .yr { font-family: var(--body); font-weight: 600; font-size: clamp(13px, 1.05vw, 15px); display: block; margin-top: 4px; }
+.hi-list li.tot .nm { color: var(--white); }
+.hist .rule { margin: 0; }
+
+/* ---------- contact + credits ---------- */
+.contact { padding: clamp(30px, 4vw, 60px) var(--g) clamp(90px, 8vw, 110px); overflow: hidden; }
+.c-hello { font-size: clamp(84px, 13vw, 200px); }
+.c-hello .l:nth-child(odd) { --y: .02em; }
+.c-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px clamp(24px, 4vw, 64px); margin: clamp(20px, 2.4vw, 36px) 0 clamp(28px, 3.4vw, 52px) clamp(0px, 25vw, 380px); }
+.c-line a { text-decoration: none; font-size: clamp(34px, 4.2vw, 64px); }
+.c-line a:hover, .c-line a:focus-visible { color: var(--white); }
+.contact .rule { margin: 0; }
+.credits { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); row-gap: 18px; margin-top: clamp(20px, 2.4vw, 34px); font-family: var(--body); font-size: 13px; line-height: 1.35; }
+.credits b { display: block; font-family: var(--grot); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+.credits > div:nth-child(1) { grid-column: 1 / 4; }
+.credits > div:nth-child(2) { grid-column: 5 / 9; }
+.credits > div:nth-child(3) { grid-column: 10 / 13; text-align: right; }
+.credits a { text-decoration: none; border-bottom: 1px solid; }
+
+/* ---------- motion ---------- */
+.js .rv { opacity: 0; transform: translateX(28px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, 1.1, .3, 1); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .rule.rv { opacity: 1; transform: none; }
+.js .rule.rv i { transform: scaleX(0); transition: transform .7s cubic-bezier(.6, 0, .2, 1); }
+.js .rule.rv i:nth-child(2) { transition-delay: .12s; }
+.js .rule.rv i:nth-child(3) { transition-delay: .24s; }
+.js .rule.rv.in i:nth-child(1) { transform: translateY(1px) rotate(.12deg); }
+.js .rule.rv.in i:nth-child(2) { transform: translateY(2px) rotate(-.28deg); }
+.js .rule.rv.in i:nth-child(3) { transform: translateY(-2px) rotate(.2deg); }
+.intro .hero .l { --x: var(--ix, 0); --y: var(--iy, 0); --r: var(--ir, 0deg); opacity: 0; transition: none; }
+.hero .l { transition: transform .9s cubic-bezier(.2, 1.25, .3, 1), opacity .4s; transition-delay: var(--d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .l, .hero .l, .js .rv, .js .rule.rv i, .menu li, .burger i, .sh-figs img { transition: none !important; }
+  .inter .big .l { transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 899px) {
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; padding-top: 18px; padding-right: calc(var(--g) + 54px); }
+  .hero > * { grid-column: 1 !important; grid-row: auto !important; }
+  .h-kick { font-size: clamp(34px, 9.6vw, 56px); }
+  .h-loc { margin-top: 18px; font-size: 22px; }
+  .h-earl { font-size: clamp(96px, 34vw, 200px); margin-top: 18px; }
+  .h-pitch { margin-top: 6px; max-width: 18ch; font-size: 23px; }
+  .h-carlson { font-size: clamp(80px, 24.5vw, 200px); margin-top: 12px; }
+  .hero { padding-right: var(--g); }
+  .h-kick, .h-loc { padding-right: 54px; }
+  .h-seek { margin-top: 16px; font-size: 21px; }
+  .h-tag { justify-self: start; font-size: clamp(40px, 11.5vw, 72px); margin: 28px 0 16px; }
+  .inter .big { font-size: clamp(130px, 40vw, 300px); }
+  .inter .b1 { left: 2%; top: 10%; }
+  .inter .b2 { right: 2%; top: auto; bottom: 24%; }
+  .prog-h { font-size: clamp(44px, 12.4vw, 80px); }
+  .run > li { grid-template-columns: 64px minmax(0, 1fr); margin-left: calc(var(--s, 0) * 12px); }
+  .s-head { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .s-date br { display: none; }
+  .sheet { grid-template-columns: minmax(0, 1fr); }
+  .sheet > * { grid-column: 1 !important; }
+  .sh-link { justify-self: start; }
+  .sh-figs figure.off { margin-top: 0; }
+  .about { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
+  .about > * { grid-column: 1 !important; grid-row: auto !important; }
+  .ab-big { justify-self: start; margin-top: -8px; font-size: clamp(64px, 20vw, 150px); }
+  .b-port { max-width: 260px; justify-self: end; }
+  .hi-top { grid-template-columns: minmax(0, 1fr); }
+  .hi-top > * { grid-column: 1 !important; }
+  .hi-big { justify-self: start; font-size: clamp(52px, 15.6vw, 130px); }
+  .hi-intro { text-align: left; margin-left: 0; }
+  .hi-list { justify-content: flex-start; column-gap: 26px; }
+  .hi-list li:nth-child(3n+2) { margin-top: 0; }
+  .c-line { margin-left: 0; }
+  .credits { grid-template-columns: minmax(0, 1fr); }
+  .credits > div { grid-column: 1 !important; text-align: left !important; }
+}
+@media (max-width: 420px) {
+  .sh-figs figure.half, .sh-figs figure.third { grid-column: span 6; }
+  .b-areas .names li:nth-child(2n) { margin-top: 0; }
+}
+@media print { .burger, .menu, .inter { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+<nav class="menu" id="menu" aria-label="Sections">
+  <ol>
+    <li style="--i:0"><a href="#work"><span class="tape" data-split>Selected work</span><small>(2010–2026)</small></a></li>
+    <li style="--i:1"><a href="#numbers"><span class="tape" data-split>By the numbers</span></a></li>
+    <li style="--i:2"><a href="#docker"><span class="tape" data-split>Docker</span><small>(2024–2026)</small></a></li>
+    <li style="--i:3"><a href="#digitalocean"><span class="tape" data-split>DigitalOcean</span><small>(2015–17, 2019–22)</small></a></li>
+    <li style="--i:4"><a href="#facebook"><span class="tape" data-split>Facebook</span><small>(2017–2018)</small></a></li>
+    <li style="--i:5"><a href="#nokia"><span class="tape" data-split>Nokia REBEL</span><small>(2014–2015)</small></a></li>
+    <li style="--i:6"><a href="#lead"><span class="tape" data-split>How I lead</span></a></li>
+    <li style="--i:7"><a href="#history"><span class="tape" data-split>Work history</span><small>(16 yrs)</small></a></li>
+    <li style="--i:8"><a href="#hello"><span class="tape" data-split>Contact</span><small>(hi@earlc.com)</small></a></li>
+    <li style="--i:9"><a href="../resume.html"><span class="tape" data-split>Resume</span></a></li>
+  </ol>
+</nav>
+
+<header class="hero" id="top">
+  <p class="tape h-kick" data-split>Portfolio est. 2010</p>
+  <p class="grot h-loc">Ann Arbor, MI<br>Remote</p>
+  <h1 class="h-earl"><span class="sr">Earl Carlson</span><span class="tape" data-split aria-hidden="true">Earl</span></h1>
+  <p class="grot h-pitch">Design leader for developer platforms and AI products</p>
+  <p class="tape h-carlson" data-split aria-hidden="true">Carlson</p>
+  <p class="grot h-seek"><span>Seeking</span><span>Director · Senior Design Manager</span></p>
+  <p class="tape h-tag"><a href="#work"><span class="w" data-split>Product</span> <span data-split>design</span><br><span data-split>leader</span> <span class="w" data-split>→</span></a></p>
+  <div class="rule" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<div class="inter" aria-hidden="true">
+  <p class="tape big b1" data-split data-wild>16</p>
+  <p class="tape big b2" data-split data-wild>yrs</p>
+  <p class="grot cap">16 years · 12-person org at peak · most recently Docker, 2024–26</p>
+</div>
+
+<main>
+<section class="prog" id="work" aria-labelledby="work-h">
+  <h2 class="tape prog-h" id="work-h" data-split>Selected work</h2>
+  <div class="rule short rv" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="session" id="numbers" aria-labelledby="numbers-h">
+    <div class="s-head">
+      <div>
+        <h3 class="tape s-title" id="numbers-h" data-split>By the numbers</h3>
+        <p class="s-host">Docker · DigitalOcean · Facebook</p>
+      </div>
+    </div>
+    <ol class="run">
+      <li class="rv" style="--s:0"><p class="t">[01]<small>Docker</small></p><div><p class="tape e-title num">$13.6M</p><p class="e-sub">Net-new ARR across the revenue and retention work I led design on</p></div></li>
+      <li class="rv" style="--s:1"><p class="t">[02]<small>Docker</small></p><div><p class="tape e-title num">75K+</p><p class="e-sub">Subscriptions moved to new plans, every change shown before it was charged</p></div></li>
+      <li class="rv" style="--s:2"><p class="t">[03]<small>DigitalOcean</small></p><div><p class="tape e-title num">8 → 16</p><p class="e-sub">Designers, with a new layer of design leads I built</p></div></li>
+      <li class="rv" style="--s:3"><p class="t">[04]<small>Facebook</small></p><div><p class="tape e-title num">25</p><p class="e-sub">Fact-checking partners across 14 countries</p></div></li>
+    </ol>
+  </section>
+
+  <section class="session" aria-labelledby="s-docker-h">
+    <div class="s-head">
+      <div>
+        <h3 class="tape s-title" id="s-docker-h" data-split>Docker</h3>
+        <p class="s-host">Senior Product Design Manager · <a href="#docker">Sheet 02 ↓</a></p>
+      </div>
+      <p class="tape s-date" data-split aria-hidden="true">2024–<br>2026</p>
+    </div>
+    <ol class="run">
+      <li class="rv" style="--s:0"><p class="t">[01]<small>The org</small></p><div><p class="tape e-title">Led the whole design org for six months</p><p class="e-sub">12 people, 10 product designers (8 of them Staff) and 2 design-system engineers</p></div></li>
+      <li class="rv" style="--s:1"><p class="t">[02]</p><div><p class="tape e-title">Docker Hub</p><p class="e-sub">The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</p></div></li>
+      <li class="rv" style="--s:2"><p class="t">[03]</p><div><p class="tape e-title">Billing</p><p class="e-sub">75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</p></div></li>
+      <li class="rv" style="--s:3"><p class="t">[04]</p><div><p class="tape e-title">System</p><p class="e-sub">Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</p></div></li>
+      <li class="rv" style="--s:4"><p class="t">[05]</p><div><p class="tape e-title">The team</p><p class="e-sub">Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</p></div></li>
+      <li class="rv brk" style="--s:0"><p class="t">[→]</p><div><a class="tape e-title" href="../index.html#docker" data-jig>Full Docker case study</a></div></li>
+    </ol>
+  </section>
+
+  <section class="session" aria-labelledby="s-agents-h">
+    <div class="s-head">
+      <div>
+        <h3 class="tape s-title" id="s-agents-h" data-split>Agents and governance</h3>
+        <p class="s-host">Docker · Designing for a new kind of user · <a href="#agents">Sheet 03 ↓</a></p>
+      </div>
+      <p class="tape s-date" data-split aria-hidden="true">2024–<br>2026</p>
+    </div>
+    <ol class="run">
+      <li class="rv" style="--s:0"><p class="t">[01]</p><div><p class="tape e-title">Tested</p><p class="e-sub">Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</p></div></li>
+      <li class="rv" style="--s:1"><p class="t">[02]</p><div><p class="tape e-title">Result</p><p class="e-sub">In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</p></div></li>
+      <li class="rv" style="--s:2"><p class="t">[03]</p><div><p class="tape e-title">Shipped into</p><p class="e-sub">The delegation, approval and control patterns behind Docker’s first generation of agentic products.</p></div></li>
+      <li class="rv brk" style="--s:0"><p class="t">[note]</p><div><p class="tape e-title">R&amp;D prototype, not a shipped flow</p></div></li>
+    </ol>
+  </section>
+
+  <section class="session" aria-labelledby="s-do-h">
+    <div class="s-head">
+      <div>
+        <h3 class="tape s-title" id="s-do-h" data-split>DigitalOcean</h3>
+        <p class="s-host">Design Manager, then Senior Product Design Manager · <a href="#digitalocean">Sheet 04 ↓</a></p>
+      </div>
+      <p class="tape s-date" data-split aria-hidden="true">2015–17<br>2019–22</p>
+    </div>
+    <ol class="run">
+      <li class="rv" style="--s:0"><p class="t">[01]</p><div><p class="tape e-title">The org</p><p class="e-sub">Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</p></div></li>
+      <li class="rv" style="--s:1"><p class="t">[02]</p><div><p class="tape e-title">Acquisitions</p><p class="e-sub">A framework for bringing acquired products into one experience and brand, used across three of them.</p></div></li>
+      <li class="rv" style="--s:2"><p class="t">[03]</p><div><p class="tape e-title">System</p><p class="e-sub">A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</p></div></li>
+      <li class="rv" style="--s:3"><p class="t">[04]<small>2015–17</small></p><div><p class="tape e-title">Earlier</p><p class="e-sub">Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</p></div></li>
+      <li class="rv brk" style="--s:0"><p class="t">[→]</p><div><a class="tape e-title" href="../index.html#digitalocean" data-jig>Full DigitalOcean case study</a></div></li>
+    </ol>
+  </section>
+
+  <section class="session" aria-labelledby="s-fb-h">
+    <div class="s-head">
+      <div>
+        <h3 class="tape s-title" id="s-fb-h" data-split>Facebook</h3>
+        <p class="s-host">Lead Product Designer, News credibility · <a href="#facebook">Sheet 05 ↓</a></p>
+      </div>
+      <p class="tape s-date" data-split aria-hidden="true">2017–<br>2018</p>
+    </div>
+    <ol class="run">
+      <li class="rv" style="--s:0"><p class="t">[01]</p><div><p class="tape e-title">Partners</p><p class="e-sub">25 fact-checking partners across 14 countries.</p></div></li>
+      <li class="rv" style="--s:1"><p class="t">[02]</p><div><p class="tape e-title">Result</p><p class="e-sub">Views dropped about 80% once an article was rated false. A team result.</p></div></li>
+      <li class="rv" style="--s:2"><p class="t">[03]</p><div><p class="tape e-title">Shipped</p><p class="e-sub">Publisher logos, About This Publisher, Trust Project indicators.</p></div></li>
+      <li class="rv brk" style="--s:0"><p class="t">[→]</p><div><a class="tape e-title" href="../index.html#facebook" data-jig>Full Facebook case study</a></div></li>
+    </ol>
+  </section>
+
+  <section class="session" aria-labelledby="s-nokia-h">
+    <div class="s-head">
+      <div>
+        <h3 class="tape s-title" id="s-nokia-h" data-split>Earlier: Nokia REBEL</h3>
+        <p class="s-host">Sole product designer · <a href="#nokia">Sheet 06 ↓</a></p>
+      </div>
+      <p class="tape s-date" data-split aria-hidden="true">2014–<br>2015</p>
+    </div>
+    <ol class="run">
+      <li class="rv" style="--s:0"><p class="t">[01]</p><div><p class="tape e-title">The brief said maps. The problem was sharing.</p><p class="e-sub">Capture → auto-upload → session map → shareable reel. Best of Behance, 56,229 views.</p></div></li>
+      <li class="rv brk" style="--s:0"><p class="t">[→]</p><div><a class="tape e-title" href="../index.html#nokia-rebel" data-jig>Full Nokia case study</a></div></li>
+    </ol>
+  </section>
+
+  <div class="rule end rv" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+
+<div class="sheets">
+  <article class="sheet" id="docker" aria-labelledby="docker-h">
+    <div class="sh-who"><h2 class="tape" data-split>Docker</h2><p>Sheet 02 · Senior Product Design Manager · 2024–2026</p></div>
+    <h3 class="tape sh-title" id="docker-h">Leading a senior design org through Docker’s turn to AI.</h3>
+    <div class="sh-text">
+      <p>For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+      <a class="back" href="#work">↑ Programme</a>
+    </div>
+    <div class="sh-figs">
+      <figure><img src="../assets/hub-after.jpg" width="1600" height="1182" loading="lazy" alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant"><figcaption>Fig. 1 — Docker Hub, redesign</figcaption></figure>
+      <figure class="half"><img src="../assets/hub-before.jpg" width="1100" height="1100" loading="lazy" alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images"><figcaption>Fig. 2 — Hub, before</figcaption></figure>
+      <figure class="half off"><img src="../assets/ds.jpg" width="640" height="834" loading="lazy" alt="Docker Design System documentation site, overview page"><figcaption>Fig. 3 — Docker Design System</figcaption></figure>
+    </div>
+    <a class="sh-link" href="../index.html#docker">Full Docker case study →</a>
+  </article>
+  <div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <article class="sheet" id="agents" aria-labelledby="agents-h">
+    <div class="sh-who"><h2 class="tape" data-split>Agents</h2><p>Sheet 03 · Docker · Agents and governance</p></div>
+    <h3 class="tape sh-title" id="agents-h">Designing for a new kind of user: agents.</h3>
+    <div class="sh-text">
+      <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+      <p class="sh-note">R&amp;D prototype, not a shipped flow.</p>
+      <a class="back" href="#work">↑ Programme</a>
+    </div>
+    <div class="sh-figs">
+      <figure><img src="../assets/v1.jpg" width="547" height="378" loading="lazy" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype"><figcaption>Fig. 4 — Agents vs. Docker Hub</figcaption></figure>
+      <figure class="half"><img src="../assets/v2.jpg" width="548" height="378" loading="lazy" alt="Prototype screen asking What are you building?"><figcaption>Fig. 5 — Prototype, start</figcaption></figure>
+      <figure class="half off"><img src="../assets/v3.jpg" width="549" height="378" loading="lazy" alt="Prototype screen with an approval request"><figcaption>Fig. 6 — Escalation at the spend limit</figcaption></figure>
+    </div>
+    <a class="sh-link" href="../index.html#docker">Full Docker case study →</a>
+  </article>
+  <div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <article class="sheet" id="digitalocean" aria-labelledby="do-h">
+    <div class="sh-who"><h2 class="tape" data-split>DigitalOcean</h2><p>Sheet 04 · Design Manager, then Senior Product Design Manager · 2015–17, 2019–22</p></div>
+    <h3 class="tape sh-title" id="do-h">Growing the product and the design org at the same time.</h3>
+    <div class="sh-text">
+      <p>I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+      <a class="back" href="#work">↑ Programme</a>
+    </div>
+    <div class="sh-figs">
+      <ul class="tape do-nums" aria-label="DigitalOcean in short">
+        <li><span class="w">8 → 16</span> designers</li>
+        <li>Acquisitions framework, used across <span class="w">3</span></li>
+        <li><span class="w">75%</span> faster page loads</li>
+      </ul>
+    </div>
+    <a class="sh-link" href="../index.html#digitalocean">Full DigitalOcean case study →</a>
+  </article>
+  <div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <article class="sheet" id="facebook" aria-labelledby="fb-h">
+    <div class="sh-who"><h2 class="tape" data-split>Facebook</h2><p>Sheet 05 · Lead Product Designer, News credibility · 2017–2018</p></div>
+    <h3 class="tape sh-title" id="fb-h">Making credibility visible on a feed of a billion people.</h3>
+    <div class="sh-text">
+      <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+      <a class="back" href="#work">↑ Programme</a>
+    </div>
+    <div class="sh-figs">
+      <figure class="half"><img src="../assets/fb-research.jpg" width="745" height="753" loading="lazy" alt="Grid of nine research participants photographed during sessions in India"><figcaption>Fig. 7 — Research sessions, India</figcaption></figure>
+      <figure class="third off"><img src="../assets/fb-phone.jpg" width="330" height="660" loading="lazy" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview"><figcaption>Fig. 8 — Publisher logos in the feed</figcaption></figure>
+    </div>
+    <a class="sh-link" href="../index.html#facebook">Full Facebook case study →</a>
+  </article>
+  <div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <article class="sheet" id="nokia" aria-labelledby="nokia-h">
+    <div class="sh-who"><h2 class="tape" data-split>Nokia REBEL</h2><p>Sheet 06 · Sole product designer · 2014–2015</p></div>
+    <h3 class="tape sh-title" id="nokia-h">The brief said maps. The problem was sharing.</h3>
+    <div class="sh-text">
+      <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel. It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+      <a class="back" href="#work">↑ Programme</a>
+    </div>
+    <div class="sh-figs">
+      <figure class="half"><img src="../assets/nokia.jpg" width="651" height="663" loading="lazy" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips"><figcaption>Fig. 9 — Session map and profile, web</figcaption></figure>
+    </div>
+    <a class="sh-link" href="../index.html#nokia-rebel">Full Nokia case study →</a>
+  </article>
+  <div class="rule" aria-hidden="true" style="visibility:hidden"><i></i><i></i><i></i></div>
+</div>
+
+<section class="about" id="lead" aria-labelledby="lead-h">
+  <p class="tape ab-name" data-split>Earl<br>Carlson</p>
+  <h2 class="tape ab-big" id="lead-h" data-split>How I lead</h2>
+  <div class="blk b-pitch rv"><p>Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p></div>
+  <div class="blk b-lead rv">
+    <h3>I put the people closest to the work in charge.</h3>
+    <p>With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+  </div>
+  <figure class="b-port rv"><img src="../assets/portrait-light.jpg" width="668" height="662" loading="lazy" alt="Earl Carlson in a cap and white t-shirt, in black and white"><figcaption>Earl Carlson, Ann Arbor</figcaption></figure>
+  <ul class="blk b-list rv">
+    <li><span class="lbl">Set</span><span>Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</span></li>
+    <li><span class="lbl">Clarified</span><span>Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</span></li>
+    <li><span class="lbl">Grew</span><span>Leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</span></li>
+    <li><span class="lbl">Kept</span><span>A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</span></li>
+  </ul>
+  <div class="b-areas">
+    <ul class="tape names">
+      <li class="hub" data-split>Docker:</li>
+      <li data-split>AI Governance</li>
+      <li data-split>Accounts and Billing</li>
+      <li data-split>Docker Hub</li>
+      <li data-split>Docker Desktop</li>
+      <li data-split>Agentic Platform</li>
+      <li data-split>Build Cloud</li>
+      <li data-split>Sandboxes</li>
+    </ul>
+    <p class="cap">The product areas the Docker org covered, one Staff owner each</p>
+  </div>
+  <div class="about-rule"><div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div></div>
+</section>
+
+<section class="hist" id="history" aria-labelledby="history-h">
+  <div class="hi-top">
+    <p class="tape hi-years" data-split>2010–<br>2026</p>
+    <h2 class="tape hi-big" id="history-h" data-split>Work history</h2>
+  </div>
+  <p class="hi-intro">From connected hardware and consumer products to global platforms and emerging technology.</p>
+  <ol class="hi-list">
+    <li class="rv"><span class="tape nm" data-split>Neighborland</span><span class="yr">[2010–13] 3 yrs</span></li>
+    <li class="rv"><span class="tape nm" data-split>Wikia</span><span class="yr">[2013–14] 1 yr</span></li>
+    <li class="rv"><a href="#nokia" data-jig><span class="tape nm" data-split>Nokia</span><span class="yr">[2014–15] 1 yr</span></a></li>
+    <li class="rv"><a href="#digitalocean" data-jig><span class="tape nm" data-split>DigitalOcean</span><span class="yr">[2015–17 · 2019–22] 5 yrs</span></a></li>
+    <li class="rv"><a href="#facebook" data-jig><span class="tape nm" data-split>Facebook</span><span class="yr">[2017–18] 1 yr</span></a></li>
+    <li class="rv"><span class="tape nm" data-split>Creative sabbatical</span><span class="yr">[2023–24] 1 yr</span></li>
+    <li class="rv"><a href="#docker" data-jig><span class="tape nm" data-split>Docker</span><span class="yr">[2024–26] 2 yrs</span></a></li>
+    <li class="rv tot"><span class="tape nm" data-split>Total</span><span class="yr">[2010–2026] 16 yrs</span></li>
+  </ol>
+  <div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div>
+</section>
+</main>
+
+<footer class="contact" id="hello" aria-labelledby="hello-h">
+  <h2 class="tape c-hello" id="hello-h"><span class="w" data-split>Say</span> <span data-split>hello</span></h2>
+  <p class="tape c-line"><a href="mailto:hi@earlc.com" data-jig><span data-split>hi@earlc.com</span></a> <a href="../resume.html" data-jig><span class="w" data-split>Resume</span> <span data-split>→</span></a></p>
+  <div class="rule rv" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="credits">
+    <div><b>Portfolio of</b>Earl Carlson<br>Product design leader<br>Ann Arbor, MI · Remote</div>
+    <div><b>Most recently</b>Senior Product Design Manager, Docker · 2024–2026<br><b style="margin-top:10px">Previously</b>Facebook · DigitalOcean · Nokia · Wikia · Neighborland</div>
+    <div><b>© Earl Carlson · 2026</b><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // deterministic jitter so the tape letters sit the same way on every load
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+  function between(a, b) { return a + (b - a) * rnd(); }
+
+  function setJitter(l, wild, m) {
+    m = m || 1;
+    var r = wild ? between(-24, 24) : between(-3.2, 3.2) * m;
+    var y = wild ? between(-.12, .12) : between(-.035, .035) * m;
+    l.style.setProperty('--r', r.toFixed(2) + 'deg');
+    l.style.setProperty('--y', y.toFixed(3) + 'em');
+  }
+
+  // split [data-split] text into letters; a hidden copy keeps the words for assistive tech
+  function split(el) {
+    var wild = el.hasAttribute('data-wild');
+    var m = el.closest('.hero, .ab-big, .hi-big, .c-hello, .prog-h') ? 1.7 : 1;
+    var hiddenAlready = el.closest('[aria-hidden="true"]');
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue;
+      if (!text.trim()) return;
+      var frag = document.createDocumentFragment();
+      if (!hiddenAlready) { var s = document.createElement('span'); s.className = 'sr'; s.textContent = text; frag.appendChild(s); }
+      var vis = document.createElement('span');
+      vis.setAttribute('aria-hidden', 'true');
+      Array.from(text).forEach(function (ch) {
+        if (ch === ' ') { vis.appendChild(document.createTextNode(' ')); return; }
+        var l = document.createElement('span');
+        l.className = 'l';
+        l.textContent = ch;
+        setJitter(l, wild, m);
+        vis.appendChild(l);
+      });
+      frag.appendChild(vis);
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  // links marked data-jig get split letters too, so they can shuffle on hover
+  document.querySelectorAll('[data-jig]').forEach(function (a) {
+    if (!a.querySelector('[data-split]')) a.setAttribute('data-split', '');
+  });
+  if (!reduce) root.classList.add('intro');
+  document.querySelectorAll('[data-split]').forEach(split);
+
+  // hero letters fly in from scattered positions
+  var heroLetters = document.querySelectorAll('.hero .l');
+  heroLetters.forEach(function (l, i) {
+    l.style.setProperty('--ix', between(-140, 140).toFixed(0) + 'px');
+    l.style.setProperty('--iy', between(-120, 160).toFixed(0) + 'px');
+    l.style.setProperty('--ir', between(-70, 70).toFixed(0) + 'deg');
+    l.style.setProperty('--d', Math.min(i * 0.014, 0.55).toFixed(3) + 's');
+  });
+  function play() {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('intro'); }); });
+  }
+  if (!reduce) {
+    var done = false;
+    var go = function () { if (!done) { done = true; play(); } };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+    setTimeout(go, 1200);
+  }
+
+  // hover: re-shuffle the letters of a link
+  document.querySelectorAll('[data-jig], .menu a, .h-tag a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () {
+      if (reduce) return;
+      a.querySelectorAll('.l').forEach(function (l) { setJitter(l, false); l.style.setProperty('--r', (parseFloat(l.style.getPropertyValue('--r')) * 2.2).toFixed(2) + 'deg'); });
+    });
+    a.addEventListener('mouseleave', function () {
+      if (reduce) return;
+      a.querySelectorAll('.l').forEach(function (l) { setJitter(l, false); });
+    });
+  });
+
+  // reveal on scroll
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // interstitial: the scattered letters straighten a little as it scrolls through
+  var inter = document.querySelector('.inter');
+  if (inter && !reduce) {
+    var bigLetters = inter.querySelectorAll('.l');
+    bigLetters.forEach(function (l, i) { l.dataset.k = (i % 2 ? -1 : 1) * between(20, 70); });
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var r = inter.getBoundingClientRect();
+      var vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+      inter.style.setProperty('--p', p.toFixed(3));
+      bigLetters.forEach(function (l) { l.style.setProperty('--py', ((0.5 - p) * l.dataset.k).toFixed(1) + 'px'); });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // menu
+  var burger = document.querySelector('.burger');
+  var menu = document.getElementById('menu');
+  function setMenu(open) {
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    if (open) { var first = menu.querySelector('a'); if (first) first.focus({ preventScroll: true }); }
+  }
+  burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); }
+  });
+})();
+</script>
+<script src="switcher.js"></script>
+</body>
+</html>

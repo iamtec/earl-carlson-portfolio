@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Layout 03b] Earl Carlson</title>
+<meta name="description" content="Earl Carlson, product design leader for developer platforms and AI products.">
+<script>document.documentElement.className += " js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout 03b: an index. A small fixed line of links, a run-on bio with More / Back, then the work as a
+   flat five-column grid of plates with run-in captions. One serif size, black on white, almost no chrome.
+   Info and each project swap in place of the grid (hash routes), the way a Cargo folio pages through. */
+:root {
+  --paper: #fff;
+  --ink: #000;
+  --quiet: rgba(0, 0, 0, .39);
+  --hush: rgba(0, 0, 0, .06);
+  --serif: "Tinos", "Times New Roman", Times, serif;
+  --size: 17.5px;
+  --lh: 1.1;
+  --pad: 13px;
+  --gut: 39px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: var(--size); line-height: var(--lh); font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 max(var(--pad), env(safe-area-inset-right, 0px)) 110px max(var(--pad), env(safe-area-inset-left, 0px));
+  overflow-x: hidden;
+}
+p, h1, h2, h3, dl, dd, ul, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font: inherit; }
+b, strong, dt { font-weight: 700; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+a:hover { text-decoration: none; }
+a:active, .item:active { opacity: .7; }
+a:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.quiet, a.quiet { color: var(--quiet); text-decoration: none; }
+a.quiet:hover { color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* fixed line of links, top left, no background (as in the reference) */
+.links {
+  position: fixed; top: 0; left: max(var(--pad), env(safe-area-inset-left, 0px)); z-index: 20;
+  padding-top: 13px; line-height: var(--lh);
+}
+.links a { text-decoration: underline; }
+.links a:hover { text-decoration: none; }
+
+/* bio: nine of twelve columns */
+.bio { padding-top: calc(13px + 1.1em + 4px); width: 75%; max-width: 1080px; }
+.bio p + p { margin-top: 0; }
+.bio .name { display: inline; font-weight: 700; }
+
+/* views */
+.view { padding-top: 32px; }
+.js .view:not(.on) { display: none; }
+.js .bio[hidden] { display: none; }
+
+/* the index grid */
+.grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--gut); row-gap: var(--gut); align-items: start;
+}
+.item { display: block; color: inherit; text-decoration: none; }
+.item:hover { text-decoration: none; }
+.item img, .item .blank { width: 100%; }
+.item .cap { display: block; margin-top: 1em; }
+.item:hover .cap b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.blank {
+  aspect-ratio: 4 / 3; background: var(--hush); display: flex; align-items: flex-end; padding: 8px 10px;
+  color: var(--quiet); font-size: .8em;
+}
+
+/* info: short labelled blocks, one column */
+.info { max-width: 640px; }
+.info section + section { margin-top: 1.1em; }
+.info h2 { font-weight: 400; }
+.info .wide { max-width: 1080px; width: 75%; }
+.info .lead-p + .lead-p { margin-top: 0; }
+
+/* a project: title line + Back, text in nine columns, then the plates */
+.proj-head { max-width: 1080px; width: 75%; }
+.proj-body { margin-top: 1.1em; max-width: 1080px; width: 75%; }
+.proj-body > * + * { margin-top: 1.1em; }
+.proj-body .runs p + p { margin-top: 0; }
+.plates {
+  margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gut); row-gap: var(--gut); align-items: start;
+}
+.plates figcaption { margin-top: 1em; }
+.plates .narrow img { width: 50%; }
+.proj-foot { margin-top: 32px; }
+
+@media (max-width: 1180px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  :root { --gut: 28px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bio, .proj-head, .proj-body, .info .wide { width: 100%; }
+}
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plates { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  :root { --size: 16px; --pad: 9px; --gut: 13px; }
+  .grid { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .plates .narrow img { width: 60%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="links" aria-label="Contact"><a href="#info" data-go="info">Info</a>, <a href="../resume.html">Resume</a>, <a href="mailto:hi@earlc.com">Mail</a></nav>
+
+<header class="bio" id="bio">
+  <div><h1 class="name">Earl Carlson:</h1> Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them. Most recently Senior Product Design Manager at Docker, 2024–2026; before that Facebook, DigitalOcean, Nokia, Wikia and Neighborland. Ann Arbor, MI, working remotely, and open to Director and Senior Design Manager roles.<br>
+  <a class="quiet" id="more" href="#info">More</a></div>
+</header>
+
+<main>
+
+  <!-- index -->
+  <section class="view grid on" data-view="work" aria-label="Selected work, 2010–2026">
+    <a class="item" href="#docker">
+      <img src="../assets/collage.jpg" width="1400" height="788" alt="Collage of Docker Desktop, logs and Compose app screens">
+      <span class="cap"><b>Docker:</b> Leading a senior design org through Docker’s turn to AI. 12 people across Hub, Desktop, accounts and billing, AI governance and the design system.</span>
+    </a>
+    <a class="item" href="#docker">
+      <img src="../assets/hub-after.jpg" width="1600" height="1182" alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant">
+      <span class="cap"><b>Docker Hub:</b> The first major redesign in five years. From storage with a search bar to a marketplace where trust is the currency.</span>
+    </a>
+    <a class="item" href="#agents">
+      <img src="../assets/v1.jpg" width="547" height="378" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype">
+      <span class="cap"><b>Agents and governance:</b> Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</span>
+    </a>
+    <a class="item" href="#facebook">
+      <img src="../assets/fb-research.jpg" width="745" height="753" alt="Grid of nine research participants photographed during sessions in India">
+      <span class="cap"><b>Facebook:</b> Making credibility visible on a feed of a billion people. Research in India; 25 fact-checking partners across 14 countries.</span>
+    </a>
+    <a class="item" href="#digitalocean">
+      <span class="blank" aria-hidden="true">Image to come</span>
+      <span class="cap"><b>DigitalOcean:</b> Growing the product and the design org at the same time. The design team went from 8 to 16, with a new layer of design leads.</span>
+    </a>
+    <a class="item" href="#docker">
+      <img src="../assets/ds.jpg" width="640" height="834" loading="lazy" alt="Docker Design System documentation site, overview page">
+      <span class="cap"><b>Docker Design System:</b> Design-system engineering brought into the design org. 76% fewer theme overrides; Storybook, Chromatic and accessibility checks across five product areas.</span>
+    </a>
+    <a class="item" href="#agents">
+      <img src="../assets/v3.jpg" width="549" height="378" loading="lazy" alt="Prototype screen with an approval request">
+      <span class="cap"><b>Escalation:</b> The agent hits its spend limit and asks a person for approval. R&amp;D prototype, not a shipped flow.</span>
+    </a>
+    <a class="item" href="#docker">
+      <img src="../assets/ai.jpg" width="770" height="434" loading="lazy" alt="Slide titled A folder of notes your agent reads, showing a four-step flow">
+      <span class="cap"><b>AI-native design team:</b> Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</span>
+    </a>
+    <a class="item" href="#facebook">
+      <img src="../assets/fb-phone.jpg" width="330" height="660" loading="lazy" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview">
+      <span class="cap"><b>Publisher logos:</b> Shipped in the feed, alongside About This Publisher and Trust Project indicators.</span>
+    </a>
+    <a class="item" href="#nokia">
+      <img src="../assets/nokia.jpg" width="651" height="663" loading="lazy" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips">
+      <span class="cap"><b>Nokia REBEL:</b> The brief said maps. The problem was sharing. Cut in a layoff just before launch; Best of Behance.</span>
+    </a>
+  </section>
+
+  <!-- info -->
+  <section class="view info" data-view="info" aria-label="Info">
+    <section>
+      <h2>Seeking:</h2>
+      <ul>
+        <li>Director · Senior Design Manager</li>
+        <li>16 years · 12-person org at peak</li>
+        <li>Ann Arbor, MI · Remote</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Experience:</h2>
+      <ul>
+        <li><a href="#docker">Docker</a>, Senior Product Design Manager, 2024–26</li>
+        <li>Creative sabbatical, 2023–24</li>
+        <li><a href="#digitalocean">DigitalOcean</a>, Design Manager, then Senior Product Design Manager, 2015–17 and 2019–22</li>
+        <li><a href="#facebook">Facebook</a>, Lead Product Designer, News credibility, 2017–18</li>
+        <li><a href="#nokia">Nokia</a>, Sole product designer, REBEL, 2014–15</li>
+        <li>Wikia, 2013–14</li>
+        <li>Neighborland, 2010–13</li>
+      </ul>
+    </section>
+    <section>
+      <h2>By the numbers:</h2>
+      <ul>
+        <li>$13.6M net-new ARR across the revenue and retention work I led design on, Docker</li>
+        <li>75K+ subscriptions moved to new plans, every change shown before it was charged, Docker</li>
+        <li>8 → 16 designers, with a new layer of design leads I built, DigitalOcean</li>
+        <li>25 fact-checking partners across 14 countries, Facebook</li>
+      </ul>
+    </section>
+    <section class="wide">
+      <h2>How I lead:</h2>
+      <p class="lead-p"><b>I put the people closest to the work in charge.</b> With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+      <p class="lead-p"><b>Set:</b> Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</p>
+      <p class="lead-p"><b>Clarified:</b> Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</p>
+      <p class="lead-p"><b>Grew:</b> Leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</p>
+      <p class="lead-p"><b>Kept:</b> A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</p>
+    </section>
+    <section>
+      <h2>Product areas, Docker:</h2>
+      <ul>
+        <li>AI Governance, Accounts and Billing, Docker Hub, Docker Desktop, Agentic Platform, Build Cloud, Sandboxes. One Staff owner each.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Contact:</h2>
+      <ul>
+        <li><a href="mailto:hi@earlc.com">hi@earlc.com</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- projects -->
+  <article class="view proj" data-view="docker" aria-label="Docker">
+    <p class="proj-head"><b>Docker, 2024–2026:</b> Senior Product Design Manager. Leading a senior design org through Docker’s turn to AI.<br><a class="quiet" href="#work" data-back>Back</a></p>
+    <div class="proj-body">
+      <p>For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+      <div class="runs">
+        <p><b>Docker Hub:</b> The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</p>
+        <p><b>Billing:</b> 75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</p>
+        <p><b>System:</b> Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</p>
+        <p><b>The team:</b> Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</p>
+      </div>
+      <p><a href="../index.html#docker">Full Docker case study</a></p>
+    </div>
+    <div class="plates">
+      <figure><img src="../assets/collage.jpg" width="1400" height="788" loading="lazy" alt="Collage of Docker Desktop, logs and Compose app screens"><figcaption><b>Surfaces:</b> Docker product surfaces, 2024–26.</figcaption></figure>
+      <figure><img src="../assets/hub-after.jpg" width="1600" height="1182" loading="lazy" alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant"><figcaption><b>Docker Hub:</b> The redesign.</figcaption></figure>
+      <figure><img src="../assets/hub-before.jpg" width="1100" height="1100" loading="lazy" alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images"><figcaption><b>Docker Hub:</b> Before.</figcaption></figure>
+      <figure><img src="../assets/ds.jpg" width="640" height="834" loading="lazy" alt="Docker Design System documentation site, overview page"><figcaption><b>Docker Design System:</b> Documentation site, overview page.</figcaption></figure>
+      <figure><img src="../assets/ai.jpg" width="770" height="434" loading="lazy" alt="Slide titled A folder of notes your agent reads, showing a four-step flow"><figcaption><b>An agent-readable vault:</b> A designer built and shared his way of working with Obsidian to create a Design Brain.</figcaption></figure>
+    </div>
+    <p class="proj-foot"><a class="quiet" href="#work" data-back>Back</a></p>
+  </article>
+
+  <article class="view proj" data-view="agents" aria-label="Docker: agents and governance">
+    <p class="proj-head"><b>Agents and governance, Docker:</b> Designing for a new kind of user: agents.<br><a class="quiet" href="#work" data-back>Back</a></p>
+    <div class="proj-body">
+      <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+      <div class="runs">
+        <p><b>Tested:</b> Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</p>
+        <p><b>Result:</b> In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</p>
+        <p><b>Shipped into:</b> The delegation, approval and control patterns behind Docker’s first generation of agentic products.</p>
+      </div>
+      <p class="quiet">R&amp;D prototype, not a shipped flow.</p>
+    </div>
+    <div class="plates">
+      <figure><img src="../assets/v1.jpg" width="547" height="378" loading="lazy" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype"><figcaption><b>Agents vs. Docker Hub:</b> 3 of 5 blocked on the real Hub, 5 of 5 through on the prototype.</figcaption></figure>
+      <figure><img src="../assets/v2.jpg" width="548" height="378" loading="lazy" alt="Prototype screen asking What are you building?"><figcaption><b>Prototype entry:</b> What are you building?</figcaption></figure>
+      <figure><img src="../assets/v3.jpg" width="549" height="378" loading="lazy" alt="Prototype screen with an approval request"><figcaption><b>Escalation:</b> At the spend limit, the agent asks a person for approval.</figcaption></figure>
+    </div>
+    <p class="proj-foot"><a class="quiet" href="#work" data-back>Back</a></p>
+  </article>
+
+  <article class="view proj" data-view="digitalocean" aria-label="DigitalOcean">
+    <p class="proj-head"><b>DigitalOcean, 2015–17 and 2019–22:</b> Design Manager, then Senior Product Design Manager. Growing the product and the design org at the same time.<br><a class="quiet" href="#work" data-back>Back</a></p>
+    <div class="proj-body">
+      <p>I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+      <div class="runs">
+        <p><b>The org:</b> Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</p>
+        <p><b>Acquisitions:</b> A framework for bringing acquired products into one experience and brand, used across three of them.</p>
+        <p><b>System:</b> A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</p>
+        <p><b>Earlier:</b> Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</p>
+      </div>
+      <p><a href="../index.html#digitalocean">Full DigitalOcean case study</a></p>
+    </div>
+    <p class="proj-foot"><a class="quiet" href="#work" data-back>Back</a></p>
+  </article>
+
+  <article class="view proj" data-view="facebook" aria-label="Facebook">
+    <p class="proj-head"><b>Facebook, 2017–2018:</b> Lead Product Designer, News credibility. Making credibility visible on a feed of a billion people.<br><a class="quiet" href="#work" data-back>Back</a></p>
+    <div class="proj-body">
+      <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+      <div class="runs">
+        <p><b>Partners:</b> 25 fact-checking partners across 14 countries.</p>
+        <p><b>Result:</b> Views dropped about 80% once an article was rated false. A team result.</p>
+        <p><b>Shipped:</b> Publisher logos, About This Publisher, Trust Project indicators.</p>
+      </div>
+      <p><a href="../index.html#facebook">Full Facebook case study</a></p>
+    </div>
+    <div class="plates">
+      <figure><img src="../assets/fb-research.jpg" width="745" height="753" loading="lazy" alt="Grid of nine research participants photographed during sessions in India"><figcaption><b>Research:</b> Participants in India.</figcaption></figure>
+      <figure class="narrow"><img src="../assets/fb-phone.jpg" width="330" height="660" loading="lazy" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview"><figcaption><b>Publisher logos:</b> In the feed.</figcaption></figure>
+    </div>
+    <p class="proj-foot"><a class="quiet" href="#work" data-back>Back</a></p>
+  </article>
+
+  <article class="view proj" data-view="nokia" aria-label="Nokia REBEL">
+    <p class="proj-head"><b>Nokia REBEL, 2014–2015:</b> Sole product designer. The brief said maps. The problem was sharing.<br><a class="quiet" href="#work" data-back>Back</a></p>
+    <div class="proj-body">
+      <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel. It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+      <p><a href="../index.html#nokia-rebel">Full Nokia case study</a></p>
+    </div>
+    <div class="plates">
+      <figure><img src="../assets/nokia.jpg" width="651" height="663" loading="lazy" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips"><figcaption><b>Web:</b> Session map and profile.</figcaption></figure>
+    </div>
+    <p class="proj-foot"><a class="quiet" href="#work" data-back>Back</a></p>
+  </article>
+
+</main>
+
+<script>
+// Hash routes: #work (the index), #info, or a project. Each swaps in where the grid sits, like a Cargo folio.
+(function () {
+  var views = {}, bio = document.getElementById("bio"), more = document.getElementById("more");
+  document.querySelectorAll("[data-view]").forEach(function (v) { views[v.getAttribute("data-view")] = v; });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var cur = null, indexY = 0;
+
+  function route() {
+    var name = decodeURIComponent(location.hash.slice(1)) || "work";
+    if (!views[name]) name = "work";
+    if (name === cur) return;
+    if (cur === "work") indexY = window.scrollY;
+    Object.keys(views).forEach(function (k) { views[k].classList.toggle("on", k === name); });
+    var isProj = name !== "work" && name !== "info";
+    bio.hidden = isProj;
+    more.textContent = name === "info" ? "Back" : "More";
+    more.setAttribute("href", name === "info" ? "#work" : "#info");
+    window.scrollTo(0, name === "work" ? indexY : 0);
+    cur = name;
+  }
+  window.addEventListener("hashchange", route);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && cur !== "work") location.hash = "work";
+  });
+  route();
+})();
+</script>
+<script src="switcher.js"></script>
+</body>
+</html>

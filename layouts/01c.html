@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Layout 01c] Earl Carlson</title>
+<meta name="description" content="Earl Carlson, product design leader for developer platforms and AI products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<style>
+/* Layout 01c: 01b plus 1a's ink hover on the name and links, and roomier columns.
+   Layout 01b: the work as a publisher's index. White page, one small serif size, a name set across the
+   full width, an index of projects that open in place, and a pinned side column for about and career. */
+:root {
+  --paper: #fff;
+  --ink: #000;
+  --gray: #757575;
+  --wash: #f2f2f0;
+  --pad: 15px;
+  --side: 280px;
+  --serif: "Newsreader", "Times New Roman", Times, serif;
+  --fs: 14px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: var(--fs); line-height: 1.1; font-weight: 400;
+  font-optical-sizing: auto; overflow-x: clip; transition: opacity .3s ease;
+}
+body.fade-out { opacity: 0; }
+p, h1, h2, h3, figure, dl, dd { margin: 0; }
+h1, h2, h3 { font-size: inherit; font-weight: 400; }
+a { color: inherit; text-decoration: none; }
+i, em { font-style: italic; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
+::selection { background: transparent; color: var(--gray); }
+:focus { outline: none; }
+:focus-visible { outline: 1px dotted var(--ink); outline-offset: 2px; }
+.u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.u:hover { text-decoration: none; }
+.caps { text-transform: uppercase; }
+.gray { color: var(--gray); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- landing: one image and one line, click to enter ---- */
+#landing { position: fixed; inset: 0; z-index: 100; background: var(--paper); cursor: pointer; display: none; opacity: 1; transition: opacity .2s; }
+#landing.on { display: block; }
+#landing.out { opacity: 0; }
+#landing img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 150px); height: calc(100% - 150px); object-fit: contain; }
+#landing p { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 150px); text-align: center; }
+
+/* ---- the name, set to the full width ---- */
+#mark { margin: 12px var(--pad) 0; }
+#mark h1 { white-space: nowrap; line-height: .74; letter-spacing: -0.02em; font-size: 12vw; text-transform: uppercase; padding-top: .13em; }
+#mark .sub { display: none; }
+#mark h1 span { display: inline-block; }
+#mark h1 .er { display: inline-block; font-style: inherit; padding: .16em .08em 0; margin: -.16em -.08em 0; }
+#mark h1 .er1 { filter: url(#er1); }
+#mark h1 .er2 { filter: url(#er2); }
+#mark h1 .er3 { filter: url(#er3); }
+#mark h1 .er4 { filter: url(#er4); }
+#mark h1 .er5 { filter: url(#er5); }
+#mark h1 .er6 { filter: url(#er6); }
+#mark h1 .er7 { filter: url(#er7); }
+/* wear on CARLSON is switched off: remove class="plain" from the h1 to bring it back,
+   and add data-ink-soft to the h1 to bring back the blurred hover on the right-hand letters */
+#mark h1.plain .er { filter: none; }
+
+/* ---- page: index on the left, side column on the right ---- */
+#container { display: grid; grid-template-columns: minmax(0, 1fr) var(--side); column-gap: var(--pad); padding: 22px var(--pad) var(--pad); min-height: calc(100vh - 30px); }
+
+/* index head */
+.bar, .row { display: grid; grid-template-columns: 125px minmax(0, 2fr) 30vw minmax(0, 3fr) 100px; }
+.bar { padding-bottom: 8px; }
+.bar span:nth-child(2) { grid-column: 2 / 4; }
+.bar span { padding-right: 10px; }
+.bar span:last-child { padding-right: 0; }
+
+/* rows */
+.row { border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 7px; scroll-margin-top: 0; }
+.row:last-child { border-bottom: 0; }
+.r-thumb, .r-title, .r-slides, .r-notes { cursor: pointer; }
+.r-thumb { grid-column: 1; padding-right: 10px; }
+.r-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; background: var(--wash); }
+.r-thumb .blank { width: 100%; aspect-ratio: 4 / 3; background: var(--wash); display: flex; align-items: flex-end; padding: 6px; color: var(--gray); }
+.r-title { grid-column: 2; padding-right: 10px; }
+.r-title button { display: block; width: 100%; }
+.r-title .t { display: block; }
+.r-slides { grid-column: 3; margin-right: 10px; }
+.r-notes { grid-column: 4; padding-right: 10px; padding-bottom: 2px; }
+.r-fig { grid-column: 5; padding-left: 10px; }
+.r-fig .n { display: block; }
+.r-fig .l { display: block; color: var(--gray); margin-top: 2px; }
+/* case study links are switched off; delete this rule to bring them back */
+.r-fig a.act { display: none !important; }
+.r-fig .act { position: relative; display: inline-block; margin-top: 14px; text-transform: uppercase; }
+.r-fig a.act:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.r-fig span.act { color: var(--gray); }
+.row:hover .r-fig .act::before, .row.open .r-fig .act::before { content: "\2192"; position: absolute; left: -15px; top: 0; animation: blink 1s linear infinite; color: var(--ink); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* closed rows hide their slides and notes */
+.r-slides .slider, .r-notes .notes { display: none; }
+.row.open .r-slides .slider, .row.open .r-notes .notes { display: block; }
+.row.open .r-slides, .row.open .r-notes { cursor: auto; }
+
+/* slider: instant swap, click to advance */
+.slider { user-select: none; }
+.frame { position: relative; aspect-ratio: 4 / 3; cursor: e-resize; }
+.slide { position: absolute; inset: 0; display: none; }
+.slide.on { display: block; }
+.slide img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; }
+.slide .card { position: absolute; inset: 0; background: var(--wash); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+.slide .card p { max-width: 30ch; }
+.slide .card ul { list-style: none; margin: 0; padding: 0; }
+.slide .card li + li { margin-top: 2px; }
+.s-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 10px; margin-top: 8px; }
+.s-foot .cap { color: var(--gray); }
+.s-foot .cap span { display: none; }
+.s-foot .cap span.on { display: inline; }
+.s-foot .next { text-transform: uppercase; }
+.s-foot .next:hover { text-decoration: underline; text-underline-offset: 2px; }
+.single .s-foot .next, .single .s-foot .count { visibility: hidden; }
+
+/* notes: a colophon */
+.notes p + p { margin-top: 1.1em; }
+.notes .spec { margin-top: 1.1em; }
+.notes .spec div + div { margin-top: .6em; }
+.notes dt { display: inline; }
+.notes dt::after { content: " "; }
+.notes dd { display: inline; }
+
+/* ---- side column: pinned, with two toggles ---- */
+#side { position: relative; }
+#side .in { position: sticky; top: var(--pad); height: calc(100vh - 30px); display: flex; flex-direction: column; }
+.toggles { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; flex: none; }
+.toggles button:last-child { justify-self: end; }
+.toggles button[aria-selected="true"] { font-style: italic; }
+.panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-top: 1.1em; }
+.panel::-webkit-scrollbar { display: none; }
+.panel > * + * { margin-top: 1.1em; }
+.panel .nums div { margin-top: .5em; }
+.career { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) auto; column-gap: 10px; row-gap: 4px; }
+.career .r { text-align: right; }
+.career .tl { grid-column: 1 / -1; position: relative; height: 3px; background: var(--wash); margin: 1px 0 8px; }
+.career .tl i { position: absolute; top: 0; bottom: 0; background: var(--ink); }
+.career .tl i.s { background: var(--gray); }
+.career .tot { margin-top: 40px; }
+.side-foot { flex: none; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: end; padding: 15px 0 44px; }
+.side-foot img { width: 96px; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); }
+
+/* ---- below the index ---- */
+.close { border-top: 1px solid var(--ink); padding-top: 10px; margin-top: 40px; display: grid; grid-template-columns: 125px minmax(0, 1fr) auto; }
+.close p:first-child { grid-column: 2; }
+
+/* ---- 01c: more room between columns ---- */
+:root { --pad: 24px; --col: 28px; --stamp: #f0507a; }
+body { line-height: 1.18; }
+#container { column-gap: 56px; }
+.bar, .row { grid-template-columns: 110px minmax(0, 3fr) 22vw minmax(0, 4fr) 120px; }
+.bar span, .r-thumb, .r-title, .r-notes { padding-right: var(--col); }
+.bar span:last-child { padding-right: 0; }
+.r-slides { margin-right: var(--col); }
+.r-fig { padding-left: 0; }
+.row { padding-top: 14px; margin-bottom: 12px; }
+.notes .spec div + div { margin-top: .8em; }
+.career { column-gap: 16px; }
+.toggles { column-gap: 16px; }
+.side-foot { column-gap: 16px; }
+.close { grid-template-columns: 110px minmax(0, 1fr) auto; }
+
+/* ---- 01c: hover states from 1a ---- */
+/* links fill with ink */
+.u, .r-fig a.act { text-decoration: none; border-bottom: 1px solid var(--ink); padding: 0 1px 1px; transition: background .2s, color .2s; }
+.u:hover, .r-fig a.act:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+/* a pink marker draws in under the project title */
+.r-title .t:first-child { display: inline; background: linear-gradient(var(--stamp), var(--stamp)) no-repeat 0 92% / 0% .32em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); }
+.r-title .t:first-child + .t { margin-top: 2px; }
+.row:hover .r-title .t:first-child, .row.open .r-title .t:first-child, .r-title button:focus-visible .t:first-child { background-size: 100% .32em; }
+.toggles button:hover { background: var(--ink); color: var(--paper); }
+
+/* ---- 01c: rows are accordions; the sheet under each row pours out of its thumbnail as ink ---- */
+.row { align-items: start; }
+.r-tog { grid-column: 3 / 5; grid-row: 1; justify-self: end; margin-right: var(--col); cursor: pointer; }
+.r-tog::before { content: "+ Open"; border-bottom: 1px solid var(--ink); padding: 0 1px 1px; transition: background .2s, color .2s; }
+.row.open .r-tog::before { content: "\2212  Close"; }
+.row:hover .r-tog::before { background: var(--ink); color: var(--paper); }
+.r-fig { grid-column: 5; grid-row: 1; }
+.sheet { grid-column: 1 / -1; display: none; grid-template-columns: 110px minmax(0, 3fr) 22vw minmax(0, 4fr) 120px; margin-top: 22px; padding-bottom: 12px; }
+.row.open .sheet { display: grid; }
+.sheet .r-slides { grid-column: 2 / 4; grid-row: 1; }
+.sheet .r-notes { grid-column: 4 / 6; grid-row: 1; }
+.r-slides .slider, .r-notes .notes { display: block; }
+.sheet { overflow: clip; }
+.frame { transform-origin: 50% 50%; overflow: hidden; clip-path: inset(2px); }
+.frame .slide img, .frame .slide .card { transform-origin: 50% 50%; }
+.frame .bord { position: absolute; inset: -1px; box-shadow: inset 0 0 0 2px var(--paper); border: 0 solid var(--edge, var(--paper)); pointer-events: none; z-index: 2; box-sizing: border-box; }
+
+/* ---- 01c: a fixed strip of morphing gradient along the bottom, with grain (after masaigon.space) ---- */
+.glow { position: fixed; left: 0; right: 0; bottom: 0; height: 20px; z-index: 40; pointer-events: none; overflow: hidden; background: #000; }
+.glow canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: blur(2px); transform: scale(1.04); }
+.glow::after { content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  animation: grain .5s steps(4) infinite; }
+@keyframes grain { 0% { background-position: 0 0; } 25% { background-position: -37px 11px; } 50% { background-position: 23px -29px; } 75% { background-position: -11px 41px; } }
+body { padding-bottom: 20px; }
+@media (prefers-reduced-motion: reduce) { .glow::after { animation: none; } }
+
+@media (max-width: 1000px) {
+  .sheet { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sheet .r-slides { grid-column: 1; }
+  .sheet .r-notes { grid-column: 2; grid-row: 1; padding-top: 0; }
+  .r-tog { grid-column: 3; }
+  :root { --side: 230px; --col: 18px; }
+  #container { column-gap: 32px; }
+  .bar span:nth-child(3) { display: none; }
+  .bar { grid-template-columns: 50px minmax(0, 1fr) minmax(0, 4fr) 110px; }
+  .bar span:nth-child(2) { grid-column: 2 / 4; }
+  .row { grid-template-columns: 60px minmax(0, 1fr) minmax(0, 4fr) 110px; }
+  .r-slides { grid-column: 3; }
+  .r-notes { grid-row: 2; grid-column: 1 / -1; padding-top: 0; }
+  .row.open .r-notes { padding-top: 12px; }
+  .row.open .r-notes .notes::before { content: "( Notes )"; display: block; margin-bottom: 10px; }
+  .r-fig { grid-column: 4; }
+  .close { grid-template-columns: 60px minmax(0, 1fr) auto; }
+}
+@media (max-width: 820px) {
+  .r-tog { display: none; }
+  .sheet { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  .sheet .r-slides, .sheet .r-notes { grid-column: 1; grid-row: auto; }
+  .sheet .r-notes { padding-top: 12px; }
+  #mark { margin: 12px 12px 0; }
+  #mark .sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; margin-top: 14px; }
+  #container { grid-template-columns: minmax(0, 1fr); margin: 0 12px 15px; padding: 13px 0 0; }
+  .bar { grid-template-columns: 100px minmax(0, 1fr) 100px; }
+  .bar span:nth-child(1) { display: none; }
+  .bar span:nth-child(2) { grid-column: 1 / 3; }
+  .row { grid-template-columns: 100px minmax(0, 1fr) 100px; margin-bottom: 2px; padding-bottom: 8px; }
+  .r-thumb { grid-column: 1; grid-row: 1; }
+  .r-title { grid-column: 2; grid-row: 1; }
+  .r-fig { grid-column: 3; grid-row: 1; padding-left: 10px; }
+  .r-fig .act { margin-top: 10px; }
+  .r-slides { grid-column: 1 / -1; grid-row: 2; margin-right: 0; }
+  .row.open .r-slides { padding-top: 10px; }
+  .frame { aspect-ratio: auto; height: 85vw; }
+  .r-notes { grid-column: 1 / -1; grid-row: 3; }
+  .row.open .r-notes { padding: 12px 0 10px; }
+  #side .in { position: relative; top: auto; height: auto; }
+  #side { border-top: 1px solid var(--ink); padding-top: 10px; margin-top: 30px; padding-bottom: 80px; }
+  .panel { overflow: visible; }
+  .side-foot { margin-top: 50px; padding-bottom: 0; }
+  .close { grid-template-columns: minmax(0, 1fr) auto; }
+  .close p:first-child { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-title .t:first-child { transition: none; }
+  body, #landing { transition: none; }
+  .row:hover .r-fig .act::before, .row.open .r-fig .act::before { animation: none; }
+}
+</style>
+</head>
+<body class="fade-out">
+
+<div id="landing" role="button" tabindex="0" aria-label="Enter the site">
+  <img src="../assets/collage.jpg" alt="Collage of Docker Desktop, logs and Compose app screens">
+  <p>Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.4" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.95" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.9" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.0" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.85" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er4" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.8" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.75" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er5" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="21" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.6" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er6" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="4.5" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er7" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter></svg>
+<header id="mark">
+  <h1 class="plain" aria-label="Earl Carlson" data-inkpush><span data-fit>Earl <i class="er er1">C</i><i class="er er2">a</i><i class="er er3">r</i><i class="er er4">l</i><i class="er er5">s</i><i class="er er6">o</i><i class="er er7">n</i></span></h1>
+  <p class="sub"><span>Product design leader, developer platforms and AI · Ann Arbor, MI</span><a href="#side">( About )</a></p>
+</header>
+
+<main id="container">
+  <section id="work" aria-label="Selected work, 2010–2026">
+    <div class="bar" aria-hidden="true">
+      <span></span>
+      <span>( Project, Company, Role )</span>
+      <span></span>
+      <span>( Figure )</span>
+    </div>
+
+    <!-- 1. Docker: the org and Hub -->
+    <article class="row" id="w-docker">
+      <div class="r-thumb"><img src="../assets/hub-after.jpg" alt="" loading="lazy"></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-docker"><span class="t">Leading a senior design org through Docker’s turn to AI</span><span class="t">Docker</span><br><span class="t">2024–2026 · Senior Product Design Manager</span></button></h2></div>
+      <div class="r-tog" aria-hidden="true"></div>
+      <div class="r-fig"><span class="n">$13.6M</span><span class="l">net-new ARR</span><a class="act" href="../one-page.html#docker">Case study</a></div>
+      <div class="sheet">
+      <div class="r-slides">
+        <div class="slider" data-slider>
+          <div class="frame" tabindex="0" aria-label="Docker figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><img src="../assets/hub-after.jpg" alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/hub-before.jpg" alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/collage.jpg" alt="Collage of Docker Desktop, logs and Compose app screens" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/ds.jpg" alt="Docker Design System documentation site, overview page" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/ai.jpg" alt="Slide titled A folder of notes your agent reads, showing a four-step flow" loading="lazy"></figure>
+            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: the plan-change screen that shows what changes before it’s billed.</p></div></figure>
+          </div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Docker Hub, redesign</span><span>Hub, before</span><span>Docker product surfaces, 2024–26</span><span>Docker Design System</span><span>An agent-readable vault</span><span>Subscription migration</span></span><button type="button" class="next">Next</button></div>
+        </div>
+      </div>
+      <div class="r-notes">
+        <div class="notes" id="n-docker">
+          <p class="caps">Docker – 2024–2026</p>
+          <p>For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+          <dl class="spec">
+            <div><dt>Docker Hub:</dt><dd>The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</dd></div>
+            <div><dt>Billing:</dt><dd>75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</dd></div>
+            <div><dt>System:</dt><dd>Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</dd></div>
+            <div><dt>The team:</dt><dd>Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </article>
+
+    <!-- 2. Docker: agents -->
+    <article class="row" id="w-agents">
+      <div class="r-thumb"><img src="../assets/v1.jpg" alt="" loading="lazy"></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-agents"><span class="t">Designing for a new kind of user: agents</span><span class="t">Docker</span><br><span class="t">Agents and governance · R&amp;D prototype</span></button></h2></div>
+      <div class="r-tog" aria-hidden="true"></div>
+      <div class="r-fig"><span class="n">5 of 5</span><span class="l">agents got through</span><span class="act">Prototype</span></div>
+      <div class="sheet">
+      <div class="r-slides">
+        <div class="slider" data-slider>
+          <div class="frame" tabindex="0" aria-label="Agent prototype figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><img src="../assets/v1.jpg" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/v2.jpg" alt="Prototype screen asking What are you building?" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/v3.jpg" alt="Prototype screen with an approval request" loading="lazy"></figure>
+            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: agent spend limits and permissions in team settings.</p></div></figure>
+          </div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Agents vs. Docker Hub</span><span>Prototype entry</span><span>Escalation at the spend limit</span><span>Governing what an agent can do</span></span><button type="button" class="next">Next</button></div>
+        </div>
+      </div>
+      <div class="r-notes">
+        <div class="notes" id="n-agents">
+          <p class="caps">Docker – Agents and governance</p>
+          <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+          <dl class="spec">
+            <div><dt>Tested:</dt><dd>Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</dd></div>
+            <div><dt>Result:</dt><dd>In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</dd></div>
+            <div><dt>Shipped into:</dt><dd>The delegation, approval and control patterns behind Docker’s first generation of agentic products.</dd></div>
+          </dl>
+          <p class="gray">R&amp;D prototype, not a shipped flow.</p>
+        </div>
+      </div>
+      </div>
+    </article>
+
+    <!-- 3. DigitalOcean -->
+    <article class="row" id="w-digitalocean">
+      <div class="r-thumb"><span class="blank">( Stand-in )</span></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-do"><span class="t">Growing the product and the design org at the same time</span><span class="t">DigitalOcean</span><br><span class="t">2015–17, 2019–22 · Design Manager, then Senior Product Design Manager</span></button></h2></div>
+      <div class="r-tog" aria-hidden="true"></div>
+      <div class="r-fig"><span class="n">8 → 16</span><span class="l">designers, with a layer of leads</span><a class="act" href="../one-page.html#digitalocean">Case study</a></div>
+      <div class="sheet">
+      <div class="r-slides">
+        <div class="slider" data-slider>
+          <div class="frame" tabindex="0" aria-label="DigitalOcean figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: team and roles settings, before and after.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: an acquired product before and after joining DigitalOcean.</p></div></figure>
+          </div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>One account becomes a company</span><span>The design org, 2019 → 2022</span><span>Bringing an acquisition in</span></span><button type="button" class="next">Next</button></div>
+        </div>
+      </div>
+      <div class="r-notes">
+        <div class="notes" id="n-do">
+          <p class="caps">DigitalOcean – 2015–17, 2019–22</p>
+          <p>I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+          <dl class="spec">
+            <div><dt>The org:</dt><dd>Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</dd></div>
+            <div><dt>Acquisitions:</dt><dd>A framework for bringing acquired products into one experience and brand, used across three of them.</dd></div>
+            <div><dt>System:</dt><dd>A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</dd></div>
+            <div><dt>Earlier:</dt><dd>Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </article>
+
+    <!-- 4. Facebook -->
+    <article class="row" id="w-facebook">
+      <div class="r-thumb"><img src="../assets/fb-research.jpg" alt="" loading="lazy"></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-fb"><span class="t">Making credibility visible on a feed of a billion people</span><span class="t">Facebook</span><br><span class="t">2017–2018 · Lead Product Designer, News credibility</span></button></h2></div>
+      <div class="r-tog" aria-hidden="true"></div>
+      <div class="r-fig"><span class="n">25</span><span class="l">fact-checking partners, 14 countries</span><a class="act" href="../one-page.html#facebook">Case study</a></div>
+      <div class="sheet">
+      <div class="r-slides">
+        <div class="slider" data-slider>
+          <div class="frame" tabindex="0" aria-label="Facebook figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><img src="../assets/fb-phone.jpg" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview" loading="lazy"></figure>
+            <figure class="slide"><img src="../assets/fb-research.jpg" alt="Grid of nine research participants photographed during sessions in India" loading="lazy"></figure>
+            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: the About This Publisher panel, as shipped.</p></div></figure>
+          </div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Publisher logos in the feed</span><span>Research participants in India</span><span>About This Publisher</span></span><button type="button" class="next">Next</button></div>
+        </div>
+      </div>
+      <div class="r-notes">
+        <div class="notes" id="n-fb">
+          <p class="caps">Facebook – 2017–2018</p>
+          <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+          <dl class="spec">
+            <div><dt>Partners:</dt><dd>25 fact-checking partners across 14 countries.</dd></div>
+            <div><dt>Result:</dt><dd>Views dropped about 80% once an article was rated false. A team result.</dd></div>
+            <div><dt>Shipped:</dt><dd>Publisher logos, About This Publisher, Trust Project indicators.</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </article>
+
+    <!-- 5. Nokia -->
+    <article class="row" id="w-nokia">
+      <div class="r-thumb"><img src="../assets/nokia.jpg" alt="" loading="lazy"></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-nokia"><span class="t">The brief said maps. The problem was sharing</span><span class="t">Nokia REBEL</span><br><span class="t">2014–2015 · Sole product designer</span></button></h2></div>
+      <div class="r-tog" aria-hidden="true"></div>
+      <div class="r-fig"><span class="n">56,229</span><span class="l">views, Best of Behance</span><a class="act" href="../one-page.html#nokia-rebel">Case study</a></div>
+      <div class="sheet">
+      <div class="r-slides">
+        <div class="slider single" data-slider>
+          <div class="frame" tabindex="0" aria-label="Nokia REBEL figure"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><img src="../assets/nokia.jpg" alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips" loading="lazy"></figure>
+          </div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Session map and profile, web</span></span><button type="button" class="next" tabindex="-1">Next</button></div>
+        </div>
+      </div>
+      <div class="r-notes">
+        <div class="notes" id="n-nokia">
+          <p class="caps">Earlier – Nokia REBEL – 2014–2015</p>
+          <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel.</p>
+          <p>It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+        </div>
+      </div>
+      </div>
+    </article>
+
+    <!-- 6. How I lead -->
+    <article class="row" id="how">
+      <div class="r-thumb"><span class="blank">( 12 people )</span></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">I put the people closest to the work in charge</span><span class="t">How I lead</span><br><span class="t">Docker · DigitalOcean</span></button></h2></div>
+      <div class="r-tog" aria-hidden="true"></div>
+      <div class="r-fig"><span class="n">12</span><span class="l">person org at peak</span><span class="act">Practice</span></div>
+      <div class="sheet">
+      <div class="r-slides">
+        <div class="slider single" data-slider>
+          <div class="frame" tabindex="0" aria-label="The product areas the Docker org covered"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><div class="card"><span>Docker</span><ul><li>AI Governance</li><li>Accounts and Billing</li><li>Docker Hub</li><li>Docker Desktop</li><li>Agentic Platform</li><li>Build Cloud</li><li>Sandboxes</li></ul></div></figure>
+          </div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>The product areas the Docker org covered, one Staff owner each</span></span><button type="button" class="next" tabindex="-1">Next</button></div>
+        </div>
+      </div>
+      <div class="r-notes">
+        <div class="notes" id="n-how">
+          <p class="caps">How I lead</p>
+          <p>With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+          <dl class="spec">
+            <div><dt>Set:</dt><dd>Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</dd></div>
+            <div><dt>Clarified:</dt><dd>Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</dd></div>
+            <div><dt>Grew:</dt><dd>Leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</dd></div>
+            <div><dt>Kept:</dt><dd>A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </article>
+
+    <div class="close">
+      <p>Say hello: <a class="u" href="mailto:hi@earlc.com">hi@earlc.com</a></p>
+      <p><a class="u" href="../resume.html">Resume</a></p>
+    </div>
+  </section>
+
+  <aside id="side" aria-label="About Earl Carlson">
+    <div class="in">
+      <div class="toggles" role="tablist" aria-label="About and career">
+        <button type="button" role="tab" id="t-about" aria-selected="true" aria-controls="p-about">( About )</button>
+        <button type="button" role="tab" id="t-career" aria-selected="false" aria-controls="p-career">( Career 16 yrs )</button>
+      </div>
+      <div class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
+        <p>Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+        <p>( Seeking )<br>Director · Senior Design Manager</p>
+        <p>( Most recently )<br>Senior Product Design Manager, Docker, 2024–2026. Previously Facebook, DigitalOcean, Nokia, Wikia and Neighborland.</p>
+        <div class="nums">
+          <p>( By the numbers )</p>
+          <div>$13.6M net-new ARR across the revenue and retention work I led design on, Docker</div>
+          <div>75K+ subscriptions moved to new plans, every change shown before it was charged, Docker</div>
+          <div>8 → 16 designers, with a new layer of design leads I built, DigitalOcean</div>
+          <div>25 fact-checking partners across 14 countries, Facebook</div>
+        </div>
+        <p>( Contact )<br><a class="u" href="mailto:hi@earlc.com">hi@earlc.com</a><br><a class="u" href="../resume.html">Resume</a></p>
+        <p>Ann Arbor, MI<br>Remote</p>
+      </div>
+      <div class="panel" id="p-career" role="tabpanel" aria-labelledby="t-career" tabindex="0" hidden>
+        <p>From connected hardware and consumer products to global platforms and emerging technology.</p>
+        <div class="career" id="career"></div>
+        <div class="career tot"><span>Total</span><span>2010–2026</span><span class="r">16 yrs</span></div>
+      </div>
+      <div class="side-foot">
+        <img data-inkpush data-ink-r="0.34" src="../assets/portrait-light.jpg" alt="Earl Carlson in a cap and white t-shirt, in black and white">
+        <p>Earl Carlson<br>Ann Arbor<br><span class="gray">© 2026</span></p>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+(function () {
+  var body = document.body;
+  function show() { body.classList.remove("fade-out"); }
+  window.addEventListener("pageshow", show);
+  setTimeout(show, 600);
+  if (document.readyState !== "loading") requestAnimationFrame(show); else document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(show); });
+
+  /* landing: desktop only, once per visit */
+  var land = document.getElementById("landing");
+  var seen = false;
+  try { seen = sessionStorage.getItem("l01c") === "1"; } catch (e) {}
+  if (!seen && !location.hash && window.innerWidth >= 821) {
+    land.classList.add("on");
+    land.focus({ preventScroll: true });
+  }
+  function enter() {
+    if (!land.classList.contains("on") || land.classList.contains("out")) return;
+    try { sessionStorage.setItem("l01c", "1"); } catch (e) {}
+    land.classList.add("out");
+    setTimeout(function () { land.classList.remove("on", "out"); }, 210);
+  }
+  land.addEventListener("click", enter);
+  document.addEventListener("keydown", function (e) { if (land.classList.contains("on") && (e.key === "Enter" || e.key === " " || e.key === "Escape")) { e.preventDefault(); enter(); } });
+  window.addEventListener("wheel", enter, { passive: true });
+
+  /* name set to the full width */
+  var fit = document.querySelector("[data-fit]"), mark = document.getElementById("mark");
+  function size() {
+    var h = fit.parentNode;
+    h.style.fontSize = "100px";
+    var w = fit.getBoundingClientRect().width;
+    if (w) h.style.fontSize = (100 * mark.clientWidth / w * 0.995) + "px";
+  }
+  size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+  window.addEventListener("resize", size);
+
+  /* sliders: instant swap, loop */
+  [].forEach.call(document.querySelectorAll("[data-slider]"), function (s) {
+    var slides = s.querySelectorAll(".slide"), caps = s.querySelectorAll(".cap span"), count = s.querySelector(".count"), i = 0;
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      [].forEach.call(slides, function (el, k) { el.classList.toggle("on", k === i); el.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+      [].forEach.call(caps, function (el, k) { el.classList.toggle("on", k === i); });
+      count.textContent = (i + 1) + "/" + slides.length;
+    }
+    go(0);
+    var frame = s.querySelector(".frame");
+    frame.addEventListener("click", function (e) {
+      var r = frame.getBoundingClientRect();
+      go(e.clientX < r.left + r.width * 0.25 ? i - 1 : i + 1);
+    });
+    frame.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
+    });
+    s.querySelector(".next").addEventListener("click", function () { go(i + 1); });
+    s.addEventListener("click", function (e) { e.stopPropagation(); });
+  });
+
+  /* rows: accordions. The sheet glides open and its picture arrives the way gucciosteria.com reveals images:
+     the frame grows from 60% while the photo inside shrinks from 140% (so it holds still and the window opens
+     around it), and a paper-coloured border closes back to nothing. */
+  var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EASE = "cubic-bezier(.19, 1, .22, 1)";
+  /* each project gets its own colour from the bottom strip's gradient for the closing border. The pick is a
+     shuffle with a fixed seed, so every project keeps its colour across visits and no two share one. */
+  (function () {
+    var pal = ["#101010", "#892226", "#587cba", "#265a28", "#bb5a80", "#4a14a8", "#962cd6"];
+    var seed = 7; function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = pal.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = pal[i]; pal[i] = pal[j]; pal[j] = t; }
+    document.querySelectorAll(".row").forEach(function (row, k) { row.style.setProperty("--edge", pal[k % pal.length]); });
+  })();
+  function reveal(row) {
+    var sheet = row.querySelector(".sheet"), frame = sheet.querySelector(".frame"), notes = sheet.querySelector(".r-notes");
+    var h = sheet.offsetHeight;
+    sheet.animate([{ height: "0px", marginTop: "0px" }, { height: h + "px", marginTop: getComputedStyle(sheet).marginTop }], { duration: 900, easing: EASE });
+    if (frame) {
+      var bord = frame.querySelector(".bord");
+      frame.animate([{ transform: "scale(.6)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE });
+      frame.querySelectorAll(".slide img, .slide .card").forEach(function (im) { im.animate([{ transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE }); });
+      if (bord) bord.animate([{ borderWidth: "100px" }, { borderWidth: "0px" }], { duration: 1400, easing: EASE });
+    }
+    [sheet.querySelector(".s-foot"), notes].forEach(function (el, k) {
+      if (el) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 220 + k * 90, easing: EASE, fill: "backwards" });
+    });
+  }
+  function accFx(row, opening) {
+    var sheet = row.querySelector(".sheet");
+    if (still || !sheet || !sheet.animate) {
+      if (opening) [].forEach.call(document.querySelectorAll(".row.open"), function (o) { if (o !== row) setOpen(o, false); });
+      setOpen(row, opening); return;
+    }
+    if (row._anim) return;
+    if (opening) {
+      [].forEach.call(document.querySelectorAll(".row.open"), function (o) { if (o !== row) accFx(o, false); });
+      setOpen(row, true); reveal(row); return;
+    }
+    var h = sheet.offsetHeight;
+    row._anim = sheet.animate([{ height: h + "px", opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.65, 0, .35, 1)" });
+    row._anim.onfinish = function () { row._anim = null; setOpen(row, false); };
+  }
+  var rows = document.querySelectorAll(".row");
+  function setOpen(row, on) {
+    row.classList.toggle("open", on);
+    row.querySelector(".r-title button").setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  [].forEach.call(rows, function (row) {
+    [".r-thumb", ".r-title", ".r-tog"].forEach(function (sel) {
+      var el = row.querySelector(sel); if (!el) return;
+      el.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        e.preventDefault(); accFx(row, !row.classList.contains("open"));
+      });
+    });
+  });
+  function fromHash() {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains("row") && !t.classList.contains("open")) { setOpen(t, true); t.scrollIntoView(); }
+  }
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
+
+  /* side column toggles */
+  var tabs = document.querySelectorAll(".toggles [role=tab]");
+  [].forEach.call(tabs, function (t) {
+    t.addEventListener("click", function () {
+      [].forEach.call(tabs, function (u) {
+        var on = u === t;
+        u.setAttribute("aria-selected", on ? "true" : "false");
+        document.getElementById(u.getAttribute("aria-controls")).hidden = !on;
+      });
+    });
+  });
+
+  /* career list */
+  var jobs = [
+    ["Neighborland", "2010–13", [[2010, 2013]]],
+    ["Wikia", "2013–14", [[2013, 2014]]],
+    ["Nokia", "2014–15", [[2014, 2015]]],
+    ["DigitalOcean", "2015–17, 2019–22", [[2015, 2017], [2019, 2022]]],
+    ["Facebook", "2017–18", [[2017, 2018]]],
+    ["Creative sabbatical", "2023–24", [[2023, 2024]], "s"],
+    ["Docker", "2024–26", [[2024, 2026]]]
+  ];
+  var A = 2010, B = 2026, box = document.getElementById("career");
+  jobs.forEach(function (j) {
+    var yrs = j[2].reduce(function (s, p) { return s + (p[1] - p[0]); }, 0);
+    [j[0], j[1], yrs + (yrs === 1 ? " yr" : " yrs")].forEach(function (t, k) {
+      var c = document.createElement("span"); c.textContent = t; if (k === 2) c.className = "r"; box.appendChild(c);
+    });
+    var tl = document.createElement("span"); tl.className = "tl"; tl.setAttribute("aria-hidden", "true");
+    j[2].forEach(function (p) {
+      var b = document.createElement("i"); if (j[3]) b.className = j[3];
+      b.style.left = ((p[0] - A) / (B - A) * 100) + "%"; b.style.width = ((p[1] - p[0]) / (B - A) * 100) + "%";
+      tl.appendChild(b);
+    });
+    box.appendChild(tl);
+  });
+
+  /* 01c: ink push from 1a. The pointer pushes the name (and portrait) around like wet ink. */
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function hiddenView() { return false; }
+  if (!reduce) (function () {
+  // ink push ([data-inkpush]: the big name and the portrait): an ink blot that follows the pointer, done as an SVG
+  // filter stacked on the element's own filters: a lumpy, noise-warped displacement plus the ink blob's goo inside the
+  // blot. Its strength springs. data-ink-r sets the blot radius as a fraction of the element's height (else ~1em).
+  document.querySelectorAll("[data-inkpush]").forEach(function (el, idx) {
+    var id = "inkpush" + idx, N = 128, cvs = document.createElement("canvas"); cvs.width = cvs.height = N;
+    var c2 = cvs.getContext("2d"), im = c2.createImageData(N, N), mcv = document.createElement("canvas"); mcv.width = mcv.height = N;
+    var m2 = mcv.getContext("2d"), mim = m2.createImageData(N, N);
+    function hash(x, y) { var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
+    function vnoise(x, y) { var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+      var a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+    function fbm(x, y) { var s = 0, k = .5; for (var i = 0; i < 4; i++) { s += k * vnoise(x, y); x = x * 2.03 + 1.7; y = y * 2.03 + 1.7; k *= .5; } return s; }
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var dx = (x + .5) / N * 2 - 1, dy = (y + .5) / N * 2 - 1, r = Math.sqrt(dx * dx + dy * dy), th = Math.atan2(dy, dx);
+      // lumpy outline instead of a circle, so the edge of the disturbance reads as a blot, not a lens
+      var lump = .62 + .55 * fbm(Math.cos(th) * 1.6 + 4.1, Math.sin(th) * 1.6 + 2.3), rr = r / lump;
+      var f = Math.max(0, 1 - rr); f = f * f * (3 - 2 * f);
+      // domain-warped noise does most of the moving; the radial push is only a nudge (a strong one reads as Polar Coordinates)
+      var wx = fbm(x / 34 + 5.2, y / 34 + 1.3), wy = fbm(x / 34 + 9.7, y / 34 + 6.1);
+      var nx = fbm(x / 22 + wx * 1.4, y / 22 + wy * 1.4) - .5, ny = fbm(x / 22 + wy * 1.4 + 7.3, y / 22 + wx * 1.4 + 3.1) - .5;
+      var ux = r > 1e-4 ? dx / r : 0, uy = r > 1e-4 ? dy / r : 0;
+      // feDisplacementMap samples from P + scale*(C - .5): pull from toward the pointer so the ink is pushed outward
+      var ox = Math.max(-1, Math.min(1, (-ux * .22 + nx * .95) * f)), oy = Math.max(-1, Math.min(1, (-uy * .22 + ny * .95) * f)), o = (y * N + x) * 4;
+      im.data[o] = Math.round(128 + ox * 127); im.data[o + 1] = Math.round(128 + oy * 127); im.data[o + 2] = 128; im.data[o + 3] = 255;
+      mim.data[o] = mim.data[o + 1] = mim.data[o + 2] = 255; mim.data[o + 3] = Math.round(255 * Math.min(1, f * 3.2));
+    }
+    c2.putImageData(im, 0, 0); m2.putImageData(mim, 0, 0);
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.setAttribute("aria-hidden", "true"); svg.style.position = "absolute";
+    svg.innerHTML = '<filter id="' + id + '" x="-15%" y="-25%" width="130%" height="150%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">' +
+      // "no shift" comes from an image as well, so any colour handling the browser applies to images hits the map and
+      // its neutral alike; the first pass undoes the neutral's (uniform) offset, the second applies the push.
+      '<feImage class="flat" preserveAspectRatio="none" result="flat"/>' +
+      '<feImage class="spot" preserveAspectRatio="none" result="spot"/>' +
+      '<feComposite in="spot" in2="flat" operator="over" result="map"/>' +
+      '<feDisplacementMap class="d0" in="SourceGraphic" in2="flat" scale="0" xChannelSelector="R" yChannelSelector="G" result="pre"/>' +
+      '<feDisplacementMap class="d1" in="pre" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G" result="push"/>' +
+      // inside the blot, blur and re-harden the strokes (the same goo as the ink blob) so they bead and merge like wet ink;
+      // the sharp pushed layer sits on top, so the goo only adds ink (no fainter ring) and photos stay crisp
+      '<feImage class="mask" preserveAspectRatio="none" result="mask0"/>' +
+      '<feComponentTransfer in="mask0" result="mask"><feFuncA class="mk" type="linear" slope="0" intercept="0"/></feComponentTransfer>' +
+      '<feGaussianBlur class="gb" in="push" stdDeviation="0" result="soft"/>' +
+      '<feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9.5" result="goo"/>' +
+      '<feComposite in="goo" in2="mask" operator="in" result="gooIn"/>' +
+      '<feComposite in="push" in2="gooIn" operator="over" result="wet"/>' +
+      // 01c: where data-ink-soft is set, a left-to-right ramp swaps the hard wet ink for a blurred push,
+      // so the pointer smears the already-blurred end of the name instead of sharpening it
+      '<feImage class="grad" preserveAspectRatio="none" result="grad"/>' +
+      '<feComposite in="grad" in2="mask" operator="in" result="gm"/>' +
+      '<feGaussianBlur class="sb" in="push" stdDeviation="0" result="soft0"/>' +
+      '<feComponentTransfer in="soft0" result="soft"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer>' +
+      '<feComposite in="soft" in2="gm" operator="in" result="sa"/>' +
+      '<feComposite in="wet" in2="gm" operator="out" result="wa"/>' +
+      '<feComposite in="sa" in2="wa" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/></filter>';
+    document.body.appendChild(svg);
+    var fe = svg.querySelector("feImage.spot"), flat = svg.querySelector("feImage.flat"), d0 = svg.querySelector(".d0"), d1 = svg.querySelector(".d1");
+    var mask = svg.querySelector("feImage.mask"), mk = svg.querySelector(".mk"), gb = svg.querySelector(".gb");
+    var grad = svg.querySelector("feImage.grad"), sb = svg.querySelector(".sb"), soft = el.hasAttribute("data-ink-soft");
+    if (soft) { // alpha ramp across the element: 0 up to 48% of its width, 1 from 88%
+      var gc = document.createElement("canvas"); gc.width = 256; gc.height = 1; var gx = gc.getContext("2d"), gg = gx.createLinearGradient(0, 0, 256, 0);
+      gg.addColorStop(0, "rgba(0,0,0,0)"); gg.addColorStop(.48, "rgba(0,0,0,0)"); gg.addColorStop(.88, "rgba(0,0,0,1)"); gg.addColorStop(1, "rgba(0,0,0,1)");
+      gx.fillStyle = gg; gx.fillRect(0, 0, 256, 1);
+    }
+    var nc = document.createElement("canvas"); nc.width = nc.height = 4; var nx2 = nc.getContext("2d"); nx2.fillStyle = "rgb(128,128,128)"; nx2.fillRect(0, 0, 4, 4);
+    function setHref(node, u) { node.setAttribute("href", u); node.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", u); }
+    setHref(fe, cvs.toDataURL()); setHref(flat, nc.toDataURL()); setHref(mask, mcv.toDataURL()); if (soft) setHref(grad, gc.toDataURL());
+    var base = "", amt = 0, va = 0, mx = 0, my = 0, tx = 0, ty = 0, inside = false, running = false;
+    var rFrac = parseFloat(el.getAttribute("data-ink-r") || "0");
+    function radius() { return rFrac ? el.offsetHeight * rFrac : parseFloat(getComputedStyle(el).fontSize) * 0.95; }
+    function render() {
+      var R = radius(), a = Math.max(0, amt);
+      [fe, mask].forEach(function (n) {
+        n.setAttribute("x", (mx - R).toFixed(1)); n.setAttribute("y", (my - R).toFixed(1));
+        n.setAttribute("width", (2 * R).toFixed(1)); n.setAttribute("height", (2 * R).toFixed(1));
+      });
+      var sc = (R * 0.5 * a).toFixed(2); d0.setAttribute("scale", "-" + sc); d1.setAttribute("scale", sc);
+      mk.setAttribute("slope", Math.min(1, a).toFixed(3)); gb.setAttribute("stdDeviation", (R * 0.023 * a).toFixed(2)); sb.setAttribute("stdDeviation", (R * 0.03 * a).toFixed(2));
+      var w = el.offsetWidth, h = el.offsetHeight; // neutral image covers the whole filter region
+      flat.setAttribute("x", (-0.2 * w).toFixed(1)); flat.setAttribute("y", (-0.3 * h).toFixed(1));
+      flat.setAttribute("width", (1.4 * w).toFixed(1)); flat.setAttribute("height", (1.6 * h).toFixed(1));
+      if (soft) { grad.setAttribute("x", "0"); grad.setAttribute("y", (-0.3 * h).toFixed(1)); grad.setAttribute("width", w.toFixed(1)); grad.setAttribute("height", (1.6 * h).toFixed(1)); }
+    }
+    function step() {
+      va = (va + ((inside ? 1 : 0) - amt) * 0.1) * 0.74; amt += va;
+      mx += (tx - mx) * 0.22; my += (ty - my) * 0.22;
+      render();
+      if (inside || Math.abs(va) > 0.0005 || Math.abs(amt) > 0.003) requestAnimationFrame(step);
+      else { running = false; amt = 0; va = 0; el.style.filter = ""; }
+    }
+    function kick() {
+      if (running) return;
+      running = true; el.style.filter = "";
+      var f = getComputedStyle(el).filter; base = f && f !== "none" ? f + " " : "";
+      el.style.filter = base + "url(#" + id + ")"; render(); requestAnimationFrame(step);
+    }
+    window.addEventListener("pointermove", function (e) {
+      if (hiddenView(el)) return;
+      var r = el.getBoundingClientRect(), pad = radius() * 0.37;
+      var near = e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad;
+      if (near) { tx = e.clientX - r.left; ty = e.clientY - r.top; if (!inside) { mx = tx; my = ty; } inside = true; kick(); }
+      else if (inside) { inside = false; kick(); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { inside = false; kick(); });
+  });
+  })();
+})();
+</script>
+<div class="glow" aria-hidden="true"><canvas></canvas></div>
+<script>
+/* 01c: the bottom strip. Domain-warped noise drifting sideways, mapped onto near-black, green, blue, violet, purple, pink and red. */
+(function () {
+  var cv = document.querySelector(".glow canvas"), g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 6, im = null;
+  function size() { W = Math.max(60, Math.ceil(innerWidth / 6)); cv.width = W; cv.height = H; im = g.createImageData(W, H); }
+  function hash(x, y) { var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); }
+  function vn(x, y) { var ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    var a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1); return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy; }
+  function fbm(x, y) { var s = 0, k = .5; for (var i = 0; i < 3; i++) { s += k * vn(x, y); x = x * 2.03 + 1.7; y = y * 2.03 + 1.7; k *= .5; } return s / .875; }
+  var stops = [[0, [16, 16, 16]], [.18, [38, 90, 40]], [.34, [88, 124, 186]], [.5, [74, 20, 168]], [.64, [150, 44, 214]], [.8, [187, 90, 128]], [1, [137, 34, 38]]];
+  function ramp(v, out) {
+    for (var i = 1; i < stops.length; i++) if (v <= stops[i][0]) {
+      var a = stops[i - 1], b = stops[i], t = (v - a[0]) / (b[0] - a[0]); t = t * t * (3 - 2 * t);
+      out[0] = a[1][0] + (b[1][0] - a[1][0]) * t; out[1] = a[1][1] + (b[1][1] - a[1][1]) * t; out[2] = a[1][2] + (b[1][2] - a[1][2]) * t; return;
+    }
+    out[0] = stops[stops.length - 1][1][0]; out[1] = stops[stops.length - 1][1][1]; out[2] = stops[stops.length - 1][1][2];
+  }
+  var col = [0, 0, 0];
+  function draw(now) {
+    var t = now / 1000, d = im.data;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var u = x / W * 3.2, v = y / H * .35;
+      var wx = fbm(u * .8 + t * .05, v + t * .03), wy = fbm(u * .8 + 5.2 - t * .04, v + 1.3);
+      var n = fbm(u + wx * 1.6 - t * .07, v + wy * 1.6 + t * .02);
+      ramp(Math.max(0, Math.min(1, (n - .22) / .62)), col);
+      var o = (y * W + x) * 4; d[o] = col[0]; d[o + 1] = col[1]; d[o + 2] = col[2]; d[o + 3] = 255;
+    }
+    g.putImageData(im, 0, 0);
+  }
+  var vis = true;
+  document.addEventListener("visibilitychange", function () { vis = !document.hidden; if (vis && !still) requestAnimationFrame(loop); });
+  function loop(now) { if (!vis) return; draw(now); if (!still) requestAnimationFrame(loop); }
+  size(); addEventListener("resize", function () { size(); if (still) draw(0); });
+  requestAnimationFrame(loop);
+})();
+</script>
+<script src="switcher.js"></script>
+</body>
+</html>

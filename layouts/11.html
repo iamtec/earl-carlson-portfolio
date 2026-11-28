@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[Layout 11] Earl Carlson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+/* Layout 11: the lab report as a register. Everything is a ruled four-column ledger: one centred title, a contents
+   list you can hover for a print of each sheet, and every sheet laid out on the same four columns. Paper, ink, one pink. */
+:root {
+  --paper: #e8e6de;
+  --paper-2: #dcd9cf;
+  --ink: #161514;
+  --gray: #6f6d67;
+  --panel: #262523;
+  --panel-fg: #dddbd3;
+  --stamp: #f0507a;
+  --rule: rgba(22, 21, 20, .2);
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-type: "Courier Prime", "Courier New", Courier, monospace;
+  --g: clamp(16px, 2vw, 28px);
+  --t-display: clamp(58px, 19vw, 290px);
+  --t-hello: clamp(56px, 14.6vw, 216px);
+  --t-head: clamp(32px, 4.2vw, 62px);
+  --t-lead: clamp(19px, 1.6vw, 23px);
+  --bar-h: 52px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { overflow-x: clip; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-sans); font-size: 17px; line-height: 1.45;
+  padding-bottom: 64px;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .38; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.48  0 0 0 0 0.44  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+img { max-width: 100%; }
+.type { font-family: var(--font-type); font-size: 13px; line-height: 1.3; text-transform: uppercase; letter-spacing: .02em; font-weight: 400; }
+.gray { color: var(--gray); }
+.wrap { padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px)); max-width: 1560px; margin: 0 auto; }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; }
+.ul { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: background .2s, color .2s; }
+.ul:hover { background: var(--ink); color: var(--paper); }
+.bleed { filter: url(#bleed); }
+
+/* ---------- top bar: name and two links left, a sheet selector in the middle, a drawer that pushes the page down ---------- */
+.top { position: sticky; top: 0; z-index: 40; background: var(--paper); }
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); opacity: 0; transition: opacity .2s; }
+.top.scrolled::after { opacity: 1; }
+.drawer { display: grid; grid-template-rows: 0fr; background: var(--panel); color: var(--panel-fg); transition: grid-template-rows .35s cubic-bezier(.2, .7, .2, 1); }
+.drawer.open { grid-template-rows: 1fr; }
+.drawer > div { overflow: hidden; }
+.drawer .cols { padding-top: 22px; padding-bottom: 26px; row-gap: 18px; }
+.drawer p { margin: 0 0 12px; }
+.drawer .gray { color: #a3a097; }
+.drawer a { color: var(--panel-fg); }
+.drawer .ul { border-bottom-color: var(--panel-fg); }
+.drawer .ul:hover { background: var(--panel-fg); color: var(--panel); }
+.drawer nav { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+
+.topbar { height: var(--bar-h); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; }
+.bar-l { display: flex; align-items: baseline; gap: 18px; min-width: 0; }
+.brand { font-weight: 600; letter-spacing: -0.01em; text-decoration: none; font-size: 17px; white-space: nowrap; }
+.bar-l a:not(.brand) { text-decoration: none; font-size: 15px; }
+.bar-l a:not(.brand):hover, .bar-r a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bar-c { display: flex; align-items: center; gap: 6px; }
+.knob { width: 34px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 6px; background: var(--paper-2); color: var(--ink); cursor: pointer; padding: 0; }
+.knob:hover, .knob[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.knob svg { width: 16px; height: 16px; }
+.jump { position: relative; display: block; width: clamp(220px, 26vw, 380px); }
+.jump select { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; border: 0; border-radius: 6px; background: var(--paper-2); color: var(--ink); font: 13px/1 var(--font-type); text-transform: uppercase; letter-spacing: .02em; padding: 0 34px 0 12px; cursor: pointer; }
+.jump select:hover { background: color-mix(in srgb, var(--paper-2) 70%, var(--ink) 12%); }
+.jump::after { content: "\2198"; position: absolute; right: 12px; top: 50%; transform: translateY(-52%); pointer-events: none; font-size: 15px; }
+.bar-r { text-align: right; }
+.bar-r a { text-decoration: none; }
+
+/* ---------- title ---------- */
+.title { text-align: center; padding: clamp(48px, 8vw, 120px) 0 clamp(36px, 5vw, 70px); }
+.title .kicker { margin: 0 0 clamp(14px, 2vw, 26px); }
+.lab-name { margin: 0; font-size: var(--t-display); font-weight: 500; letter-spacing: -0.045em; line-height: .85; font-variation-settings: "wdth" 86; white-space: nowrap; cursor: pointer; }
+.lab-name .er { display: inline-block; font-style: inherit; padding: .16em .08em 0; margin: -.16em -.08em 0; }
+.lab-name .er1 { filter: url(#er1); text-shadow: 0 -1px 1px color-mix(in srgb, currentColor 14%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.94), #000 40%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.94), #000 40%); }
+.lab-name .er2 { filter: url(#er2); text-shadow: 0 -1px 2px color-mix(in srgb, currentColor 20%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), #000 44%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), #000 44%); }
+.lab-name .er3 { filter: url(#er3); text-shadow: 0 -1px 3px color-mix(in srgb, currentColor 28%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.82), #000 48%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.82), #000 48%); }
+.lab-name .er4 { filter: url(#er4); text-shadow: 0 -2px 6px color-mix(in srgb, currentColor 38%, transparent), 0 0 3px color-mix(in srgb, currentColor 25%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.66), #000 55%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.66), #000 55%); }
+.lab-name .er5 { filter: url(#er5); text-shadow: 0 -3px 10px color-mix(in srgb, currentColor 50%, transparent), 0 0 5px color-mix(in srgb, currentColor 32%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.45), #000 62%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.45), #000 62%); }
+[data-smudge] .lt { display: inline-block; font-style: inherit; will-change: filter, transform; }
+.pitch { grid-column: 1 / 4; grid-row: 2; align-self: end; margin: 0; padding: 0 14px 0 0; max-width: 26ch; font-size: clamp(24px, 2.7vw, 42px); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+
+/* specimen row: three readings and the subject, on the ledger's four columns */
+.specimen { border-top: 2px solid var(--ink); padding-top: 10px; grid-template-rows: auto 1fr; }
+.specimen .m { display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--rule); padding-right: 14px; padding-bottom: 40px; }
+.specimen .lab-fig { grid-column: 4; grid-row: 1 / span 2; }
+.specimen .m b { display: block; font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.22; }
+.lab-fig { position: relative; margin: 0; }
+.lab-fig .blob { position: absolute; width: 125%; left: -48%; top: -6%; z-index: 0; pointer-events: none; overflow: visible; }
+.lab-fig img { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.06) brightness(1.04); border: 10px solid var(--panel); }
+.lab-fig figcaption { position: relative; z-index: 1; margin-top: 8px; }
+.blob g { fill: var(--ink); }
+
+/* ---------- the ledger: contents list and every sheet's rows ---------- */
+.sec { scroll-margin-top: calc(var(--bar-h) + 10px); margin-top: clamp(80px, 9vw, 150px); }
+.sec-head { border-top: 2px solid var(--ink); padding: 10px 0 0; align-items: baseline; }
+.sec-head > :last-child { text-align: right; justify-self: end; }
+.sec-head .t { grid-column: 2 / 4; }
+.sec-title { text-align: center; margin: clamp(46px, 6vw, 96px) auto clamp(24px, 3vw, 40px); max-width: 21ch; font-size: var(--t-head); font-weight: 500; letter-spacing: -0.035em; line-height: .95; font-variation-settings: "wdth" 88; text-wrap: balance; }
+.sec-title.small { font-size: clamp(28px, 3vw, 44px); }
+.sec-p { text-align: center; margin: 0 auto clamp(40px, 5vw, 72px); max-width: 50ch; font-size: clamp(17px, 1.35vw, 20px); text-wrap: pretty; }
+
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; padding: 12px 10px 13px; border-bottom: 1px solid var(--rule); align-items: baseline; transition: background-color .15s; }
+.rows > :first-child { border-top: 1px solid var(--rule); }
+.row:hover { background: var(--paper-2); }
+.row .k { font-weight: 500; }
+.row .span2 { grid-column: span 2; }
+.row .span3 { grid-column: span 3; }
+.row .end { text-align: right; }
+
+/* contents rows are links */
+a.row { text-decoration: none; color: var(--ink); }
+a.row .h { color: var(--gray); }
+a.row:hover .h { color: var(--ink); }
+a.row .go { display: inline-block; transition: transform .2s; }
+a.row:hover .go { transform: translate(2px, 2px); }
+.contents-note { margin-top: 10px; display: flex; justify-content: space-between; gap: 14px; }
+
+/* hover print: a framed, grey print that follows the pointer over a contents row */
+.peek { position: fixed; left: 0; top: 0; z-index: 45; width: clamp(200px, 17vw, 280px); pointer-events: none; opacity: 0; background: var(--panel); padding: 8px; transform: translate3d(-999px, -999px, 0); transition: opacity .15s; }
+.peek.on { opacity: 1; }
+.peek img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; filter: grayscale(1) contrast(1.1); }
+.peek .type { color: var(--panel-fg); margin-top: 7px; font-size: 11px; }
+@media (hover: none) { .peek { display: none; } }
+
+/* figures: a strip on the same four columns */
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 18px; row-gap: 22px; margin-bottom: clamp(30px, 4vw, 56px); align-items: start; }
+.strip .w2 { grid-column: span 2; }
+.strip .w3 { grid-column: span 3; }
+.strip .w2 img { aspect-ratio: 16 / 10; }
+.fig { margin: 0; min-width: 0; }
+.fig img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; border: 1px solid var(--ink); background: var(--paper-2); filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; transition: filter .35s; }
+.fig:hover img { filter: none; mix-blend-mode: normal; }
+.fig.contain img { object-fit: contain; padding: 10px 0; }
+.fig figcaption { margin-top: 8px; }
+.stand-in { aspect-ratio: 4 / 3; border: 1px dashed var(--ink); background: var(--paper-2); display: flex; flex-direction: column; justify-content: center; padding: 16px; position: relative;
+  background-image: linear-gradient(to top right, transparent calc(50% - .5px), rgba(22,21,20,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)), linear-gradient(to bottom right, transparent calc(50% - .5px), rgba(22,21,20,.18) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)); }
+.stand-in .type { position: absolute; top: 10px; right: 12px; background: var(--paper); padding: 2px 6px; }
+.stand-in p { margin: 0; max-width: 30ch; font-size: 15px; font-weight: 500; line-height: 1.3; background: var(--paper-2); }
+
+.sheet-foot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 14px; padding: 0 10px; }
+
+/* numbers */
+.row.num { align-items: center; padding-block: 14px 16px; }
+.row.num .n { font-size: clamp(44px, 5.4vw, 84px); font-weight: 500; letter-spacing: -0.05em; line-height: .95; font-variant-numeric: tabular-nums; }
+.row.num dd { margin: 0; }
+.row.num dd.d { max-width: 34ch; font-size: var(--t-lead); font-weight: 500; letter-spacing: -0.01em; line-height: 1.22; }
+
+/* how I lead: the spoke diagram */
+.spider-fig { margin: clamp(36px, 5vw, 70px) auto 0; max-width: 760px; }
+.spider { position: relative; border: 1px dashed var(--ink); background: var(--paper-2); }
+.rails-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; color: var(--ink); pointer-events: none; }
+.rails-svg .spoke { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; }
+.rail-box { position: absolute; top: 0; left: 0; z-index: 1; font-family: var(--font-sans); font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); display: flex; align-items: baseline; justify-content: center; text-align: center; border: 1.5px solid var(--ink);
+  background-color: var(--paper); background-image: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) .75px, transparent 1px); background-size: 3px 3px; will-change: transform;
+  font-size: clamp(15px, 1.25vw, 18px); padding: 8px 11px; white-space: normal; width: max-content; max-width: 8.2em; }
+.spider .spider-hub { max-width: none; font-size: clamp(20px, 1.9vw, 28px); padding: 10px 16px; border-width: 2px; }
+.spider-node { opacity: 0; transition: opacity .35s; }
+.spider-node.on { opacity: 1; }
+.spider-fig figcaption { margin-top: 8px; }
+@media (max-width: 640px) { .rail-box { font-size: 13px; padding: 6px 8px; } .spider .spider-hub { font-size: 18px; } }
+
+/* career ledger */
+.tablewrap { overflow-x: auto; }
+table.stats { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.stats caption { text-align: left; padding: 0 10px 12px; }
+.stats th { text-align: left; padding: 8px 10px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--ink); }
+.stats th, .stats caption { font-family: var(--font-type); font-size: 13px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; color: var(--gray); }
+.stats td { padding: 12px 10px 13px; border-bottom: 1px solid var(--rule); vertical-align: middle; font-variant-numeric: tabular-nums; }
+.stats tbody tr { transition: background-color .15s; }
+.stats tbody tr:hover { background: var(--paper-2); }
+.stats td:first-child { font-weight: 500; }
+.stats td:nth-child(2), .stats td:nth-child(3) { font-family: var(--font-type); font-size: 13px; text-transform: uppercase; color: var(--gray); }
+.stats .track { position: relative; height: 12px; border-left: 1px solid var(--ink); border-right: 1px solid var(--ink); background-image: repeating-linear-gradient(to right, rgba(22,21,20,.18) 0 1px, transparent 1px 6.25%); }
+.stats .bar { position: absolute; top: 2px; bottom: 2px; background: var(--ink); }
+.stats .bar.s { background: repeating-linear-gradient(135deg, var(--ink) 0 1.5px, transparent 1.5px 5px); border: 1.5px solid var(--ink); }
+.stats tbody tr:last-child .bar { background: var(--stamp); }
+.stats tfoot td { font-weight: 500; border-bottom: 2px solid var(--ink); border-top: 2px solid var(--ink); }
+.axis { display: flex; justify-content: space-between; }
+.career-intro { text-align: center; margin: clamp(46px, 6vw, 96px) auto clamp(36px, 4vw, 60px); max-width: 26ch; font-size: var(--t-head); font-weight: 500; letter-spacing: -0.035em; line-height: .95; font-variation-settings: "wdth" 88; text-wrap: balance; }
+.career-cap { margin: 10px 10px 0; }
+
+/* contact */
+.close { text-align: center; }
+.close h2 { margin: clamp(56px, 8vw, 130px) 0 0; font-size: var(--t-hello); font-weight: 500; letter-spacing: -0.045em; line-height: .85; font-variation-settings: "wdth" 86; white-space: nowrap; cursor: pointer; }
+.mk-ink { position: relative; display: inline-block; isolation: isolate; }
+.pinkblob { position: absolute; left: -0.05em; bottom: -0.03em; width: calc(100% + .1em); height: .34em; z-index: -1; overflow: visible; pointer-events: none; }
+.pinkblob g { fill: var(--stamp); }
+.contact-line { margin: 24px 0 0; }
+
+/* footer: four readings along the bottom edge */
+.foot { margin-top: clamp(80px, 10vw, 160px); padding-top: 12px; padding-bottom: 22px; border-top: 1px solid var(--rule); align-items: end; }
+.foot p { margin: 0; }
+.foot .live { font-variant-numeric: tabular-nums; }
+
+/* ---------- narrow screens: two columns, like a phone ledger ---------- */
+@media (max-width: 900px) {
+  .bar-r { display: none; }
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .jump { width: clamp(150px, 34vw, 260px); }
+}
+@media (max-width: 720px) {
+  :root { --t-display: 20vw; --t-hello: 17vw; --bar-h: 92px; }
+  .topbar { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44px 40px; height: auto; row-gap: 0; padding-bottom: 8px; }
+  .bar-l { justify-content: space-between; align-items: center; }
+  .bar-c .jump { flex: 1; width: auto; }
+  .drawer .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .specimen { row-gap: 26px; }
+  .specimen .m { border-right: 0; gap: 10px; }
+  .specimen { grid-template-rows: none; row-gap: 0; }
+  .specimen .m { padding-bottom: 18px; }
+  .specimen .m:nth-child(3) { grid-column: 1 / 3; border-top: 1px solid var(--rule); padding-top: 10px; }
+  .specimen .pitch { grid-column: 1 / 3; grid-row: auto; order: 1; margin-top: 18px; font-size: 27px; }
+  .specimen .lab-fig { order: 2; }
+  .specimen .lab-fig { grid-column: 1 / 3; grid-row: auto; width: 74%; margin: 40px 0 0 auto; }
+  .sec-head .t { grid-column: 1 / 3; order: 3; margin-top: 6px; }
+  .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); padding-inline: 4px; row-gap: 4px; }
+  .row > * { grid-column: 2; }
+  .row > :first-child { grid-column: 1; grid-row: 1 / span 4; }
+  .row .span2, .row .span3 { grid-column: 2; }
+  .row .end { text-align: left; }
+  .row.lv { grid-template-columns: minmax(0, 1fr); }
+  .row.lv > * { grid-column: 1 !important; grid-row: auto !important; }
+  .row.num { grid-template-columns: minmax(0, 1fr); }
+  .row.num > * { grid-column: 1 !important; grid-row: auto !important; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .strip .w2, .strip .w3 { grid-column: 1 / 3; }
+  .sec-title, .sec-p, .career-intro { text-align: left; margin-left: 0; }
+  .stats th:nth-child(3), .stats td:nth-child(3) { display: none; }
+  .stats th:nth-child(1), .stats td:nth-child(1) { width: 36%; }
+  .stats th:nth-child(4) { width: 36%; }
+  .stats td { padding-inline: 4px; }
+  .stats td:nth-child(2) { font-size: 12px; }
+  .axis span:nth-child(2), .axis span:nth-child(3), .axis span:nth-child(4) { display: none; }
+  .stats th { padding-inline: 4px; }
+  .strip .stand-in { padding: 44px 12px 14px; justify-content: flex-start; }
+  .strip .stand-in p { font-size: 14px; }
+  .foot { row-gap: 16px; }
+}
+@media (max-width: 380px) { .bar-l a:not(.brand) { font-size: 14px; } .bar-l { gap: 12px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="bleed" x="-5%" y="-10%" width="110%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="0.7" result="b"/>
+    <feComponentTransfer in="b"><feFuncA type="linear" slope="1.7" intercept="-0.15"/></feComponentTransfer>
+  </filter>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="wavebleed" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G" result="wv"/><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="noise"/><feDisplacementMap in="wv" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.7" result="b"/><feComponentTransfer in="b"><feFuncA type="linear" slope="1.7" intercept="-0.15"/></feComponentTransfer></filter><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.55" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.9" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.75" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.8" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.9" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.64" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er4" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter><filter id="er5" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in"/></filter></svg>
+
+<header class="top" id="top">
+  <div class="drawer" id="drawer">
+    <div>
+      <div class="wrap cols type">
+        <div>
+          <p>Earl Carlson<br>Product design leader<br>Ann Arbor, MI · Remote</p>
+          <p class="gray">Portfolio<br>Est. 2010</p>
+        </div>
+        <p class="co-links">Most recently<br>Senior product design manager<br><a class="ul" href="#docker">Docker</a> · 2024–2026</p>
+        <p class="co-links">Previously<br><a class="ul" href="#facebook">Facebook</a> · <a class="ul" href="#digitalocean">DigitalOcean</a> · <a class="ul" href="#nokia-rebel">Nokia</a><br>Wikia · Neighborland</p>
+        <nav aria-label="Sections"><a class="ul" href="#about">About</a><a class="ul" href="#work">Work</a><a class="ul" href="#career">Career</a><a class="ul" href="#hello">Contact</a><a class="ul" href="../resume.html">Resume</a></nav>
+      </div>
+    </div>
+  </div>
+  <div class="wrap topbar">
+    <div class="bar-l"><a class="brand" href="#top">Earl Carlson</a><span style="display:flex;gap:inherit"><a href="#work">Work</a><a href="../resume.html">Resume</a></span></div>
+    <div class="bar-c">
+      <button class="knob" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Show details">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 4h14M1 8h14M1 12h14"/><circle cx="5" cy="4" r="1.6" fill="currentColor"/><circle cx="11" cy="8" r="1.6" fill="currentColor"/><circle cx="7" cy="12" r="1.6" fill="currentColor"/></svg>
+      </button>
+      <label class="jump"><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Jump to a sheet</span>
+        <select id="jump">
+          <option value="top">Earl Carlson</option>
+          <option value="work">Selected work, 2010–2026</option>
+          <option value="about">Sheet 01 · By the numbers</option>
+          <option value="docker">Sheet 02 · Docker</option>
+          <option value="w-agents">Sheet 03 · Agents and governance</option>
+          <option value="digitalocean">Sheet 04 · DigitalOcean</option>
+          <option value="facebook">Sheet 05 · Facebook</option>
+          <option value="nokia-rebel">Sheet 06 · Nokia REBEL</option>
+          <option value="how">Sheet 07 · How I lead</option>
+          <option value="career">Sheet 08 · My work history</option>
+          <option value="hello">Sheet 09 · Contact</option>
+        </select>
+      </label>
+    </div>
+    <div class="bar-r type"><a href="mailto:hi@earlc.com">hi@earlc.com</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="title" aria-label="Earl Carlson, product design leader">
+    <p class="type gray kicker">Product design leader · Ann Arbor, MI · Remote</p>
+    <h1 class="lab-name" aria-label="Earl Carlson" data-smudge>Earl Ca<i class="er er1">r</i><i class="er er2">l</i><i class="er er3">s</i><i class="er er4">o</i><i class="er er5">n</i></h1>
+  </section>
+
+  <div class="cols specimen">
+    <div class="m"><span class="type gray">Seeking</span><b>Director · Senior Design Manager</b></div>
+    <div class="m"><span class="type gray">Sample</span><b>16 years · 12-person org at peak</b></div>
+    <div class="m"><span class="type gray">Most recent</span><b>Docker · 2024–26</b></div>
+    <figure class="lab-fig">
+      <svg class="blob" data-ink viewBox="0 0 400 300" aria-hidden="true">
+          <defs><filter id="goo" color-interpolation-filters="sRGB" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="16"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 34 -14"/></filter></defs>
+          <g filter="url(#goo)" fill="#161514"><circle cx="110" cy="190" r="62"/><circle cx="196" cy="128" r="40"/><circle cx="268" cy="186" r="66"/><circle cx="330" cy="96" r="30"/><circle cx="60" cy="150" r="20"/><circle cx="70" cy="235" r="22"/><circle cx="150" cy="240" r="24"/><circle cx="160" cy="100" r="16"/><circle cx="230" cy="90" r="18"/><circle cx="225" cy="232" r="20"/><circle cx="300" cy="250" r="22"/><circle cx="345" cy="170" r="24"/><circle cx="365" cy="80" r="14"/><circle cx="40" cy="195" r="16"/><circle cx="120" cy="128" r="18"/><circle cx="290" cy="128" r="20"/></g>
+        </svg>
+      <img alt="Earl Carlson in a cap and white t-shirt, in black and white" src="../assets/portrait-light.jpg">
+      <figcaption class="type">Fig. 1 — Subject, Ann Arbor</figcaption>
+    </figure>
+    <p class="pitch">Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+  </div>
+
+  <section class="sec" id="work" aria-label="Selected work">
+    <div class="cols sec-head type"><span>→ Selected work, 2010–2026</span><span class="t gray">Contents</span><span class="gray">Sheets 01–09</span></div>
+    <div class="rows" style="margin-top:22px">
+      <a class="row" href="#about"><span class="k">By the numbers</span><span class="h span2">$13.6M · 75K+ · 8 → 16 · 25</span><span class="end type">Sheet 01 <span class="go">↘</span></span></a>
+      <a class="row" href="#docker" data-peek="../assets/hub-after.jpg" data-cap="Fig. 2 — Docker Hub, redesign"><span class="k">Docker</span><span class="h span2">Leading a senior design org through Docker’s turn to AI.</span><span class="end type">2024–2026 · Sheet 02 <span class="go">↘</span></span></a>
+      <a class="row" href="#w-agents" data-peek="../assets/v1.jpg" data-cap="Fig. 5 — Agents vs. Docker Hub"><span class="k">Docker · Agents and governance</span><span class="h span2">Designing for a new kind of user: agents.</span><span class="end type">Sheet 03 <span class="go">↘</span></span></a>
+      <a class="row" href="#digitalocean"><span class="k">DigitalOcean</span><span class="h span2">Growing the product and the design org at the same time.</span><span class="end type">2015–17, 2019–22 · Sheet 04 <span class="go">↘</span></span></a>
+      <a class="row" href="#facebook" data-peek="../assets/fb-phone.jpg" data-cap="Fig. 11 — Publisher logos in the feed"><span class="k">Facebook</span><span class="h span2">Making credibility visible on a feed of a billion people.</span><span class="end type">2017–2018 · Sheet 05 <span class="go">↘</span></span></a>
+      <a class="row" href="#nokia-rebel" data-peek="../assets/nokia.jpg" data-cap="Fig. 13 — Session map and profile, web"><span class="k">Nokia REBEL</span><span class="h span2">The brief said maps. The problem was sharing.</span><span class="end type">2014–2015 · Sheet 06 <span class="go">↘</span></span></a>
+      <a class="row" href="#how"><span class="k">How I lead</span><span class="h span2">I put the people closest to the work in charge.</span><span class="end type">Sheet 07 <span class="go">↘</span></span></a>
+      <a class="row" href="#career"><span class="k">My work history</span><span class="h span2">From connected hardware and consumer products to global platforms and emerging technology.</span><span class="end type">Sheet 08 <span class="go">↘</span></span></a>
+      <a class="row" href="#hello"><span class="k">Contact</span><span class="h span2">hi@earlc.com</span><span class="end type">Sheet 09 <span class="go">↘</span></span></a>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-label="By the numbers">
+    <div class="cols sec-head type"><span>Sheet 01</span><span class="t">By the numbers</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <dl class="rows" style="margin-top:22px">
+      <div class="row num"><dt class="type gray">Docker</dt><dd class="n">$13.6M</dd><dd class="d span2">net-new ARR across the revenue and retention work I led design on</dd></div>
+      <div class="row num"><dt class="type gray">Docker</dt><dd class="n">75K+</dd><dd class="d span2">subscriptions moved to new plans, every change shown before it was charged</dd></div>
+      <div class="row num"><dt class="type gray">DigitalOcean</dt><dd class="n">8 → 16</dd><dd class="d span2">designers, with a new layer of design leads I built</dd></div>
+      <div class="row num"><dt class="type gray">Facebook</dt><dd class="n">25</dd><dd class="d span2">fact-checking partners across 14 countries</dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="docker" aria-label="Docker: the org and Docker Hub">
+    <div class="cols sec-head type"><span>Sheet 02</span><span class="t">Docker · 2024–2026 · Senior Product Design Manager</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="sec-title">Leading a senior design org through Docker’s turn to AI.</h2>
+    <p class="sec-p">For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, accounts and billing, AI governance and the design system.</p>
+    <div class="strip">
+      <figure class="fig w2"><img alt="Redesigned Docker Hub: a search for Nginx showing matching filters, trusted results and an option to ask Docker’s AI assistant" src="../assets/hub-after.jpg"><figcaption class="type">Fig. 2 — Docker Hub, redesign</figcaption></figure>
+      <figure class="fig"><img alt="Docker Hub before the redesign: a blue welcome banner, setup cards and a grid of official images" src="../assets/hub-before.jpg"><figcaption class="type">Fig. 3 — Hub, before</figcaption></figure>
+      <figure class="fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the plan-change screen that shows what changes before it’s billed.</p></div><figcaption class="type">Fig. 4 — Subscription migration</figcaption></figure>
+    </div>
+    <div class="rows">
+      <div class="row lv"><span class="type gray">Docker Hub</span><span class="span3">The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</span></div>
+      <div class="row lv"><span class="type gray">Billing</span><span class="span3">75K+ subscriptions migrated, $3.5M in enterprise churn risk mitigated, $300K+ preserved through churn experiments.</span></div>
+      <div class="row lv"><span class="type gray">System</span><span class="span3">Brought design-system engineering into the design org: 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across five product areas.</span></div>
+      <div class="row lv"><span class="type gray">The team</span><span class="span3">Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</span></div>
+    </div>
+    <div class="sheet-foot"><span></span><a class="type ul" href="../index.html#docker">Full Docker case study →</a></div>
+  </section>
+
+  <section class="sec" id="w-agents" aria-label="Docker: agents and governance">
+    <div class="cols sec-head type"><span>Sheet 03</span><span class="t">Docker · Agents and governance</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="sec-title">Designing for a new kind of user: agents.</h2>
+    <p class="sec-p">My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+    <div class="strip">
+      <figure class="fig w2"><img alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" src="../assets/v1.jpg"><figcaption class="type">Fig. 5 — Agents vs. Docker Hub</figcaption></figure>
+      <figure class="fig"><img alt="Prototype screen with an approval request" src="../assets/v3.jpg"><figcaption class="type">Fig. 6 — Escalation at the spend limit</figcaption></figure>
+      <figure class="fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: agent spend limits and permissions in team settings.</p></div><figcaption class="type">Fig. 7 — Governing what an agent can do</figcaption></figure>
+    </div>
+    <div class="rows">
+      <div class="row lv"><span class="type gray">Tested</span><span class="span3">Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</span></div>
+      <div class="row lv"><span class="type gray">Result</span><span class="span3">In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</span></div>
+      <div class="row lv"><span class="type gray">Shipped into</span><span class="span3">The delegation, approval and control patterns behind Docker’s first generation of agentic products.</span></div>
+    </div>
+    <div class="sheet-foot"><span class="type gray">R&amp;D prototype, not a shipped flow.</span></div>
+  </section>
+
+  <section class="sec" id="digitalocean" aria-label="DigitalOcean">
+    <div class="cols sec-head type"><span>Sheet 04</span><span class="t">DigitalOcean · 2015–17, 2019–22 · Design Manager, then Senior Product Design Manager</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="sec-title">Growing the product and the design org at the same time.</h2>
+    <p class="sec-p">I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
+    <div class="strip">
+      <figure class="fig w2"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: team and roles settings, before and after.</p></div><figcaption class="type">Fig. 8 — One account becomes a company</figcaption></figure>
+      <figure class="fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</p></div><figcaption class="type">Fig. 9 — The design org, 2019 → 2022</figcaption></figure>
+      <figure class="fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: an acquired product before and after joining DigitalOcean.</p></div><figcaption class="type">Fig. 10 — Bringing an acquisition in</figcaption></figure>
+    </div>
+    <div class="rows">
+      <div class="row lv"><span class="type gray">The org</span><span class="span3">Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</span></div>
+      <div class="row lv"><span class="type gray">Acquisitions</span><span class="span3">A framework for bringing acquired products into one experience and brand, used across three of them.</span></div>
+      <div class="row lv"><span class="type gray">System</span><span class="span3">A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</span></div>
+      <div class="row lv"><span class="type gray">Earlier</span><span class="span3">Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</span></div>
+    </div>
+    <div class="sheet-foot"><span></span><a class="type ul" href="../index.html#digitalocean">Full DigitalOcean case study →</a></div>
+  </section>
+
+  <section class="sec" id="facebook" aria-label="Facebook">
+    <div class="cols sec-head type"><span>Sheet 05</span><span class="t">Facebook · 2017–2018 · Lead Product Designer, News credibility</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="sec-title">Making credibility visible on a feed of a billion people.</h2>
+    <p class="sec-p">I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+    <div class="strip">
+      <figure class="fig w2"><img alt="Grid of nine research participants photographed during sessions in India" src="../assets/fb-research.jpg"><figcaption class="type">Research participants in India</figcaption></figure>
+      <figure class="fig contain"><img alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview" src="../assets/fb-phone.jpg"><figcaption class="type">Fig. 11 — Publisher logos in the feed</figcaption></figure>
+      <figure class="fig"><div class="stand-in"><span class="type">Stand-in</span><p>Needed: the About This Publisher panel, as shipped.</p></div><figcaption class="type">Fig. 12 — About This Publisher</figcaption></figure>
+    </div>
+    <div class="rows">
+      <div class="row lv"><span class="type gray">Partners</span><span class="span3">25 fact-checking partners across 14 countries.</span></div>
+      <div class="row lv"><span class="type gray">Result</span><span class="span3">Views dropped about 80% once an article was rated false. A team result.</span></div>
+      <div class="row lv"><span class="type gray">Shipped</span><span class="span3">Publisher logos, About This Publisher, Trust Project indicators.</span></div>
+    </div>
+    <div class="sheet-foot"><span></span><a class="type ul" href="../index.html#facebook">Full Facebook case study →</a></div>
+  </section>
+
+  <section class="sec" id="nokia-rebel" aria-label="Earlier work">
+    <div class="cols sec-head type"><span>Sheet 06</span><span class="t">Earlier · Nokia REBEL · 2014–2015 · Sole product designer</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="sec-title small">The brief said maps. The problem was sharing.</h2>
+    <p class="sec-p">On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel. It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+    <div class="strip">
+      <figure class="fig w2" style="grid-column:2 / span 2"><img alt="REBEL web design: a terrain map with session pins above a profile and a feed of shared clips" src="../assets/nokia.jpg"><figcaption class="type">Fig. 13 — Session map and profile, web</figcaption></figure>
+    </div>
+    <div class="sheet-foot" style="border-top:1px solid var(--rule);padding-top:12px"><span></span><a class="type ul" href="../index.html#nokia-rebel">Full Nokia case study →</a></div>
+  </section>
+
+  <section class="sec" id="how" aria-label="How I lead">
+    <div class="cols sec-head type"><span>Sheet 07</span><span class="t">How I lead</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="sec-title">I put the people closest to the work in charge.</h2>
+    <p class="sec-p">With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+    <div class="rows">
+      <div class="row lv"><span class="type gray">Set</span><span class="span3">Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</span></div>
+      <div class="row lv"><span class="type gray">Clarified</span><span class="span3">Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</span></div>
+      <div class="row lv"><span class="type gray">Grew</span><span class="span3">Leaders, not just headcount: a layer of design leads at DigitalOcean, broader product scope for Staff designers at Docker.</span></div>
+      <div class="row lv"><span class="type gray">Kept</span><span class="span3">A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</span></div>
+    </div>
+    <figure class="spider-fig">
+      <div class="spider" data-spider aria-label="Docker, with the product areas the org covered around it">
+        <svg class="rails-svg" aria-hidden="true"></svg>
+        <span class="rail-box spider-hub">Docker</span>
+        <span class="rail-box spider-node">AI Governance</span>
+        <span class="rail-box spider-node">Accounts and Billing</span>
+        <span class="rail-box spider-node">Docker Hub</span>
+        <span class="rail-box spider-node">Docker Desktop</span>
+        <span class="rail-box spider-node">Agentic Platform</span>
+        <span class="rail-box spider-node">Build Cloud</span>
+        <span class="rail-box spider-node">Sandboxes</span>
+      </div>
+      <figcaption class="type">Fig. 14 — The product areas the Docker org covered, one Staff owner each</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="career" aria-label="Where I've worked">
+    <div class="cols sec-head type"><span>Sheet 08</span><span class="t">My work history</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <p class="career-intro">From connected hardware and consumer products to global platforms and emerging technology.</p>
+    <div class="tablewrap">
+      <table class="stats">
+        <caption>Summary Career Statistics</caption>
+        <thead><tr><th scope="col">Company</th><th scope="col">Years</th><th scope="col">Duration</th><th scope="col"><div class="axis"><span>2010</span><span>2014</span><span>2018</span><span>2022</span><span>2026</span></div></th></tr></thead>
+        <tbody id="stats-body"></tbody>
+        <tfoot><tr><td>Total</td><td class="type">2010–2026</td><td class="type" id="stats-total"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <p class="type gray career-cap">Fig. 15 — Work history, 2010–2026</p>
+  </section>
+
+  <section class="sec close" id="hello" aria-label="Contact">
+    <div class="cols sec-head type" style="text-align:left"><span>Sheet 09</span><span class="t">Contact</span><a class="ul gray" href="#work">↑ Contents</a></div>
+    <h2 class="bleed" aria-label="Say hello" data-smudge>(SAY <span class="mk-ink"><svg class="pinkblob" data-ink data-push="6" data-reach="60" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="goo-pink" color-interpolation-filters="sRGB" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 30 -12"/></filter></defs><g filter="url(#goo-pink)" fill="#f0507a"><circle cx="12" cy="31" r="16"/><circle cx="34" cy="33" r="18"/><circle cx="56" cy="32" r="20"/><circle cx="78" cy="31" r="17"/><circle cx="100" cy="33" r="19"/><circle cx="122" cy="32" r="16"/><circle cx="144" cy="31" r="18"/><circle cx="166" cy="33" r="20"/><circle cx="188" cy="32" r="17"/><circle cx="210" cy="31" r="19"/><circle cx="232" cy="33" r="16"/><circle cx="254" cy="32" r="18"/><circle cx="276" cy="31" r="20"/><circle cx="298" cy="33" r="17"/><circle cx="320" cy="32" r="19"/><circle cx="342" cy="31" r="16"/><circle cx="364" cy="33" r="18"/><circle cx="386" cy="32" r="20"/><circle cx="408" cy="31" r="17"/><circle cx="430" cy="33" r="19"/><circle cx="452" cy="32" r="16"/><circle cx="474" cy="31" r="18"/><circle cx="496" cy="33" r="20"/><circle cx="518" cy="32" r="17"/><circle cx="540" cy="31" r="19"/><circle cx="562" cy="33" r="16"/><circle cx="584" cy="32" r="18"/></g></svg>HELLO</span>)</h2>
+    <p class="type contact-line"><a class="ul" href="mailto:hi@earlc.com">hi@earlc.com</a> · <a class="ul" href="../resume.html">Resume</a></p>
+  </section>
+
+  <footer class="cols foot type">
+    <p>© Earl Carlson · 2026</p>
+    <p class="live gray" id="vp">—</p>
+    <p class="live gray" id="clock">Ann Arbor —</p>
+    <p><a class="ul" href="#top">Back to top ↑</a></p>
+  </footer>
+</main>
+
+<div class="peek" aria-hidden="true"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="><p class="type"></p></div>
+
+<script>
+(function () {
+  var noMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* career ledger */
+  var jobs = [
+    ["Neighborland", "2010–13", [[2010, 2013]]],
+    ["Wikia", "2013–14", [[2013, 2014]]],
+    ["Nokia", "2014–15", [[2014, 2015]]],
+    ["DigitalOcean", "2015–17 · 2019–22", [[2015, 2017], [2019, 2022]]],
+    ["Facebook", "2017–18", [[2017, 2018]]],
+    ["Creative sabbatical", "2023–24", [[2023, 2024]], "s"],
+    ["Docker", "2024–26", [[2024, 2026]]]
+  ];
+  var A = 2010, B = 2026, body = document.getElementById("stats-body");
+  jobs.forEach(function (j) {
+    var yrs = j[2].reduce(function (s, p) { return s + (p[1] - p[0]); }, 0);
+    var tr = document.createElement("tr");
+    var td = function (t, c) { var e = document.createElement("td"); if (c) e.className = c; e.textContent = t; tr.appendChild(e); return e; };
+    td(j[0]); td(j[1]); td(yrs + (yrs === 1 ? " yr" : " yrs"));
+    var cell = td(""), track = document.createElement("div"); track.className = "track";
+    j[2].forEach(function (p) {
+      var b = document.createElement("div"); b.className = "bar" + (j[3] ? " " + j[3] : "");
+      b.style.left = ((p[0] - A) / (B - A) * 100) + "%"; b.style.width = ((p[1] - p[0]) / (B - A) * 100) + "%";
+      track.appendChild(b);
+    });
+    cell.appendChild(track); body.appendChild(tr);
+  });
+  document.getElementById("stats-total").textContent = (B - A) + " yrs";
+
+  /* drawer */
+  var knob = document.querySelector(".knob"), drawer = document.getElementById("drawer");
+  function setDrawer(open) { drawer.classList.toggle("open", open); knob.setAttribute("aria-expanded", String(open)); knob.setAttribute("aria-label", open ? "Hide details" : "Show details"); drawer.inert = !open; }
+  setDrawer(false);
+  knob.addEventListener("click", function () { setDrawer(!drawer.classList.contains("open")); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drawer.classList.contains("open")) { setDrawer(false); knob.focus(); } });
+  drawer.addEventListener("click", function (e) { if (e.target.closest("a[href^='#']")) setDrawer(false); });
+
+  /* sheet selector: jumps, and follows the sheet you're reading */
+  var sel = document.getElementById("jump"), top = document.querySelector(".top");
+  sel.addEventListener("change", function () {
+    var t = document.getElementById(sel.value);
+    if (sel.value === "top") window.scrollTo({ top: 0, behavior: noMotion ? "auto" : "smooth" });
+    else if (t) t.scrollIntoView({ behavior: noMotion ? "auto" : "smooth" });
+  });
+  var ids = Array.prototype.map.call(sel.options, function (o) { return o.value; }).filter(function (v) { return v !== "top"; });
+  function track() {
+    var y = (top.offsetHeight || 52) + 40, cur = "top";
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= y) cur = id; });
+    if (document.activeElement !== sel && sel.value !== cur) sel.value = cur;
+    top.classList.toggle("scrolled", window.scrollY > 4);
+  }
+  window.addEventListener("scroll", track, { passive: true }); track();
+
+  /* hover print on the contents list */
+  var peek = document.querySelector(".peek"), pimg = peek.querySelector("img"), pcap = peek.querySelector(".type");
+  var px = 0, py = 0, tx = 0, ty = 0, on = false, raf = 0;
+  function loop() {
+    px += (tx - px) * (noMotion ? 1 : .22); py += (ty - py) * (noMotion ? 1 : .22);
+    var w = peek.offsetWidth, h = peek.offsetHeight, x = Math.min(px + 18, window.innerWidth - w - 12), y = Math.min(py + 18, window.innerHeight - h - 12);
+    peek.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + (on ? -1.5 : 0) + "deg)";
+    if (on || Math.abs(tx - px) + Math.abs(ty - py) > .5) raf = requestAnimationFrame(loop); else raf = 0;
+  }
+  document.querySelectorAll("[data-peek]").forEach(function (row) {
+    row.addEventListener("pointerenter", function (e) {
+      if (e.pointerType !== "mouse") return;
+      pimg.src = row.getAttribute("data-peek"); pcap.textContent = row.getAttribute("data-cap") || "";
+      if (!on) { px = tx = e.clientX; py = ty = e.clientY; }
+      on = true; peek.classList.add("on"); if (!raf) raf = requestAnimationFrame(loop);
+    });
+    row.addEventListener("pointermove", function (e) { tx = e.clientX; ty = e.clientY; });
+    row.addEventListener("pointerleave", function () { on = false; peek.classList.remove("on"); });
+  });
+  document.querySelectorAll("[data-peek]").forEach(function (r) { var i = new Image(); i.src = r.getAttribute("data-peek"); });
+
+  /* footer readings: viewport and the time in Ann Arbor */
+  var vp = document.getElementById("vp"), clock = document.getElementById("clock");
+  function size() { vp.textContent = window.innerWidth + "×" + window.innerHeight; }
+  window.addEventListener("resize", size); size();
+  var fmt;
+  try { fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Detroit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); } catch (e) { fmt = null; }
+  function tick() { clock.textContent = "Ann Arbor " + (fmt ? fmt.format(new Date()) : new Date().toLocaleTimeString()); }
+  tick(); setInterval(tick, 1000);
+
+  /* ink shapes (svg[data-ink]): the pointer pushes the ink away, it springs back when the pointer leaves */
+  document.querySelectorAll("svg[data-ink]").forEach(function (svg) {
+    var vb = svg.viewBox.baseVal, padX = vb.width * 0.2, padY = vb.height * 0.4;
+    var PUSH = +(svg.getAttribute("data-push") || 7.5), REACH = +(svg.getAttribute("data-reach") || 78), K = 0.055, DAMP = 0.84;
+    var dots = Array.prototype.map.call(svg.querySelectorAll("circle"), function (el) {
+      var x = +el.getAttribute("cx"), y = +el.getAttribute("cy"), r = +el.getAttribute("r");
+      return { el: el, rx: x, ry: y, r: r, x: x, y: y, vx: 0, vy: 0, m: Math.max(0.5, r / 30), s: 1, vs: 0 };
+    });
+    var p = null, running = false, pt = svg.createSVGPoint();
+    function toSvg(e) { pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : null; }
+    function step() {
+      var moving = false;
+      dots.forEach(function (d) {
+        var fx = (d.rx - d.x) * K, fy = (d.ry - d.y) * K, squash = 0;
+        if (p) {
+          var dx = d.x - p.x, dy = d.y - p.y, dist = Math.sqrt(dx * dx + dy * dy) || 0.001, R = d.r + REACH;
+          if (dist < R) { var f = Math.pow(1 - dist / R, 2) * PUSH / d.m; fx += dx / dist * f; fy += dy / dist * f; squash = Math.min(0.25, f * 0.04); }
+        }
+        d.vx = (d.vx + fx) * DAMP; d.vy = (d.vy + fy) * DAMP; d.x += d.vx; d.y += d.vy;
+        d.vs = (d.vs + ((1 - squash) - d.s) * 0.12) * 0.8; d.s += d.vs;
+        d.el.setAttribute("cx", d.x.toFixed(2)); d.el.setAttribute("cy", d.y.toFixed(2)); d.el.setAttribute("r", (d.r * d.s).toFixed(2));
+        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.02 || Math.abs(d.x - d.rx) + Math.abs(d.y - d.ry) > 0.05 || Math.abs(d.vs) > 0.001) moving = true;
+      });
+      if (moving || p) requestAnimationFrame(step); else running = false;
+    }
+    function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+    window.addEventListener("pointermove", function (e) {
+      var q = toSvg(e);
+      var inside = q && q.x > vb.x - padX && q.x < vb.x + vb.width + padX && q.y > vb.y - padY && q.y < vb.y + vb.height + padY;
+      if (inside) { p = q; kick(); } else if (p) { p = null; kick(); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { p = null; kick(); });
+  });
+
+  /* big type ([data-smudge]): letters near the pointer blur and drift a little, then settle back */
+  document.querySelectorAll("[data-smudge]").forEach(function (root) {
+    if (!root.getAttribute("aria-label")) root.setAttribute("aria-label", root.textContent.replace(/\s+/g, " ").trim());
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) {
+      var par = n.parentElement;
+      if (!par || par.closest("svg") || par.classList.contains("er")) return;
+      var frag = document.createDocumentFragment();
+      Array.from(n.textContent).forEach(function (ch) {
+        if (!ch.trim()) { frag.appendChild(document.createTextNode(ch)); return; }
+        var i = document.createElement("i"); i.className = "lt"; i.setAttribute("aria-hidden", "true"); i.textContent = ch; frag.appendChild(i);
+      });
+      n.replaceWith(frag);
+    });
+    root.querySelectorAll(".er").forEach(function (e) { e.setAttribute("aria-hidden", "true"); });
+    var letters = Array.prototype.map.call(root.querySelectorAll(".lt, .er"), function (el) {
+      var f = getComputedStyle(el).filter; return { el: el, base: f && f !== "none" ? f + " " : "", t: 0, vt: 0 };
+    });
+    var p = null, running = false;
+    function step() {
+      var fs = parseFloat(getComputedStyle(root).fontSize), R = fs * 1.1, MAXB = fs * 0.028, PUSHPX = fs * 0.018, moving = false;
+      letters.forEach(function (L) {
+        var target = 0, dx = 0, dy = 0, dist = 1;
+        if (p) {
+          var r = L.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          dx = cx - p.x; dy = cy - p.y; dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          target = Math.max(0, 1 - dist / R); target = target * target;
+        }
+        L.vt = (L.vt + (target - L.t) * 0.16) * 0.72; L.t += L.vt;
+        var t = Math.max(0, L.t);
+        L.el.style.filter = L.base + "blur(" + (MAXB * t).toFixed(2) + "px)";
+        L.el.style.transform = "translate(" + (dx / dist * PUSHPX * t).toFixed(2) + "px," + (dy / dist * PUSHPX * t).toFixed(2) + "px)";
+        if (Math.abs(L.vt) > 0.001 || L.t > 0.002) moving = true;
+      });
+      if (moving || p) requestAnimationFrame(step);
+      else { running = false; letters.forEach(function (L) { L.el.style.filter = ""; L.el.style.transform = ""; }); }
+    }
+    function kick() { if (!running) { running = true; requestAnimationFrame(step); } }
+    window.addEventListener("pointermove", function (e) {
+      if (noMotion) return;
+      var r = root.getBoundingClientRect(), m = parseFloat(getComputedStyle(root).fontSize) * 0.6;
+      var inside = e.clientX > r.left - m && e.clientX < r.right + m && e.clientY > r.top - m && e.clientY < r.bottom + m;
+      if (inside) { p = { x: e.clientX, y: e.clientY }; kick(); } else if (p) { p = null; kick(); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { p = null; kick(); });
+  });
+
+  /* fig. 14: the spoke diagram */
+  document.querySelectorAll("[data-spider]").forEach(function (root) {
+    var NS = "http://www.w3.org/2000/svg", svg = root.querySelector(".rails-svg"), hub = root.querySelector(".spider-hub"), nodes = [].slice.call(root.querySelectorAll(".spider-node"));
+    var L = null, t0 = 0, seen = false, running = false, raf = 0, n = nodes.length;
+    function layout() {
+      var W = root.clientWidth, H = Math.round(Math.max(W * (W < 520 ? 1.2 : 0.8), 380));
+      root.style.height = H + "px";
+      var hw = hub.offsetWidth, hh = hub.offsetHeight, cx = W / 2, cy = H / 2;
+      hub.style.left = (cx - hw / 2) + "px"; hub.style.top = (cy - hh / 2) + "px";
+      L = { W: W, H: H, cx: cx, cy: cy, n: nodes.map(function (el, k) {
+        var w = el.offsetWidth, h = el.offsetHeight, a = -Math.PI / 2 + k * 2 * Math.PI / n;
+        var rx = W / 2 - w / 2 - 14, ry = H / 2 - h / 2 - 14;
+        return { el: el, w: w, h: h, a: a, bx: cx + Math.cos(a) * rx, by: cy + Math.sin(a) * ry, per: 6100 + k * 710, ph: k * 2.3 };
+      }) };
+      var all = L.n.concat([{ w: hw, h: hh, bx: cx, by: cy, fixed: true }]), G = 10;
+      for (var it = 0; it < 60; it++) {
+        for (var i = 0; i < all.length; i++) for (var j = i + 1; j < all.length; j++) {
+          var P = all[i], Q = all[j], ox = (P.w + Q.w) / 2 + G - Math.abs(P.bx - Q.bx), oy = (P.h + Q.h) / 2 + G - Math.abs(P.by - Q.by);
+          if (ox <= 0 || oy <= 0) continue;
+          var sa = P.fixed ? 0 : Q.fixed ? 1 : .5, sb = 1 - sa;
+          if (ox < oy) { var dx = (P.bx < Q.bx ? -1 : 1) * ox; P.bx += dx * sa; Q.bx -= dx * sb; }
+          else { var dy = (P.by < Q.by ? -1 : 1) * oy; P.by += dy * sa; Q.by -= dy * sb; }
+        }
+        L.n.forEach(function (o) { o.bx = Math.max(o.w / 2 + 8, Math.min(W - o.w / 2 - 8, o.bx)); o.by = Math.max(o.h / 2 + 8, Math.min(H - o.h / 2 - 8, o.by)); });
+      }
+    }
+    var paths = nodes.map(function () { var p = document.createElementNS(NS, "path"); p.setAttribute("class", "spoke"); svg.appendChild(p); return p; });
+    function frame(now) {
+      if (!root.offsetWidth) return;
+      if (!L || L.W !== root.clientWidth) layout();
+      var t = (now - t0) / 1000;
+      L.n.forEach(function (o, k) {
+        var p = noMotion ? 1 : Math.max(0, Math.min(1, (t - k * .14) / .7)); p = p * p * (3 - 2 * p);
+        var drift = noMotion ? 0 : Math.sin(now / o.per * 6.283 + o.ph) * .025;
+        var x = L.cx + (o.bx - L.cx) * (1 + drift), y = L.cy + (o.by - L.cy) * (1 + drift);
+        o.el.style.left = (x - o.w / 2) + "px"; o.el.style.top = (y - o.h / 2) + "px";
+        o.el.classList.toggle("on", p > .92);
+        var dx = x - L.cx, dy = y - L.cy, len = Math.sqrt(dx * dx + dy * dy);
+        paths[k].setAttribute("d", "M0 0H" + (len * p));
+        paths[k].setAttribute("transform", "translate(" + L.cx + " " + L.cy + ") rotate(" + (Math.atan2(dy, dx) * 180 / Math.PI) + ")");
+      });
+      if (running && !noMotion) raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(function (en) {
+      var vis = en[0].isIntersecting;
+      if (vis) L = null;
+      if (vis && !seen) { seen = true; t0 = performance.now(); }
+      running = vis;
+      if (running) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    }, { threshold: .25 }).observe(root);
+    window.addEventListener("resize", function () { L = null; requestAnimationFrame(frame); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { L = null; frame(performance.now()); });
+  });
+})();
+</script>
+<script src="switcher.js"></script>
+</body>
+</html>
