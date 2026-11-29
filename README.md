@@ -4,8 +4,11 @@ A static, single-page portfolio in the "lab report" print direction. No build st
 
 ## Structure
 
-- `index.html` — the whole site: homepage plus four case studies, shown by URL hash
-  (`#docker`, `#digitalocean`, `#facebook`, `#nokia-rebel`). Styles and scripts are inline.
+- `index.html` — the main site (was layout trial 01c): name, project accordion and pinned About/Career
+  column. Styles and scripts are inline. `layouts/01c.html` now just redirects here.
+- `lab-report.html` — the previous "lab report" site: homepage plus four case studies, shown by URL hash
+  (`#docker`, `#digitalocean`, `#facebook`, `#nokia-rebel`). The layout trials link to it for case studies.
+- `one-page.html`, `layouts/` — other versions and layout trials, still live.
 - `assets/` — portrait and case-study images (JPEG).
 - `resume.html` — the resume in the site's style. Prints to a plain, single-column page.
 - `resume.pdf` — that page printed to PDF (2 pages, real text, no images) for ATS uploads.
