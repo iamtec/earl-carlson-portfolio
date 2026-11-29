@@ -84,8 +84,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* rows */
 .row { border-top: 1px solid var(--ink); padding-top: 10px; margin-bottom: 7px; scroll-margin-top: 0; }
 .row:last-child { border-bottom: 0; }
-.r-thumb, .r-title, .r-slides, .r-notes { cursor: pointer; }
-.r-thumb { grid-column: 1; padding-right: 10px; }
+.row { cursor: pointer; }
+.row .sheet { cursor: auto; }
+.r-thumb { grid-column: 1; padding-right: 10px; transition: opacity .5s cubic-bezier(.19, 1, .22, 1), transform .7s cubic-bezier(.19, 1, .22, 1); }
+.row.open .r-thumb { opacity: 0; transform: translateY(24px); }
+/* closing: the thumbnail comes back in step with the sheet collapsing (same 520ms, same easing) */
+.row.open.closing .r-thumb { opacity: 1; transform: none; transition-duration: .52s; transition-timing-function: cubic-bezier(.65, 0, .35, 1); }
 .r-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 0; background: var(--wash); }
 .r-thumb .blank { width: 100%; aspect-ratio: 4 / 3; background: var(--wash); display: flex; align-items: flex-end; padding: 6px; color: var(--gray); }
 .r-title { grid-column: 2; padding-right: 10px; }
@@ -140,7 +144,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #side .in { position: sticky; top: var(--pad); height: calc(100vh - 30px); display: flex; flex-direction: column; }
 .toggles { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; flex: none; }
 .toggles button:last-child { justify-self: end; }
-.toggles button[aria-selected="true"] { font-style: italic; }
+/* every ( subhead ) is italic (#191), so the toggles mark the open tab by colour instead */
+.ph { font-style: italic; }
+.toggles button[aria-selected="false"] { color: var(--gray); }
 .panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding-top: 1.1em; }
 .panel::-webkit-scrollbar { display: none; }
 .panel > * + * { margin-top: 1.1em; }
@@ -151,8 +157,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .career .tl i { position: absolute; top: 0; bottom: 0; background: var(--ink); }
 .career .tl i.s { background: var(--gray); }
 .career .tot { margin-top: 40px; }
-.side-foot { flex: none; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: end; padding: 15px 0 44px; }
+.side-foot { flex: none; display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; align-items: end; padding: 15px 0 27.5px; }  /* bottom sits on the closing rule to the left (#190); was 44px */
 .side-foot img { width: 96px; aspect-ratio: 1; object-fit: cover; filter: grayscale(1); }
+.side-foot .pf { position: relative; display: block; width: 96px; overflow: hidden; }
+.side-foot .pf canvas { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); pointer-events: none;
+  mix-blend-mode: overlay; opacity: 0; filter: blur(3px); transition: opacity .9s cubic-bezier(.19, 1, .22, 1); }
+.side-foot .pf:hover canvas { opacity: .85; }
 
 /* ---- below the index ---- */
 .close { border-top: 1px solid var(--ink); padding-top: 10px; margin-top: 40px; display: grid; grid-template-columns: 125px minmax(0, 1fr) auto; }
@@ -177,17 +187,21 @@ body { line-height: 1.18; }
 /* ---- 01c: hover states from 1a ---- */
 /* links fill with ink */
 .u, .r-fig a.act { text-decoration: none; border-bottom: 1px solid var(--ink); padding: 0 1px 1px; transition: background .2s, color .2s; }
-.u:hover, .r-fig a.act:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+/* the black fill on hover is off while the plucked underline is on; restore this rule to bring it back:
+   .u:hover, .r-fig a.act:hover { background: var(--ink); color: var(--paper); text-decoration: none; } */
 /* a pink marker draws in under the project title */
-.r-title .t:first-child { display: inline; background: linear-gradient(var(--stamp), var(--stamp)) no-repeat 0 92% / 0% .32em; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); }
+.r-title .t:first-child { display: inline; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / 0% 1px; padding-bottom: 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); }
 .r-title .t:first-child + .t { margin-top: 2px; }
-.row:hover .r-title .t:first-child, .row.open .r-title .t:first-child, .r-title button:focus-visible .t:first-child { background-size: 100% .32em; }
+/* title underline switched off; restore this rule to bring it back:
+   .row:hover .r-title .t:first-child, .row.open .r-title .t:first-child, .r-title button:focus-visible .t:first-child { background-size: 100% 1px; } */
 .toggles button:hover { background: var(--ink); color: var(--paper); }
 
 /* ---- 01c: rows are accordions; the sheet under each row pours out of its thumbnail as ink ---- */
 .row { align-items: start; }
 .r-tog { grid-column: 3 / 5; grid-row: 1; justify-self: end; margin-right: var(--col); cursor: pointer; }
-.r-tog::before { content: "+ Open"; border-bottom: 1px solid var(--ink); padding: 0 1px 1px; transition: background .2s, color .2s; }
+.r-tog::before { content: "+ Open"; border-bottom: 1px solid var(--ink); padding: 0 1px 1px; opacity: 0; transition: background .2s, color .2s, opacity .4s cubic-bezier(.19, 1, .22, 1); }
+/* only shows while the pointer is over its row (#189) */
+.row:hover .r-tog::before, .row:has(:focus-visible) .r-tog::before { opacity: 1; }
 .row.open .r-tog::before { content: "\2212  Close"; }
 .row:hover .r-tog::before { background: var(--ink); color: var(--paper); }
 .r-fig { grid-column: 5; grid-row: 1; }
@@ -197,9 +211,9 @@ body { line-height: 1.18; }
 .sheet .r-notes { grid-column: 4 / 6; grid-row: 1; }
 .r-slides .slider, .r-notes .notes { display: block; }
 .sheet { overflow: clip; }
-.frame { transform-origin: 50% 50%; overflow: hidden; clip-path: inset(2px); }
+.frame { transform-origin: 50% 50%; overflow: hidden; }
 .frame .slide img, .frame .slide .card { transform-origin: 50% 50%; }
-.frame .bord { position: absolute; inset: -1px; box-shadow: inset 0 0 0 2px var(--paper); border: 0 solid var(--edge, var(--paper)); pointer-events: none; z-index: 2; box-sizing: border-box; }
+.frame .bord { position: absolute; inset: 0; border: 0 solid var(--edge, var(--paper)); pointer-events: none; z-index: 2; box-sizing: border-box; }
 
 /* ---- 01c: a fixed strip of morphing gradient along the bottom, with grain (after masaigon.space) ---- */
 .glow { position: fixed; left: 0; right: 0; bottom: 0; height: 20px; z-index: 40; pointer-events: none; overflow: hidden; background: #000; }
@@ -209,6 +223,9 @@ body { line-height: 1.18; }
   animation: grain .5s steps(4) infinite; }
 @keyframes grain { 0% { background-position: 0 0; } 25% { background-position: -37px 11px; } 50% { background-position: 23px -29px; } 75% { background-position: -11px 41px; } }
 body { padding-bottom: 20px; }
+/* the strip is hidden for now: remove class="off" from div.glow to bring it back */
+.glow.off { display: none; }
+body:has(.glow.off) { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .glow::after { animation: none; } }
 
 @media (max-width: 1000px) {
@@ -225,7 +242,7 @@ body { padding-bottom: 20px; }
   .r-slides { grid-column: 3; }
   .r-notes { grid-row: 2; grid-column: 1 / -1; padding-top: 0; }
   .row.open .r-notes { padding-top: 12px; }
-  .row.open .r-notes .notes::before { content: "( Notes )"; display: block; margin-bottom: 10px; }
+  .row.open .r-notes .notes::before { content: "( Notes )"; font-style: italic; display: block; margin-bottom: 10px; }
   .r-fig { grid-column: 4; }
   .close { grid-template-columns: 60px minmax(0, 1fr) auto; }
 }
@@ -263,6 +280,16 @@ body { padding-bottom: 20px; }
   .row:hover .r-fig .act::before, .row.open .r-fig .act::before { animation: none; }
 }
 </style>
+<style>html.pre-settle #mark, html.pre-settle #container { opacity: 0; }</style>
+<script>
+/* hide the page before its first paint so the load settle starts from nothing (the settle script lifts this) */
+try {
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate) {
+    document.documentElement.classList.add("pre-settle");
+    setTimeout(function () { document.documentElement.classList.remove("pre-settle"); }, 4000);
+  }
+} catch (e) {}
+</script>
 </head>
 <body class="fade-out">
 
@@ -274,16 +301,16 @@ body { padding-bottom: 20px; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.4" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.95" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.9" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.0" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.85" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er4" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.8" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.75" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er5" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="21" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.6" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er6" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="4.5" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er7" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter></svg>
 <header id="mark">
   <h1 class="plain" aria-label="Earl Carlson" data-inkpush><span data-fit>Earl <i class="er er1">C</i><i class="er er2">a</i><i class="er er3">r</i><i class="er er4">l</i><i class="er er5">s</i><i class="er er6">o</i><i class="er er7">n</i></span></h1>
-  <p class="sub"><span>Product design leader, developer platforms and AI · Ann Arbor, MI</span><a href="#side">( About )</a></p>
+  <p class="sub"><span>Product design leader, developer platforms and AI · Ann Arbor, MI</span><a href="#side"><i class="ph">( About )</i></a></p>
 </header>
 
 <main id="container">
   <section id="work" aria-label="Selected work, 2010–2026">
     <div class="bar" aria-hidden="true">
       <span></span>
-      <span>( Project, Company, Role )</span>
+      <span><i class="ph">( Project, Company, Role )</i></span>
       <span></span>
-      <span>( Figure )</span>
+      <span><i class="ph">( Figure )</i></span>
     </div>
 
     <!-- 1. Docker: the org and Hub -->
@@ -301,7 +328,7 @@ body { padding-bottom: 20px; }
             <figure class="slide"><img src="../assets/collage.jpg" alt="Collage of Docker Desktop, logs and Compose app screens" loading="lazy"></figure>
             <figure class="slide"><img src="../assets/ds.jpg" alt="Docker Design System documentation site, overview page" loading="lazy"></figure>
             <figure class="slide"><img src="../assets/ai.jpg" alt="Slide titled A folder of notes your agent reads, showing a four-step flow" loading="lazy"></figure>
-            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: the plan-change screen that shows what changes before it’s billed.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: the plan-change screen that shows what changes before it’s billed.</p></div></figure>
           </div>
           <div class="s-foot"><span class="count"></span><span class="cap"><span>Docker Hub, redesign</span><span>Hub, before</span><span>Docker product surfaces, 2024–26</span><span>Docker Design System</span><span>An agent-readable vault</span><span>Subscription migration</span></span><button type="button" class="next">Next</button></div>
         </div>
@@ -334,7 +361,7 @@ body { padding-bottom: 20px; }
             <figure class="slide"><img src="../assets/v1.jpg" alt="Research table: agents vs. Docker Hub, 3 of 5 agents blocked on real Hub, 5 of 5 approved on the prototype" loading="lazy"></figure>
             <figure class="slide"><img src="../assets/v2.jpg" alt="Prototype screen asking What are you building?" loading="lazy"></figure>
             <figure class="slide"><img src="../assets/v3.jpg" alt="Prototype screen with an approval request" loading="lazy"></figure>
-            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: agent spend limits and permissions in team settings.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: agent spend limits and permissions in team settings.</p></div></figure>
           </div>
           <div class="s-foot"><span class="count"></span><span class="cap"><span>Agents vs. Docker Hub</span><span>Prototype entry</span><span>Escalation at the spend limit</span><span>Governing what an agent can do</span></span><button type="button" class="next">Next</button></div>
         </div>
@@ -356,7 +383,7 @@ body { padding-bottom: 20px; }
 
     <!-- 3. DigitalOcean -->
     <article class="row" id="w-digitalocean">
-      <div class="r-thumb"><span class="blank">( Stand-in )</span></div>
+      <div class="r-thumb"><span class="blank"><i class="ph">( Stand-in )</i></span></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-do"><span class="t">Growing the product and the design org at the same time</span><span class="t">DigitalOcean</span><br><span class="t">2015–17, 2019–22 · Design Manager, then Senior Product Design Manager</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
       <div class="r-fig"><span class="n">8 → 16</span><span class="l">designers, with a layer of leads</span><a class="act" href="../one-page.html#digitalocean">Case study</a></div>
@@ -364,9 +391,9 @@ body { padding-bottom: 20px; }
       <div class="r-slides">
         <div class="slider" data-slider>
           <div class="frame" tabindex="0" aria-label="DigitalOcean figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
-            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: team and roles settings, before and after.</p></div></figure>
-            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</p></div></figure>
-            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: an acquired product before and after joining DigitalOcean.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: team and roles settings, before and after.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: an acquired product before and after joining DigitalOcean.</p></div></figure>
           </div>
           <div class="s-foot"><span class="count"></span><span class="cap"><span>One account becomes a company</span><span>The design org, 2019 → 2022</span><span>Bringing an acquisition in</span></span><button type="button" class="next">Next</button></div>
         </div>
@@ -398,7 +425,7 @@ body { padding-bottom: 20px; }
           <div class="frame" tabindex="0" aria-label="Facebook figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
             <figure class="slide"><img src="../assets/fb-phone.jpg" alt="Phone showing a Facebook feed post with a news publisher’s logo on the link preview" loading="lazy"></figure>
             <figure class="slide"><img src="../assets/fb-research.jpg" alt="Grid of nine research participants photographed during sessions in India" loading="lazy"></figure>
-            <figure class="slide"><div class="card"><span class="gray">( Stand-in )</span><p>Needed: the About This Publisher panel, as shipped.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: the About This Publisher panel, as shipped.</p></div></figure>
           </div>
           <div class="s-foot"><span class="count"></span><span class="cap"><span>Publisher logos in the feed</span><span>Research participants in India</span><span>About This Publisher</span></span><button type="button" class="next">Next</button></div>
         </div>
@@ -444,7 +471,7 @@ body { padding-bottom: 20px; }
 
     <!-- 6. How I lead -->
     <article class="row" id="how">
-      <div class="r-thumb"><span class="blank">( 12 people )</span></div>
+      <div class="r-thumb"><span class="blank"><i class="ph">( 12 people )</i></span></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">I put the people closest to the work in charge</span><span class="t">How I lead</span><br><span class="t">Docker · DigitalOcean</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
       <div class="r-fig"><span class="n">12</span><span class="l">person org at peak</span><span class="act">Practice</span></div>
@@ -481,21 +508,21 @@ body { padding-bottom: 20px; }
   <aside id="side" aria-label="About Earl Carlson">
     <div class="in">
       <div class="toggles" role="tablist" aria-label="About and career">
-        <button type="button" role="tab" id="t-about" aria-selected="true" aria-controls="p-about">( About )</button>
-        <button type="button" role="tab" id="t-career" aria-selected="false" aria-controls="p-career">( Career 16 yrs )</button>
+        <button type="button" role="tab" id="t-about" aria-selected="true" aria-controls="p-about"><i class="ph">( About )</i></button>
+        <button type="button" role="tab" id="t-career" aria-selected="false" aria-controls="p-career"><i class="ph">( Career 16 yrs )</i></button>
       </div>
       <div class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
         <p>Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
-        <p>( Seeking )<br>Director · Senior Design Manager</p>
-        <p>( Most recently )<br>Senior Product Design Manager, Docker, 2024–2026. Previously Facebook, DigitalOcean, Nokia, Wikia and Neighborland.</p>
+        <p><i class="ph">( Seeking )</i><br>Director · Senior Design Manager</p>
+        <p><i class="ph">( Most recently )</i><br>Senior Product Design Manager, Docker, 2024–2026. Previously Facebook, DigitalOcean, Nokia, Wikia and Neighborland.</p>
         <div class="nums">
-          <p>( By the numbers )</p>
+          <p><i class="ph">( By the numbers )</i></p>
           <div>$13.6M net-new ARR across the revenue and retention work I led design on, Docker</div>
           <div>75K+ subscriptions moved to new plans, every change shown before it was charged, Docker</div>
           <div>8 → 16 designers, with a new layer of design leads I built, DigitalOcean</div>
           <div>25 fact-checking partners across 14 countries, Facebook</div>
         </div>
-        <p>( Contact )<br><a class="u" href="mailto:hi@earlc.com">hi@earlc.com</a><br><a class="u" href="../resume.html">Resume</a></p>
+        <p><i class="ph">( Contact )</i><br><a class="u" href="mailto:hi@earlc.com">hi@earlc.com</a><br><a class="u" href="../resume.html">Resume</a></p>
         <p>Ann Arbor, MI<br>Remote</p>
       </div>
       <div class="panel" id="p-career" role="tabpanel" aria-labelledby="t-career" tabindex="0" hidden>
@@ -504,7 +531,7 @@ body { padding-bottom: 20px; }
         <div class="career tot"><span>Total</span><span>2010–2026</span><span class="r">16 yrs</span></div>
       </div>
       <div class="side-foot">
-        <img data-inkpush data-ink-r="0.34" src="../assets/portrait-light.jpg" alt="Earl Carlson in a cap and white t-shirt, in black and white">
+        <span class="pf"><img data-inkpush data-ink-r="0.34" src="../assets/portrait-light.jpg" alt="Earl Carlson in a cap and white t-shirt, in black and white"><canvas aria-hidden="true"></canvas></span>
         <p>Earl Carlson<br>Ann Arbor<br><span class="gray">© 2026</span></p>
       </div>
     </div>
@@ -519,11 +546,12 @@ body { padding-bottom: 20px; }
   setTimeout(show, 600);
   if (document.readyState !== "loading") requestAnimationFrame(show); else document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(show); });
 
-  /* landing: desktop only, once per visit */
+  /* landing: desktop only, once per visit. Switched off: set INTRO to true to bring the full-screen intro back */
+  var INTRO = false;
   var land = document.getElementById("landing");
-  var seen = false;
+  var seen = !INTRO;
   try { seen = sessionStorage.getItem("l01c") === "1"; } catch (e) {}
-  if (!seen && !location.hash && window.innerWidth >= 821) {
+  if (INTRO && !seen && !location.hash && window.innerWidth >= 821) {
     land.classList.add("on");
     land.focus({ preventScroll: true });
   }
@@ -531,7 +559,7 @@ body { padding-bottom: 20px; }
     if (!land.classList.contains("on") || land.classList.contains("out")) return;
     try { sessionStorage.setItem("l01c", "1"); } catch (e) {}
     land.classList.add("out");
-    setTimeout(function () { land.classList.remove("on", "out"); }, 210);
+    setTimeout(function () { land.classList.remove("on", "out"); if (window.__settle) window.__settle(); }, 210);
   }
   land.addEventListener("click", enter);
   document.addEventListener("keydown", function (e) { if (land.classList.contains("on") && (e.key === "Enter" || e.key === " " || e.key === "Escape")) { e.preventDefault(); enter(); } });
@@ -593,7 +621,20 @@ body { padding-bottom: 20px; }
       var bord = frame.querySelector(".bord");
       frame.animate([{ transform: "scale(.6)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE });
       frame.querySelectorAll(".slide img, .slide .card").forEach(function (im) { im.animate([{ transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE }); });
-      if (bord) bord.animate([{ borderWidth: "100px" }, { borderWidth: "0px" }], { duration: 1400, easing: EASE });
+      // the pictures are letterboxed (contain, top-aligned), so fit the border and the clip to the picture itself
+      var on = frame.querySelector(".slide.on img"), fw = frame.clientWidth, fh = frame.clientHeight, box = { l: 0, t: 0, w: fw, h: fh };
+      if (on && on.naturalWidth) {
+        var k = Math.min(fw / on.naturalWidth, fh / on.naturalHeight);
+        box.w = on.naturalWidth * k; box.h = on.naturalHeight * k; box.l = (fw - box.w) / 2; box.t = 0;
+      }
+      if (bord) {
+        bord.style.left = box.l + "px"; bord.style.top = box.t + "px"; bord.style.width = box.w + "px"; bord.style.height = box.h + "px"; bord.style.inset = "auto";
+        var bw = Math.min(100, box.w * .22, box.h * .22);
+        bord.animate([{ borderWidth: bw + "px" }, { borderWidth: "0px" }], { duration: 1400, easing: EASE });
+      }
+      var clip = "inset(" + box.t + "px " + (fw - box.l - box.w) + "px " + (fh - box.t - box.h) + "px " + box.l + "px)";
+      frame.animate([{ clipPath: clip }, { clipPath: clip }], { duration: 1400 });
+      frame.style.transformOrigin = (box.l + box.w / 2) + "px " + (box.t + box.h / 2) + "px";
     }
     [sheet.querySelector(".s-foot"), notes].forEach(function (el, k) {
       if (el) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 220 + k * 90, easing: EASE, fill: "backwards" });
@@ -610,9 +651,9 @@ body { padding-bottom: 20px; }
       [].forEach.call(document.querySelectorAll(".row.open"), function (o) { if (o !== row) accFx(o, false); });
       setOpen(row, true); reveal(row); return;
     }
-    var h = sheet.offsetHeight;
+    var h = sheet.offsetHeight; row.classList.add("closing");
     row._anim = sheet.animate([{ height: h + "px", opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.65, 0, .35, 1)" });
-    row._anim.onfinish = function () { row._anim = null; setOpen(row, false); };
+    row._anim.onfinish = function () { row._anim = null; setOpen(row, false); row.classList.remove("closing"); };
   }
   var rows = document.querySelectorAll(".row");
   function setOpen(row, on) {
@@ -620,12 +661,9 @@ body { padding-bottom: 20px; }
     row.querySelector(".r-title button").setAttribute("aria-expanded", on ? "true" : "false");
   }
   [].forEach.call(rows, function (row) {
-    [".r-thumb", ".r-title", ".r-tog"].forEach(function (sel) {
-      var el = row.querySelector(sel); if (!el) return;
-      el.addEventListener("click", function (e) {
-        if (e.target.closest("a")) return;
-        e.preventDefault(); accFx(row, !row.classList.contains("open"));
-      });
+    row.addEventListener("click", function (e) {
+      if (e.target.closest("a") || e.target.closest(".sheet")) return;
+      e.preventDefault(); accFx(row, !row.classList.contains("open"));
     });
   });
   function fromHash() {
@@ -782,7 +820,145 @@ body { padding-bottom: 20px; }
   })();
 })();
 </script>
-<div class="glow" aria-hidden="true"><canvas></canvas></div>
+<script>
+/* 01c: on load the page arrives spread out and settles into place, after studiogusto.com/works.
+   Each block starts pushed down in proportion to how far down the screen it sits, so the gaps
+   between lines start wide and close up; everything eases in on the same long expo-out curve. */
+(function () {
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still || !document.body.animate) return;
+  window.__settling = true;                         // held from first paint until the settle has played out
+  var EASE = "cubic-bezier(.16, 1, .3, 1)", ran = false;
+  var sel = ["#mark h1", "#mark .sub", "#work .bar", "#work .row", "#work .close",
+             "#side .toggles", "#side .panel:not([hidden]) > *", "#side .side-foot"];
+  function targets() {
+    var out = [];
+    sel.forEach(function (s) { document.querySelectorAll(s).forEach(function (el) { if (el.offsetParent || el.getClientRects().length) out.push(el); }); });
+    return out;
+  }
+  // hide before first paint so nothing flashes in its final place
+  var pre = { remove: function () { document.documentElement.classList.remove("pre-settle"); } };  // the hide itself is set in <head>
+  function settle() {
+    if (ran) return; ran = true;
+    window.__settling = true; setTimeout(function () { window.__settling = false; }, 2300);
+    var H = innerHeight, list = targets();
+    pre.remove();
+    list.forEach(function (el) {
+      var top = el.getBoundingClientRect().top;
+      if (top > H * 1.4) return;                       // well below the fold: leave it
+      var d = Math.max(0, Math.min(top, H * 1.2));
+      var dy = 60 + d * .8;                            // further down = more spread
+      el.animate([{ transform: "translateY(" + dy.toFixed(1) + "px)" }, { transform: "none" }],
+                 { duration: 1900, delay: d * .1, easing: EASE, fill: "backwards" });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: d * .1, easing: "ease-out", fill: "backwards" });
+    });
+  }
+  window.__settle = settle;
+  function go() {
+    var land = document.getElementById("landing");
+    if (land && land.classList.contains("on")) { pre.remove(); document.getElementById("mark").style.opacity = "0"; document.getElementById("container").style.opacity = "0";
+      window.__settle = function () { document.getElementById("mark").style.opacity = ""; document.getElementById("container").style.opacity = ""; pre = document.createElement("style"); document.head.appendChild(pre); settle(); };
+      return; }
+    settle();
+  }
+  var ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  ready.then(function () { requestAnimationFrame(function () { requestAnimationFrame(go); }); });
+  setTimeout(function () { if (!ran) go(); }, 1500);
+})();
+</script>
+<script>
+/* 01c: ink lines. Underlined links and the row rules take the pointer the way the name does: a lumpy, noisy
+   blot of displacement around the pointer, wet-ink goo where it is pushed, and a soft spring back when it lets go.
+   Over a link the smear stays and follows the pointer along the line it is on; crossing a row rule gives it
+   a single push in the direction of travel. A paper strip hides the real 1px line while the SVG ink plays.
+   (The earlier membrane bounce is kept in git history and in the scratch backup 01c.before-inkline.html.) */
+(function () {
+  if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!matchMedia("(hover: hover)").matches) return;
+  var SEL = "a.u, .r-fig a.act";   // add ", .r-title .t:first-child" to include the project titles
+  var H = 30, NS = "http://www.w3.org/2000/svg", live = new Map(), cur = null, uid = 0;
+  function ink() { return getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#000"; }
+  function paper() { return getComputedStyle(document.body).backgroundColor || "#fff"; }
+  function hash(n) { var h = Math.sin(n * 127.1) * 43758.5453; return h - Math.floor(h); }
+  function vn(x) { var i = Math.floor(x), f = x - i; f = f * f * (3 - 2 * f); return hash(i) + (hash(i + 1) - hash(i)) * f; }
+  function fbm(x) { return (vn(x) * .6 + vn(x * 2.1 + 3.7) * .3 + vn(x * 4.3 + 9.1) * .1); }
+  // no SVG filter here (a blur filter redrawn every frame stalls some browsers): the wet-ink swell is drawn
+  // as a filled shape that gets thicker, unevenly, where the line is pushed
+
+  function make(key, rectOf, kind) {
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
+    svg.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;z-index:30;overflow:visible";
+    var mask = document.createElementNS(NS, "rect"); mask.setAttribute("y", H / 2 - 1.5); mask.setAttribute("height", 3); mask.setAttribute("fill", paper());
+    var path = document.createElementNS(NS, "path"); path.setAttribute("fill", ink()); path.setAttribute("stroke", "none");
+    svg.appendChild(mask); svg.appendChild(path); document.body.appendChild(svg);
+    var s = { key: key, rectOf: rectOf, kind: kind, svg: svg, mask: mask, path: path, amt: 0, va: 0, hold: false,
+              at: .5, to: .5, dir: 1, seed: Math.random() * 100, t0: performance.now(), raf: 0 };
+    live.set(key, s); return s;
+  }
+  function kill(s) { cancelAnimationFrame(s.raf); s.svg.remove(); live.delete(s.key); }
+  function run(s) { if (!s.raf) s.raf = requestAnimationFrame(function f(now) { s.raf = 0; tick(s, now); if (live.has(s.key)) s.raf = requestAnimationFrame(f); }); }
+
+  function tick(s, now) {
+    // the name's spring: towards 1 while held, back to 0 when let go, a little looser so it still gives a soft bounce
+    s.va = (s.va + ((s.hold ? 1 : 0) - s.amt) * .085) * .8; s.amt += s.va;
+    s.at += (s.to - s.at) * .2;
+    if (!s.hold && Math.abs(s.va) < .0006 && Math.abs(s.amt) < .004) { kill(s); return; }
+    var r = s.rectOf(); if (!r || !r.width) { kill(s); return; }
+    var w = r.width, y0 = H / 2, t = (now - s.t0) / 1000, a = s.amt;
+    s.svg.setAttribute("width", w + 2); s.mask.setAttribute("width", w + 2);
+    s.svg.style.transform = "translate(" + (r.left + scrollX - 1) + "px," + (r.bottom + scrollY - .5 - y0) + "px)";
+    var px = s.at * w, rule = s.kind === "rule";
+    var R = rule ? Math.max(140, w * .38) : Math.max(18, Math.min(90, w * .6));             // blot radius: wide on the long rules
+    var A = (rule ? 6 : 1.7) * s.dir, N = rule ? 2.6 : 1;                                        // push, lumpiness
+    var top = "", bot = [], step = rule ? 4 : 2, aa = Math.min(1.2, Math.abs(a));
+    for (var x = 0; x <= w + step - .01; x += step) {
+      if (x > w) x = w;
+      var q = (x - px) / R;
+      // lumpy edge, like the name's blot: the radius breathes with noise along the line
+      var lump = .7 + .6 * fbm(x / (rule ? 60 : 23) + s.seed), f = Math.max(0, 1 - (q * q) / (lump * lump)); f = f * f * (3 - 2 * f);
+      var n = (fbm(x / (rule ? 16 : 9) + t * .9 + s.seed) - .5) * 2;
+      var y = y0 + a * f * (A + N * n);
+      // ink thickens unevenly where it is pushed, the way the name's goo beads
+      var th = .5;   // stays a 1px line while it moves (#186/#187); was: .5 + aa * f * (.35 + .45 * fbm(x / 7 + t * 1.3 + s.seed + 40))
+      top += (x ? " L" : "M") + (x + 1).toFixed(1) + " " + (y - th).toFixed(2);
+      bot.push((x + 1).toFixed(1) + " " + (y + th).toFixed(2));
+      if (x === w) break;
+    }
+    s.path.setAttribute("d", top + " L" + bot.reverse().join(" L") + "Z");
+  }
+
+  var py = 0;
+  document.addEventListener("mousemove", function (e) {
+    var dy = e.clientY - py, prev = py; py = e.clientY;
+    if (window.__settling) return;                 // nothing moves while the page is still settling in
+    // row rules: one push when the pointer passes through, in the direction it was travelling
+    if (dy) document.querySelectorAll("#work .row").forEach(function (row) {
+      var r = row.getBoundingClientRect(), y = r.top + .5;
+      if ((prev - y) * (e.clientY - y) > 0 || e.clientX < r.left || e.clientX > r.right) return;
+      if (!row._pid) row._pid = ++uid;
+      var key = row._pid + ":rule", s = live.get(key) || make(key, function () { var b = row.getBoundingClientRect(); return { left: b.left, width: b.width, bottom: b.top + 1 }; }, "rule");
+      s.to = s.at = (e.clientX - r.left) / r.width; s.dir = dy < 0 ? -1 : 1; s.va += .42; run(s);
+    });
+    // links: the smear holds and follows the pointer along the one line it is over
+    var el = e.target.closest && e.target.closest(SEL), hit = -1, rs = null;
+    if (el && el.offsetParent) {
+      rs = el.getClientRects();
+      for (var i = 0; i < rs.length; i++) { var q = rs[i];
+        if (e.clientY >= q.top - 1 && e.clientY <= q.bottom + 1 && e.clientX >= q.left - 1 && e.clientX <= q.right + 1) { hit = i; break; } }
+    }
+    var key = hit < 0 ? null : ((el._pid || (el._pid = ++uid)) + ":" + hit);
+    if (cur && cur.key !== key) { cur.hold = false; cur = null; }
+    if (!key) return;
+    var r = rs[hit], s = live.get(key);
+    if (!s) { (function (el, hit) { s = make(key, function () { return el.getClientRects()[hit]; }, "link"); })(el, hit); s.at = (e.clientX - r.left) / r.width; s.dir = dy < 0 ? -1 : 1; }
+    s.to = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); s.hold = true; cur = s; run(s);
+  }, { passive: true });
+  document.addEventListener("mouseleave", function () { if (cur) { cur.hold = false; cur = null; } });
+  window.addEventListener("resize", function () { live.forEach(kill); cur = null; });
+})();
+</script>
+<div class="glow off" aria-hidden="true"><canvas></canvas></div>
 <script>
 /* 01c: the bottom strip. Domain-warped noise drifting sideways, mapped onto near-black, green, blue, violet, purple, pink and red. */
 (function () {
@@ -813,11 +989,35 @@ body { padding-bottom: 20px; }
     }
     g.putImageData(im, 0, 0);
   }
-  var vis = true;
-  document.addEventListener("visibilitychange", function () { vis = !document.hidden; if (vis && !still) requestAnimationFrame(loop); });
-  function loop(now) { if (!vis) return; draw(now); if (!still) requestAnimationFrame(loop); }
+  var strip = document.querySelector(".glow"), vis = true;
+  function stripOn() { return !strip.classList.contains("off"); }
+  document.addEventListener("visibilitychange", function () { vis = !document.hidden; if (vis && !still && stripOn()) requestAnimationFrame(loop); });
+  function loop(now) { if (!vis || !stripOn()) return; draw(now); if (!still) requestAnimationFrame(loop); }
   size(); addEventListener("resize", function () { size(); if (still) draw(0); });
   requestAnimationFrame(loop);
+
+  /* the portrait: the same field, square, painted only while the pointer is on it (plus the fade out) */
+  var pf = document.querySelector(".side-foot .pf"), pc = pf && pf.querySelector("canvas");
+  if (pc) {
+    var pg = pc.getContext("2d"), PN = 22, pim = pg.createImageData(PN, PN), pd = pim.data, until = 0, running = false;
+    pc.width = PN; pc.height = PN;
+    function paint(now) {
+      var t = now / 1000;
+      for (var y = 0; y < PN; y++) for (var x = 0; x < PN; x++) {
+        var u = x / PN * 1.6, v = y / PN * 1.6;
+        var wx = fbm(u * .8 + t * .09, v + t * .05), wy = fbm(u * .8 + 5.2 - t * .07, v + 1.3);
+        var n = fbm(u + wx * 1.6 - t * .1, v + wy * 1.6 + t * .04);
+        ramp(Math.max(0, Math.min(1, (n - .22) / .62)), col);
+        var o = (y * PN + x) * 4; pd[o] = col[0]; pd[o + 1] = col[1]; pd[o + 2] = col[2]; pd[o + 3] = 255;
+      }
+      pg.putImageData(pim, 0, 0);
+    }
+    function ploop(now) { paint(now); if (!still && now < until) requestAnimationFrame(ploop); else running = false; }
+    function wake() { until = performance.now() + 1e9; if (!running) { running = true; requestAnimationFrame(ploop); } }
+    pf.addEventListener("mouseenter", wake);
+    pf.addEventListener("mouseleave", function () { until = performance.now() + 1000; });
+    paint(0);
+  }
 })();
 </script>
 <script src="switcher.js"></script>
