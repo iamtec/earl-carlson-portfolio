@@ -198,6 +198,9 @@ body { line-height: 1.18; }
 /* title underline switched off; restore this rule to bring it back:
    .row:hover .r-title .t:first-child, .row.open .r-title .t:first-child, .r-title button:focus-visible .t:first-child { background-size: 100% 1px; } */
 .toggles button:hover { background: var(--ink); color: var(--paper); }
+/* Career tab is hidden for now (#201), so ( About ) is just a label: no hover fill. Delete these two rules to bring Career back */
+#t-career, #p-career { display: none !important; }
+#t-about { cursor: default; } #t-about:hover { background: none; color: inherit; }
 
 /* ---- 01c: rows are accordions; the sheet under each row pours out of its thumbnail as ink ---- */
 .row { align-items: start; }
