@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Earl Carlson</title>
+<title>Earl Carlson - Design Leader</title>
 <meta name="description" content="Earl Carlson, product design leader for developer platforms and AI products.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -151,6 +151,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .panel::-webkit-scrollbar { display: none; }
 .panel > * + * { margin-top: 1.1em; }
 .panel .nums div { margin-top: .5em; }
+/* every ( label ) in the side column sits 8px above its content, the same gap as ( Figure ) to the rule below it (#205) */
+.panel { padding-top: 8px; }
+.panel .ph { display: block; margin-bottom: 8px; }
+.panel .ph + br { display: none; }
+.panel .nums p + div { margin-top: 0; }
 .career { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) auto; column-gap: 10px; row-gap: 4px; }
 .career .r { text-align: right; }
 .career .tl { grid-column: 1 / -1; position: relative; height: 3px; background: var(--wash); margin: 1px 0 8px; }
@@ -262,7 +267,7 @@ body:has(.glow.off) { padding-bottom: 0; }
   .sheet .r-slides, .sheet .r-notes { grid-column: 1; grid-row: auto; }
   .sheet .r-notes { padding-top: 12px; }
   #mark { margin: 12px 12px 0; }
-  #mark .sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; margin-top: 14px; }
+  #mark .sub { display: block; margin-top: 14px; padding-bottom: 10px; }
   #container { grid-template-columns: minmax(0, 1fr); margin: 0 12px 15px; padding: 13px 0 0; }
   .bar { grid-template-columns: 100px minmax(0, 1fr) 100px; }
   .bar span:nth-child(1) { display: none; }
@@ -305,13 +310,13 @@ try {
 
 <div id="landing" role="button" tabindex="0" aria-label="Enter the site">
   <img src="assets/collage.jpg" alt="Collage of Docker Desktop, logs and Compose app screens">
-  <p>Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+  <p>Design leader for developer platforms and AI products. I make complicated systems feel clear for the people using them and the agents acting inside them.</p>
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="er1" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.4" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.95" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.1" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.9" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er3" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.0" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.85" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er4" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.8" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="20" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.75" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er5" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.085" numOctaves="3" seed="21" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.6" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er6" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5.8" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="4.5" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" seed="22" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.3" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter><filter id="er7" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5.6" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="3" seed="25" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -8.3 6.0" result="h"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.25" intercept="0"/></feComponentTransfer><feComponentTransfer in="h" result="h2"><feFuncA type="linear" slope="0.03" intercept="0.97"/></feComponentTransfer><feComposite in="c" in2="h2" operator="in" result="e"/><feComponentTransfer in="e"><feFuncA type="linear" slope="2.4" intercept="-0.35"/></feComponentTransfer></filter></svg>
 <header id="mark">
   <h1 class="plain" aria-label="Earl Carlson" data-inkpush><span data-fit>Earl <i class="er er1">C</i><i class="er er2">a</i><i class="er er3">r</i><i class="er er4">l</i><i class="er er5">s</i><i class="er er6">o</i><i class="er er7">n</i></span></h1>
-  <p class="sub"><span>Product design leader, developer platforms and AI · Ann Arbor, MI</span><a href="#side"><i class="ph">( About )</i></a></p>
+  <p class="sub"><span>Product design leader, developer platforms and AI · Ann Arbor, MI</span></p>
 </header>
 
 <main id="container">
@@ -328,7 +333,7 @@ try {
       <div class="r-thumb"><span class="blank"><i class="ph">( 12 people )</i></span></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">I put the people closest to the work in charge</span><span class="t">How I lead</span><br><span class="t">Docker · DigitalOcean</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
-      <div class="r-fig"><span class="n">12</span><span class="l">person org at peak</span><span class="act">Practice</span></div>
+      <div class="r-fig"><span class="n">12</span><span class="l">person org at peak</span></div>
       <div class="sheet">
       <div class="r-slides">
         <div class="slider single" data-slider>
@@ -392,7 +397,7 @@ try {
       <div class="r-thumb"><span class="blank"><i class="ph">( Stand-in )</i></span></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-revenue"><span class="t">Treating billing and admin as product, not plumbing</span><span class="t">Docker</span><br><span class="t">Accounts, billing and enterprise admin</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
-      <div class="r-fig"><span class="n">$13.6M</span><span class="l">net-new ARR, 122% of target</span><span class="act">Team result</span></div>
+      <div class="r-fig"><span class="n">$13.6M</span><span class="l">net-new ARR, 122% of target</span></div>
       <div class="sheet">
       <div class="r-slides">
         <div class="slider" data-slider>
@@ -428,7 +433,7 @@ try {
       <div class="r-thumb"><img src="assets/v1.jpg" alt="" loading="lazy"></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-agents"><span class="t">Designing for a new kind of user: agents</span><span class="t">Docker</span><br><span class="t">Agents and governance · R&amp;D prototype</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
-      <div class="r-fig"><span class="n">5 of 5</span><span class="l">agents got through</span><span class="act">Prototype</span></div>
+      <div class="r-fig"><span class="n">5 of 5</span><span class="l">agents got through</span></div>
       <div class="sheet">
       <div class="r-slides">
         <div class="slider" data-slider>
@@ -558,16 +563,16 @@ try {
         <button type="button" role="tab" id="t-career" aria-selected="false" aria-controls="p-career"><i class="ph">( Career 16 yrs )</i></button>
       </div>
       <div class="panel" id="p-about" role="tabpanel" aria-labelledby="t-about" tabindex="0">
-        <p>Design leader for developer platforms and AI products. I make complicated systems feel clear, for the people using them and the agents acting inside them.</p>
+        <p>Design leader for developer platforms and AI products. I make complicated systems feel clear for the people using them and the agents acting inside them.</p>
         <p><i class="ph">( Seeking )</i><br>Director · Senior Design Manager</p>
-        <p><i class="ph">( Most recently )</i><br>Senior Product Design Manager, Docker, 2024–2026. Previously Facebook, DigitalOcean, Nokia, Wikia and Neighborland.</p>
+        <p><i class="ph">( Most recently )</i><br>Senior Product Design Manager, Docker, 2024–2026.<br>Previously Facebook, DigitalOcean, Nokia, Wikia and Neighborland.</p>
         <div class="nums">
           <p><i class="ph">( By the numbers )</i></p>
-          <div>$13.6M net-new ARR from consolidated plans, 122% of target, Docker</div>
-          <div>$3.5M in enterprise churn risk taken off the table, Docker</div>
-          <div>75K+ subscriptions moved to new plans, every change shown before it was charged, Docker</div>
-          <div>8 → 16 designers, with a new layer of design leads I built, DigitalOcean</div>
-          <div>25 fact-checking partners across 14 countries, Facebook</div>
+          <div>$13.6M net-new ARR from consolidated plans, 122% of target, <span class="gray">Docker</span></div>
+          <div>$3.5M in enterprise churn risk taken off the table, <span class="gray">Docker</span></div>
+          <div>75K+ subscriptions moved to new plans, every change shown before it was charged, <span class="gray">Docker</span></div>
+          <div>8 → 16 designers, with a new layer of design leads I built, <span class="gray">DigitalOcean</span></div>
+          <div>25 fact-checking partners across 14 countries, <span class="gray">Facebook</span></div>
         </div>
         <p><i class="ph">( Contact )</i><br><a class="u" href="mailto:hi@earlc.com">hi@earlc.com</a><br><a class="u" href="https://www.linkedin.com/in/theearlcarlson/" target="_blank" rel="noopener">LinkedIn</a><br><a class="u" href="resume.html">Resume</a></p>
         <p>Ann Arbor, MI<br>Remote</p>
@@ -579,7 +584,7 @@ try {
       </div>
       <div class="side-foot">
         <span class="pf"><img data-inkpush data-ink-r="0.34" src="assets/portrait-light.jpg" alt="Earl Carlson in a cap and white t-shirt, in black and white"><canvas aria-hidden="true"></canvas></span>
-        <p>Earl Carlson<br>Ann Arbor<br><span class="gray">© 2026</span></p>
+        <p>Earl Carlson<br><span class="gray">© 2026</span></p>
       </div>
     </div>
   </aside>
@@ -784,7 +789,7 @@ try {
       // feDisplacementMap samples from P + scale*(C - .5): pull from toward the pointer so the ink is pushed outward
       var ox = Math.max(-1, Math.min(1, (-ux * .22 + nx * .95) * f)), oy = Math.max(-1, Math.min(1, (-uy * .22 + ny * .95) * f)), o = (y * N + x) * 4;
       im.data[o] = Math.round(128 + ox * 127); im.data[o + 1] = Math.round(128 + oy * 127); im.data[o + 2] = 128; im.data[o + 3] = 255;
-      mim.data[o] = mim.data[o + 1] = mim.data[o + 2] = 255; mim.data[o + 3] = Math.round(255 * Math.min(1, f * 3.2));
+      mim.data[o] = mim.data[o + 1] = mim.data[o + 2] = 255; mim.data[o + 3] = f > .06 ? 255 : 0;   // hard edge (#204): a soft one laid faint wet ink over the crisp letters
     }
     c2.putImageData(im, 0, 0); m2.putImageData(mim, 0, 0);
     var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
@@ -836,7 +841,7 @@ try {
         n.setAttribute("width", (2 * R).toFixed(1)); n.setAttribute("height", (2 * R).toFixed(1));
       });
       var sc = (R * 0.5 * a).toFixed(2); d0.setAttribute("scale", "-" + sc); d1.setAttribute("scale", sc);
-      mk.setAttribute("slope", Math.min(1, a).toFixed(3)); gb.setAttribute("stdDeviation", (R * 0.023 * a).toFixed(2)); sb.setAttribute("stdDeviation", (R * 0.03 * a).toFixed(2));
+      mk.setAttribute("slope", a > .001 ? "1" : "0"); gb.setAttribute("stdDeviation", (R * 0.023 * a).toFixed(2)); sb.setAttribute("stdDeviation", (R * 0.03 * a).toFixed(2));
       var w = el.offsetWidth, h = el.offsetHeight; // neutral image covers the whole filter region
       flat.setAttribute("x", (-0.2 * w).toFixed(1)); flat.setAttribute("y", (-0.3 * h).toFixed(1));
       flat.setAttribute("width", (1.4 * w).toFixed(1)); flat.setAttribute("height", (1.6 * h).toFixed(1));
@@ -987,7 +992,7 @@ try {
     var dy = e.clientY - py, prev = py; py = e.clientY;
     if (window.__settling) return;                 // nothing moves while the page is still settling in
     // row rules: one push when the pointer passes through, in the direction it was travelling
-    if (dy) document.querySelectorAll("#work .row").forEach(function (row) {
+    if (dy) document.querySelectorAll("#work .row, #work .close").forEach(function (row) {
       var r = row.getBoundingClientRect(), y = r.top + .5;
       if ((prev - y) * (e.clientY - y) > 0 || e.clientX < r.left || e.clientX > r.right) return;
       if (!row._pid) row._pid = ++uid;
@@ -1083,7 +1088,7 @@ try {
    Only with a mouse; touch and pen keep the system behaviour. Delete this script to bring the normal cursor back. */
 (function () {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  var CLICK = "a[href], button:not(#t-about), [role=button], .frame";   // the name stays a plus
+  var CLICK = "a[href], button:not(#t-about), [role=button], .frame";   // the name is not clickable, so it stays an ×
   var css = document.createElement("style");
   css.textContent =
     "html.cx, html.cx * { cursor: none !important; }" +
@@ -1094,7 +1099,8 @@ try {
     "#cx i::before, #cx i::after { content: ''; position: absolute; background: #fff; }" +
     "#cx i::before { left: 8px; top: 0; width: 1px; height: 17px; }" +
     "#cx i::after { top: 8px; left: 0; height: 1px; width: 17px; }" +
-    "#cx.hot i { transform: rotate(45deg); }" +
+    "#cx i { transform: rotate(45deg); }" +   // an × at rest
+    "#cx.hot i { transform: none; }" +   // turns back into a plus over anything clickable
     "@media (prefers-reduced-motion: reduce) { #cx i { transition: none; } }";
   document.head.appendChild(css);
   var c = document.createElement("div"); c.id = "cx"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<i></i>";
