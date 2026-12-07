@@ -1046,7 +1046,7 @@ try {
    Only with a mouse; touch and pen keep the system behaviour. Delete this script to bring the normal cursor back. */
 (function () {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  var CLICK = "a[href], button:not(#t-about), [role=button], #mark h1, .frame";
+  var CLICK = "a[href], button:not(#t-about), [role=button], .frame";   // the name stays a plus
   var css = document.createElement("style");
   css.textContent =
     "html.cx, html.cx * { cursor: none !important; }" +

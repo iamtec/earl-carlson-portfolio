@@ -1806,9 +1806,27 @@ if (document.documentElement.classList.contains("pre-case")) document.body.class
     })(t0);
   }
   // accordion: the sheet's height glides open while its thumbnail dissolves into ink that pours into the sheet, each
-  // particle landing as the opening edge reaches it; closing runs the other way, folding up into the thumbnail
+  // drop landing as the opening edge reaches it; closing runs the other way, folding up into the thumbnail.
+  // Drops are drawn on a half-size layer and run through a gooey filter (blur, then a hard alpha cut, like the hero's
+  // ink blob), so neighbouring drops pool into wet ink instead of reading as pixels.
   function sstep(p) { return p * p * (3 - 2 * p); }
   function unstep(v) { var lo = 0, hi = 1; for (var k = 0; k < 18; k++) { var m = (lo + hi) / 2; if (sstep(m) < v) lo = m; else hi = m; } return (lo + hi) / 2; }
+  var gsv = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  gsv.setAttribute("width", "0"); gsv.setAttribute("height", "0"); gsv.setAttribute("aria-hidden", "true"); gsv.style.position = "absolute";
+  gsv.innerHTML = '<filter id="ink-goo" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.5"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter>' +
+    '<filter id="ink-goo-full" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter>';
+  document.body.appendChild(gsv);
+  var inkc = document.createElement("canvas"), ik = inkc.getContext("2d");
+  ik.filter = "url(#ink-goo)"; var gooCanvas = String(ik.filter).indexOf("ink-goo") >= 0; ik.filter = "none";
+  function inkBegin() {
+    if (!gooCanvas) { fx.clearRect(0, 0, innerWidth, innerHeight); return fx; }
+    ik.setTransform(1, 0, 0, 1, 0, 0); ik.clearRect(0, 0, inkc.width, inkc.height); ik.setTransform(.5, 0, 0, .5, 0, 0); return ik;
+  }
+  function inkEnd() {
+    if (!gooCanvas) return;
+    fx.clearRect(0, 0, innerWidth, innerHeight); fx.filter = "url(#ink-goo)"; fx.drawImage(inkc, 0, 0, innerWidth, innerHeight); fx.filter = "none";
+  }
+
   // particles of the thumbnail alone (its border too), captured from the summary row and kept inside the thumb's box
   function capThumb(det) {
     var th = det.querySelector(".acc-thumb"), sm = det.querySelector("summary"); if (!th) return null;
@@ -1819,67 +1837,101 @@ if (document.documentElement.classList.contains("pre-case")) document.body.class
     Q.tiles = P.tiles.filter(function (t) { return t.x >= r.left - 2 && t.x <= r.right && t.y >= r.top - 2 && t.y <= r.bottom; });
     return Q;
   }
-  // draw particles between their place in the sheet (age 0) and a scatter point inside the thumbnail (age 1)
-  function drawMorph(P, ages, tAges, src) {
-    var n = P.x.length, last = -1, s = P.s;
+
+  // a wet drop: a head and a tapering tail back along its path, added to the current path (filled per colour run)
+  function drop(g, x, y, tx, ty, r) {
+    if (r < .4) return;
+    g.moveTo(x + r, y); g.arc(x, y, r, 0, 6.2832);
+    var mx = (x + tx) / 2, my = (y + ty) / 2, r2 = r * .78, r3 = r * .52;
+    if ((tx - x) * (tx - x) + (ty - y) * (ty - y) > r * r * .5) {
+      g.moveTo(mx + r2, my); g.arc(mx, my, r2, 0, 6.2832);
+      g.moveTo(tx + r3, ty); g.arc(tx, ty, r3, 0, 6.2832);
+    }
+  }
+  function tile(g, t, x, y, a) {
+    var k = 1 - .82 * a, tw = t.w * k, th = t.h * k;
+    if (a > 0 && g.roundRect) { g.save(); g.beginPath(); g.roundRect(x, y, tw, th, Math.min(tw, th) / 2 * Math.min(1, a * 6)); g.clip(); g.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, x, y, tw, th); g.restore(); }
+    else g.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, x, y, tw, th);
+  }
+
+  // where a sheet particle is at age a: 0 = its place in the sheet, 1 = a scatter point inside the thumbnail
+  function morphAt(x, y, a, k, src) {
+    var e = sstep(a), sx = src.left + rnd(k, 11) * src.width, sy = src.top + rnd(k, 12) * src.height;
+    var bend = Math.sin(a * Math.PI) * (24 + rnd(k, 13) * 90), th = flow(x, y) + rnd(k, 14) * 2.4;
+    var X = x + (sx - x) * e + Math.cos(th) * bend, Y = y + (sy - y) * e + Math.abs(Math.sin(th)) * bend * .5;
+    return [X, Math.max(src.top, Y)];
+  }
+  // dir: +1 when drops travel from the thumbnail into the sheet (age falling), -1 the other way
+  function drawMorph(g, P, ages, tAges, src, dir) {
+    var n = P.x.length, last = -1, s = P.s, open = false;
     for (var i = 0; i < n; i++) {
       var a = ages[i]; if (a <= 0 || a >= 1) continue;
-      var x = P.x[i], y = P.y[i], e = sstep(a), sx = src.left + rnd(i, 11) * src.width, sy = src.top + rnd(i, 12) * src.height;
-      var bend = Math.sin(a * Math.PI) * (24 + rnd(i, 13) * 90), th = flow(x, y) + rnd(i, 14) * 2.4;
-      x += (sx - x) * e + Math.cos(th) * bend; y += (sy - y) * e + Math.abs(Math.sin(th)) * bend * .5;
-      if (y < src.top) y = src.top;
-      if (P.c[i] !== last) { last = P.c[i]; fx.fillStyle = P.pal[last]; }
-      fx.globalAlpha = a > .82 ? (1 - a) / .18 : Math.min(1, a / .06);
-      var z = s * (1 - .45 * a); fx.beginPath(); fx.arc(x + z / 2, y + z / 2, z * .62, 0, 6.2832); fx.fill();
+      if (P.c[i] !== last) { if (open) g.fill(); last = P.c[i]; g.fillStyle = P.pal[last]; g.beginPath(); open = true; }
+      var h = morphAt(P.x[i], P.y[i], a, i, src), tl = morphAt(P.x[i], P.y[i], Math.max(0, Math.min(1, a + dir * .07)), i, src);
+      // drops swell in flight and thin out to nothing as they leave the thumbnail or settle into the sheet
+      var r = (2.4 + s * .35) * (.7 + .6 * Math.sin(a * Math.PI)) * Math.min(1, a / .1) * (a > .84 ? (1 - a) / .16 : 1);
+      drop(g, h[0], h[1], tl[0], tl[1], r);
     }
+    if (open) g.fill();
     P.tiles.forEach(function (t, j) {
       var a = tAges[j]; if (a <= 0 || a >= 1) return;
-      var x = t.x, y = t.y, e = sstep(a), sx = src.left + rnd(j, 15) * src.width, sy = src.top + rnd(j, 16) * src.height;
-      var bend = Math.sin(a * Math.PI) * (20 + rnd(j, 17) * 70), th = flow(x, y);
-      x += (sx - x) * e + Math.cos(th) * bend; y += (sy - y) * e + Math.abs(Math.sin(th)) * bend * .5;
-      if (y < src.top) y = src.top;
-      var k = 1 - .82 * a, tw = t.w * k, th2 = t.h * k;
-      fx.globalAlpha = a > .82 ? (1 - a) / .18 : 1;
-      if (fx.roundRect) { fx.save(); fx.beginPath(); fx.roundRect(x, y, tw, th2, Math.min(tw, th2) / 2 * Math.min(1, a * 6)); fx.clip(); fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, x, y, tw, th2); fx.restore(); }
-      else fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, x, y, tw, th2);
+      var q = morphAt(t.x, t.y, a, j + 7919, src);
+      g.globalAlpha = a > .84 ? (1 - a) / .16 : 1; tile(g, t, q[0], q[1], a); g.globalAlpha = 1;
     });
-    fx.globalAlpha = 1;
   }
-  // the thumbnail's own ink: age 0 in place, 1 drifted down toward the sheet and gone
-  function drawThumb(P, ageAt, to, src) {
-    var n = P.x.length, last = -1, s = P.s;
+  // the thumbnail's own ink: age 0 in place, 1 run down toward the sheet and gone
+  function drawThumb(g, P, ageAt, to, src) {
+    var n = P.x.length, last = -1, s = P.s, open = false;
     function move(x, y, a, k) {
       var dx = to.x - x, dy = to.y - y, d = Math.hypot(dx, dy) || 1, reach = (30 + rnd(k, 21) * 150) * a * a;
       var sway = Math.sin(flow(x, y) + rnd(k, 22) * 3) * 28 * a;
-      x += dx / d * reach + sway; y += Math.max(0, dy / d) * reach + rnd(k, 23) * 18 * a;
-      return [x, Math.max(src.top, y)];
+      return [x + dx / d * reach + sway, Math.max(src.top, y + Math.max(0, dy / d) * reach + rnd(k, 23) * 18 * a)];
     }
     for (var i = 0; i < n; i++) {
       var a = ageAt(i); if (a >= 1) continue;
+      if (P.c[i] !== last) { if (open) g.fill(); last = P.c[i]; g.fillStyle = P.pal[last]; g.beginPath(); open = true; }
       var q = move(P.x[i], P.y[i], a, i);
-      if (P.c[i] !== last) { last = P.c[i]; fx.fillStyle = P.pal[last]; }
-      fx.globalAlpha = 1 - a * a; var z = s * (1 - .5 * a);
-      if (a <= 0) fx.fillRect(q[0], q[1], z, z); else { fx.beginPath(); fx.arc(q[0] + z / 2, q[1] + z / 2, z * .62, 0, 6.2832); fx.fill(); }
+      if (a <= 0) { g.rect(q[0], q[1], s, s); continue; }
+      var tq = move(P.x[i], P.y[i], Math.max(0, a - .08), i);
+      drop(g, q[0] + s / 2, q[1] + s / 2, tq[0] + s / 2, tq[1] + s / 2, (2.2 + s * .35) * (1 - a * a));
     }
+    if (open) g.fill();
     P.tiles.forEach(function (t, j) {
       var a = ageAt(j + 7919); if (a >= 1) return;
-      var q = move(t.x, t.y, a, j + 7919), k = 1 - .7 * a, tw = t.w * k, th = t.h * k;
-      fx.globalAlpha = 1 - a * a;
-      if (a > 0 && fx.roundRect) { fx.save(); fx.beginPath(); fx.roundRect(q[0], q[1], tw, th, Math.min(tw, th) / 2 * Math.min(1, a * 8)); fx.clip(); fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, q[0], q[1], tw, th); fx.restore(); }
-      else fx.drawImage(t.img, t.sx, t.sy, t.sw, t.sh, q[0], q[1], tw, th);
+      var q = move(t.x, t.y, a, j + 7919); tile(g, t, q[0], q[1], a);
     });
-    fx.globalAlpha = 1;
   }
+  // the moving edge of the sheet as a wet line of ink: uneven thickness, gaps, and the odd drip
+  function wetEdge(g, left, right, y, t, k, col) {
+    if (k <= .02 || y < -10 || y > innerHeight + 10) return;
+    g.fillStyle = col; g.beginPath();
+    for (var x = left; x <= right; x += 4) {
+      var nz = Math.sin(x * .031 + t * .004) + .6 * Math.sin(x * .073 - t * .006) + .8 * Math.sin(x * .0113 + 3);
+      var r = (1.4 + 1.5 * nz) * k; if (r < .5) continue;
+      var cy = y + Math.sin(x * .05 + t * .01) * 2.2;
+      g.moveTo(x + r, cy); g.arc(x, cy, r, 0, 6.2832);
+      var cell = Math.floor(x / 4);
+      if (rnd(cell, 31) > .955) { // a drip hanging off the edge
+        var len = (6 + rnd(cell, 32) * 20) * k;
+        for (var dy = 2; dy < len; dy += 2.5) { var dr = r * (1 - dy / len * .55) + .6; g.moveTo(x + dr, cy + dy); g.arc(x, cy + dy, dr, 0, 6.2832); }
+      }
+    }
+    g.fill();
+  }
+
   function accFx(det, opening) {
     var el = det.querySelector(".spread");
     if (!el || noMotion || busy) { det.open = opening; return; }
     busy = true;
     var dpr = Math.min(2, window.devicePixelRatio || 1); fxc.width = innerWidth * dpr; fxc.height = innerHeight * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    inkc.width = Math.ceil(innerWidth / 2); inkc.height = Math.ceil(innerHeight / 2);
+    if (!gooCanvas) fxc.style.filter = "url(#ink-goo-full)";
     var thumb = det.querySelector(".acc-thumb"), src = thumb.getBoundingClientRect();
     if (!src.width) { var sr = det.querySelector("summary").getBoundingClientRect(); src = { left: sr.right - 80, top: sr.top, width: 60, height: sr.height }; }
     var T = capThumb(det), tc = { x: src.left + src.width / 2, y: src.top + src.height / 2 };
-    var mq = el.style.marginTop; det.open = true; el.style.cssText = "";
-    var H = el.offsetHeight, M = parseFloat(getComputedStyle(el).marginTop) || 0, top = el.getBoundingClientRect().top;
+    det.open = true; el.style.cssText = "";
+    var H = el.offsetHeight, M = parseFloat(getComputedStyle(el).marginTop) || 0, er = el.getBoundingClientRect(), top = er.top;
+    var inkCol = getComputedStyle(document.body).color;
     var P = (el.style.opacity = "0", capture(el)); el.style.opacity = "";
     var n = P.x.length, nt = P.tiles.length, tl = new Float32Array(n), fl = new Float32Array(n), tt = new Float32Array(nt), ft = new Float32Array(nt);
     var ages = new Float32Array(n), tAges = new Float32Array(nt);
@@ -1892,32 +1944,33 @@ if (document.documentElement.classList.contains("pre-case")) document.body.class
     function setEdge(f) { // f: 0 shut, 1 open
       var h = H * f; el.style.height = h.toFixed(1) + "px"; el.style.marginTop = (M * f).toFixed(1) + "px";
       el.style.webkitMaskImage = el.style.maskImage = f >= 1 ? "" : "linear-gradient(to bottom, #000 " + Math.max(0, h - FEATHER).toFixed(1) + "px, transparent " + h.toFixed(1) + "px)";
+      return h;
     }
-    var END = opening ? T0 + D + 40 : T0 + D + 560, t0 = performance.now();
+    var END = opening ? T0 + D + 40 : T0 + D + 560, t0 = performance.now(), t = 0;
     var thumbOut = function (i) { var d = rnd(i, 2) * 90, life = 260 + rnd(i, 4) * 180; return Math.max(0, Math.min(1, (t - d) / life)); };
     var thumbIn = function (i) { var d = rnd(i, 6) * 110, life = 200 + rnd(i, 8) * 140; return Math.max(0, Math.min(1, 1 - (t - (END - 470) - d) / life)); };
     // where the sheet is: the thumbnail's ink heads here on open and comes back from here on close
     var sheetPt = { x: tc.x - Math.min(260, innerWidth * .15), y: Math.min(innerHeight - 40, top + Math.min(H, innerHeight - top) * .45) };
-    var t = 0;
     fxc.style.display = "block";
     (function frame(now) {
-      t = now - t0; fx.clearRect(0, 0, innerWidth, innerHeight);
-      var p = Math.max(0, Math.min(1, (t - T0) / D)), f = opening ? sstep(p) : 1 - sstep(p);
-      setEdge(f);
+      t = now - t0;
+      var p = Math.max(0, Math.min(1, (t - T0) / D)), f = opening ? sstep(p) : 1 - sstep(p), h = setEdge(f), g = inkBegin();
       if (opening) {
-        if (T) drawThumb(T, thumbOut, sheetPt, src);
+        if (T) drawThumb(g, T, thumbOut, sheetPt, src);
         // in flight from the thumbnail, landing as the edge reaches them
         for (var i = 0; i < n; i++) ages[i] = Math.min(1, (tl[i] - t) / Math.min(fl[i], Math.max(60, tl[i])));
         for (var j = 0; j < nt; j++) tAges[j] = Math.min(1, (tt[j] - t) / Math.min(ft[j], Math.max(60, tt[j])));
       } else {
         for (var i2 = 0; i2 < n; i2++) ages[i2] = (t - tl[i2]) / fl[i2];
         for (var j2 = 0; j2 < nt; j2++) tAges[j2] = (t - tt[j2]) / ft[j2];
-        if (T && t > END - 470) drawThumb(T, thumbIn, sheetPt, src);
+        if (T && t > END - 470) drawThumb(g, T, thumbIn, sheetPt, src);
       }
-      drawMorph(P, ages, tAges, src);
+      drawMorph(g, P, ages, tAges, src, opening ? 1 : -1);
+      wetEdge(g, er.left, er.right, top + h - FEATHER * .35, t, Math.sin(p * Math.PI), inkCol);
+      inkEnd();
       if (t < END) return requestAnimationFrame(frame);
       el.style.cssText = ""; if (!opening) det.open = false;
-      fx.clearRect(0, 0, innerWidth, innerHeight); fxc.style.display = "none"; busy = false;
+      fx.clearRect(0, 0, innerWidth, innerHeight); fxc.style.display = "none"; fxc.style.filter = ""; busy = false;
     })(t0);
   }
   if (document.querySelector("details.acc")) {
