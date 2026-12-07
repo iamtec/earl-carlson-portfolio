@@ -180,7 +180,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :root { --pad: 24px; --col: 28px; --stamp: #f0507a; }
 body { line-height: 1.18; }
 #container { column-gap: 56px; }
-.bar, .row { grid-template-columns: 110px minmax(0, 3fr) 22vw minmax(0, 4fr) 120px; }
+.bar, .row { grid-template-columns: 168px minmax(0, 3fr) 22vw minmax(0, 4fr) 120px; }   /* 140px thumbnail + the column gap; was 110px */
 .bar span, .r-thumb, .r-title, .r-notes { padding-right: var(--col); }
 .bar span:last-child { padding-right: 0; }
 .r-slides { margin-right: var(--col); }
@@ -190,7 +190,7 @@ body { line-height: 1.18; }
 .career { column-gap: 16px; }
 .toggles { column-gap: 16px; }
 .side-foot { column-gap: 16px; }
-.close { grid-template-columns: 110px minmax(0, 1fr) auto; }
+.close { grid-template-columns: 168px minmax(0, 1fr) auto; }
 
 /* ---- 01c: hover states from 1a ---- */
 /* links fill with ink */
@@ -200,6 +200,12 @@ body { line-height: 1.18; }
 /* a pink marker draws in under the project title */
 .r-title .t:first-child { display: inline; background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 100% / 0% 1px; padding-bottom: 1px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .35s cubic-bezier(.2, .7, .2, 1); }
 .r-title .t:first-child + .t { margin-top: 2px; }
+/* the dates and role line under each title is hidden for this round (#216): delete this rule to bring it back */
+.r-title br, .r-title br + .t { display: none; }
+/* thumbnails are 140 x 120 on desktop; was 4:3 at the column width */
+@media (min-width: 1001px) { .r-thumb img, .r-thumb .blank { width: 140px; height: 120px; aspect-ratio: auto; } }
+/* the company line under each title is gray, like the figure labels (#214) */
+.r-title .t:first-child + .t { color: var(--gray); }
 /* title underline switched off; restore this rule to bring it back:
    .row:hover .r-title .t:first-child, .row.open .r-title .t:first-child, .r-title button:focus-visible .t:first-child { background-size: 100% 1px; } */
 .toggles button:hover { background: var(--ink); color: var(--paper); }
@@ -220,7 +226,7 @@ body { line-height: 1.18; }
 .r-fig { grid-column: 5; grid-row: 1; }
 /* + Open is hidden for now (rows still open on click): delete this rule to bring it back */
 .r-tog { display: none !important; }
-.sheet { grid-column: 1 / -1; display: none; grid-template-columns: 110px minmax(0, 3fr) 22vw minmax(0, 4fr) 120px; margin-top: 22px; padding-bottom: 12px; }
+.sheet { grid-column: 1 / -1; display: none; grid-template-columns: 168px minmax(0, 3fr) 22vw minmax(0, 4fr) 120px; margin-top: 22px; padding-bottom: 12px; }
 .row.open .sheet { display: grid; }
 .sheet .r-slides { grid-column: 2 / 4; grid-row: 1; }
 .sheet .r-notes { grid-column: 4 / 6; grid-row: 1; }
@@ -331,7 +337,8 @@ try {
     <!-- 0. How I lead (first, for hiring managers) -->
     <article class="row" id="how">
       <div class="r-thumb"><span class="blank"><i class="ph">( 12 people )</i></span></div>
-      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">I put the people closest to the work in charge</span><span class="t">How I lead</span><br><span class="t">Docker · DigitalOcean</span></button></h2></div>
+      <div class="r-title"><h2><!-- was: <span class="t">I put the people closest to the work in charge</span><span class="t">How I lead</span><br><span class="t">Docker · DigitalOcean</span> (#215) -->
+      <button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">How I lead</span><span class="t">Docker • DigitalOcean</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
       <div class="r-fig"><span class="n">12</span><span class="l">person org at peak</span></div>
       <div class="sheet">
@@ -665,6 +672,7 @@ try {
     for (var i = pal.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = pal[i]; pal[i] = pal[j]; pal[j] = t; }
     document.querySelectorAll(".row").forEach(function (row, k) { row.style.setProperty("--edge", pal[k % pal.length]); });
   })();
+  document.querySelectorAll(".frame .slide:first-of-type img").forEach(function (im) { im.loading = "eager"; });
   function reveal(row) {
     var sheet = row.querySelector(".sheet"), frame = sheet.querySelector(".frame"), notes = sheet.querySelector(".r-notes");
     var h = sheet.offsetHeight;
@@ -672,14 +680,24 @@ try {
     if (frame) {
       var bord = frame.querySelector(".bord");
       frame.animate([{ transform: "scale(.6)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE });
-      frame.querySelectorAll(".slide img, .slide .card").forEach(function (im) { im.animate([{ transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE }); });
       // the pictures are letterboxed (contain, top-aligned), so fit the border and the clip to the picture itself
       var on = frame.querySelector(".slide.on img"), fw = frame.clientWidth, fh = frame.clientHeight, box = { l: 0, t: 0, w: fw, h: fh };
+      var known = !on || !!on.naturalWidth;   // a picture still loading has no size yet: skip the border rather than guess it (#217)
       if (on && on.naturalWidth) {
         var k = Math.min(fw / on.naturalWidth, fh / on.naturalHeight);
         box.w = on.naturalWidth * k; box.h = on.naturalHeight * k; box.l = (fw - box.w) / 2; box.t = 0;
       }
-      if (bord) {
+      // the photo shrinks about the picture's own centre, not the frame's, so a letterboxed picture stays inside its
+      // border instead of sliding up past it partway through (#218)
+      var mid = (box.l + box.w / 2) + "px " + (box.t + box.h / 2) + "px";
+      frame.querySelectorAll(".slide img, .slide .card").forEach(function (im) {
+        im.style.transformOrigin = im.tagName === "IMG" ? mid : "";
+        im.animate([{ transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE });
+      });
+      // only pictures that fill their frame get the closing border: on a letterboxed one (the Facebook phone, Nokia)
+      // it drew stray lines across the picture partway through (#217/#218)
+      var fills = box.w > fw - 2 && box.h > fh - 2;
+      if (bord && known && fills) {
         bord.style.left = box.l + "px"; bord.style.top = box.t + "px"; bord.style.width = box.w + "px"; bord.style.height = box.h + "px"; bord.style.inset = "auto";
         var bw = Math.min(100, box.w * .22, box.h * .22);
         bord.animate([{ borderWidth: bw + "px" }, { borderWidth: "0px" }], { duration: 1400, easing: EASE });
