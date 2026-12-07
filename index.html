@@ -163,11 +163,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .side-foot .pf canvas { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); pointer-events: none;
   mix-blend-mode: overlay; opacity: 0; filter: blur(3px); transition: opacity .9s cubic-bezier(.19, 1, .22, 1); }
 .side-foot .pf:hover canvas { opacity: .85; }
-/* the portrait and name stay put in the bottom-right corner of the window (#197); was the foot of the sticky column */
-@media (min-width: 821px) {
-  .side-foot { position: fixed; right: var(--pad); bottom: var(--pad); width: var(--side); padding: 0; z-index: 20; background: var(--paper); }
-  .panel { padding-bottom: calc(96px + 2 * var(--pad)); }
-}
+/* name on the left, right-aligned against the portrait on the right */
+.side-foot { grid-template-columns: minmax(0, 1fr) 96px; }
+.side-foot p { order: -1; text-align: right; }
 
 /* ---- below the index ---- */
 .close { border-top: 1px solid var(--ink); padding-top: 10px; margin-top: 40px; display: grid; grid-template-columns: 125px minmax(0, 1fr) auto; }
