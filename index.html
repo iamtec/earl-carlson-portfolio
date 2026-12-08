@@ -1165,5 +1165,28 @@ try {
   document.documentElement.addEventListener("mouseleave", function () { c.classList.remove("on"); });
 })();
 </script>
+<!-- TEMP-SHOW-ALL: remove this whole block before launch -->
+<style>
+#tmp-show-all { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) rotate(-2deg); z-index: 99999; padding: 18px 28px; font: 800 22px/1.1 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #000; background: repeating-linear-gradient(45deg, #ff0 0 18px, #000 18px 36px); border: 6px solid #f0f; border-radius: 0; box-shadow: 0 0 0 6px #0f0, 0 12px 40px rgba(255,0,255,.6); cursor: pointer; animation: tmpShout .6s steps(2) infinite; }
+#tmp-show-all span { background: #f0f; color: #fff; padding: 4px 10px; }
+@keyframes tmpShout { 50% { transform: translateX(-50%) rotate(2deg) scale(1.06); } }
+</style>
+<button type="button" id="tmp-show-all"><span>⚠ TEMP · Show all ⚠ remove me</span></button>
+<script>
+(function () {
+  var b = document.getElementById("tmp-show-all"), on = false;
+  b.addEventListener("click", function () {
+    on = !on;
+    document.querySelectorAll("article.row").forEach(function (r) {
+      r.classList.remove("closing");
+      r.classList.toggle("open", on);
+      var t = r.querySelector(".r-title button");
+      if (t) t.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    b.firstChild.textContent = on ? "⚠ TEMP · Close all ⚠ remove me" : "⚠ TEMP · Show all ⚠ remove me";
+  });
+})();
+</script>
+<!-- /TEMP-SHOW-ALL -->
 </body>
 </html>
