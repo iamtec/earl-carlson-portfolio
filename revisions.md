@@ -1,7 +1,7 @@
 # Portfolio revisions: from the Dec 2026 ChatGPT review
 
-The draft is in `revised.html`. It has the same markup, styles and scripts as `index.html`; only the copy, captions, figures and stand-ins changed.
-`index.html` is untouched. Nothing goes live until you copy what you like across.
+**2026-12-10: the draft is now the main page.** `revised.html` became `index.html`; the old main page is kept, frozen, as
+`index-previous.html`, and `revised.html` redirects to `index.html`. Below, "revised.html" means today's `index.html`.
 
 ## The one big idea
 

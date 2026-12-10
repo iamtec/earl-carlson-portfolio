@@ -4,12 +4,14 @@ A static, single-page portfolio in the "lab report" print direction. No build st
 
 ## Structure
 
-- `index.html` — the main site (was layout trial 01c): name, project accordion and pinned About/Career
-  column. Styles and scripts are inline. `layouts/01c.html` now just redirects here.
-- `revised.html` — draft of `index.html` with the content changes from the Dec 2026 portfolio review, plus gray lead-ins,
-  a fade-and-rise open, and a lightbox for row pictures. Not linked from the site. The change list and open questions are in `revisions.md`.
-- `revised-docker-alt.html` — `revised.html` with an alternative open Docker row (notes left, pictures right, a short gray
-  rule above, more room around it), kept for comparison. See the CSS block marked #230.
+- `index.html` — the main site: name, project accordion and pinned About/Career column. Styles and scripts are inline.
+  Since 2026-12-10 this is the former `revised.html` (content changes from the Dec 2026 portfolio review, gray lead-ins,
+  a fade-and-rise open, a lightbox for row pictures). The change list and open questions are in `revisions.md`.
+  `layouts/01c.html` redirects here, and so does `revised.html`.
+- `index-previous.html` — the main page as it stood on 2026-12-10 before the switch. Frozen, noindex, for reference.
+- `revised-docker-alt.html` — the 2026-12-10 `index.html` with an alternative open Docker row (notes left, pictures right,
+  a short gray rule above, more room around it). Frozen for comparison; see the CSS block marked #230.
+- `todo.js` — TEMP launch to-do panel (slide-out tab on the right). Remove it with the TEMP-SHOW-ALL block before launch.
 - `lab-report.html` — the previous "lab report" site: homepage plus four case studies, shown by URL hash
   (`#docker`, `#digitalocean`, `#facebook`, `#nokia-rebel`). The layout trials link to it for case studies.
 - `one-page.html`, `layouts/` — other versions and layout trials, still live.

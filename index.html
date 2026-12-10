@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Earl Carlson - Design Leader</title>
+<!-- index.html: the main site. Became the main page on 2026-12-10; until then it was revised.html, the draft with the
+     content changes from the Dec 2026 portfolio review (see revisions.md). The page it replaced is index-previous.html. -->
 <meta name="description" content="Earl Carlson, product design leader for developer platforms and AI products.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,11 +140,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* notes: a colophon */
 .notes p + p { margin-top: 1.1em; }
+/* TEMP: Earl's own reminder badges (#249, #252, #253). Delete this and every <p class="todo"> before launch */
+.todo span { display: inline-block; padding: 2px 8px; background: #d0021b; color: #fff; font-size: 12px; line-height: 1.4; }
 .notes .spec { margin-top: 1.1em; }
 .notes .spec div + div { margin-top: .6em; }
 .notes dt { display: inline; }
 .notes dt::after { content: " "; }
 .notes dd { display: inline; }
+/* each lead-in is gray, the text after it black (#224) */
+.notes dt { color: var(--gray); }
 
 /* ---- side column: pinned, with two toggles ---- */
 #side { position: relative; }
@@ -176,6 +182,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* name on the left, right-aligned against the portrait on the right */
 .side-foot { grid-template-columns: minmax(0, 1fr) 96px; }
 .side-foot p { order: -1; text-align: right; }
+/* the portrait and name sit on the underline of LinkedIn / Resume at the foot of the index (#229); was 27.5px, on the rule above it */
+@media (min-width: 821px) { .side-foot { padding-bottom: 0; } }
 
 /* ---- below the index ---- */
 .close { border-top: 1px solid var(--ink); padding-top: 10px; margin-top: 40px; display: grid; grid-template-columns: 125px minmax(0, 1fr) auto; }
@@ -311,6 +319,28 @@ body:has(.glow.off) { padding-bottom: 0; }
   body, #landing { transition: none; }
   .row:hover .r-fig .act::before, .row.open .r-fig .act::before { animation: none; }
 }
+/* ---- lightbox: click a picture in an open row to skim the row's pictures full screen ---- */
+#lb { position: fixed; inset: 0; z-index: 1000; background: var(--paper); display: none; opacity: 0; transition: opacity .25s ease;
+  grid-template-rows: auto minmax(0, 1fr) auto auto; row-gap: 14px; padding: 15px var(--pad) 18px; }
+#lb.on { display: grid; }
+#lb.in { opacity: 1; }
+#lb .lb-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
+#lb .lb-top .t { color: var(--gray); }
+#lb .lb-close { text-transform: uppercase; }
+#lb .lb-stage { position: relative; min-height: 0; cursor: e-resize; }
+#lb .lb-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .18s ease; }
+#lb .lb-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 16px; }
+#lb .lb-foot .cap { color: var(--gray); }
+#lb .lb-foot button { text-transform: uppercase; }
+#lb .lb-foot button:hover, #lb .lb-close:hover { text-decoration: underline; text-underline-offset: 2px; }
+#lb .lb-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+#lb .lb-strip::-webkit-scrollbar { display: none; }
+#lb .lb-strip button { flex: none; width: 72px; height: 54px; opacity: .35; transition: opacity .2s; }
+#lb .lb-strip button.on, #lb .lb-strip button:hover { opacity: 1; }
+#lb .lb-strip img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; background: var(--wash); }
+html.lb-open, html.lb-open body { overflow: hidden; }
+@media (max-width: 820px) { #lb { padding: 12px 12px 16px; } #lb .lb-strip button { width: 56px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { #lb, #lb .lb-stage img { transition: none; } }
 </style>
 <style>html.pre-settle #mark, html.pre-settle #container { opacity: 0; }</style>
 <script>
@@ -349,28 +379,30 @@ try {
     <article class="row" id="how">
       <div class="r-thumb"><span class="blank"><i class="ph">( 12 people )</i></span></div>
       <div class="r-title"><h2><!-- was: <span class="t">I put the people closest to the work in charge</span><span class="t">How I lead</span><br><span class="t">Docker · DigitalOcean</span> (#215) -->
-      <button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">How I lead</span><span class="t">Docker • DigitalOcean</span></button></h2></div>
+      <button type="button" aria-expanded="false" aria-controls="n-how"><span class="t">Great designers don’t automatically make a great design team</span><span class="t">Docker • DigitalOcean</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
       <div class="r-fig"><span class="n">12</span><span class="l">person org at peak</span></div>
       <div class="sheet">
       <div class="r-slides">
-        <div class="slider single" data-slider>
-          <div class="frame" tabindex="0" aria-label="The product areas the Docker org covered"><span class="bord" aria-hidden="true"></span>
+        <div class="slider" data-slider>
+          <div class="frame" tabindex="0" aria-label="How I lead figures, click or press the right arrow for the next one"><span class="bord" aria-hidden="true"></span>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: a diagram. Eight Staff designers as separate dots, then the same eight connected as one practice.</p></div></figure>
             <figure class="slide"><div class="card"><span>Docker</span><ul><li>Docker Hub</li><li>Docker Desktop</li><li>Docker CLI</li><li>Accounts and Billing</li><li>Admin and AI Governance</li><li>Design System</li></ul></div></figure>
           </div>
-          <div class="s-foot"><span class="count"></span><span class="cap"><span>Six surfaces, one owner each</span></span><button type="button" class="next" tabindex="-1">Next</button></div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>From individual expertise to a connected practice</span><span>Six surfaces, one owner each</span></span><button type="button" class="next">Next</button></div>
         </div>
       </div>
       <div class="r-notes">
         <div class="notes" id="n-how">
           <p class="caps">How I lead</p>
-          <p>With eight Staff designers, reviewing harder wasn’t going to raise the bar. Giving them whole product areas would, as long as everyone was pointed at the same priorities.</p>
+          <p>At Docker I inherited eight Staff designers with deep expertise and little shared practice. Critique was thin, people worked alone, and there wasn’t much of a design culture. My bet was that a team that trusts each other enough to argue would do better work than one I critiqued harder.</p>
           <dl class="spec">
-            <div><dt>Set:</dt><dd>Direction, in executive planning with product and engineering leadership, so design priorities were the company’s priorities.</dd></div>
-            <div><dt>Clarified:</dt><dd>Who owns what. Each Staff designer owned a product area end to end; the system team owned tokens, components and primitives.</dd></div>
-            <div><dt>Grew:</dt><dd>Leaders, not just headcount: a layer of design leads at DigitalOcean; at Docker, broader scope for Staff designers and mentor pairings, one of which ended in a promotion.</dd></div>
-            <div><dt>Coached:</dt><dd>Quieter people into leading. An engineer I pushed to speak up went on to write and run the RFC for our theme reset. A designer I pushed to be more opinionated went on to lead design for a new AI product.</dd></div>
-            <div><dt>Kept:</dt><dd>A weekly critique and a shared roadmap view, so twelve people on six surfaces still read as one team.</dd></div>
+            <div><dt>A team, not a collection:</dt><dd>I took team members with complementary strengths and paired them together. Each Staff designer owned their own product area end to end, while the design systems team owned the tokens, components and primitives.</dd></div>
+            <div><dt>Disagreement on purpose:</dt><dd>My designers know their domains better than I do. I push for clarity and the way in for the user. I want their pushback, and when a call has to be made, I make it and own it.</dd></div>
+            <div><dt>Influence, not just craft:</dt><dd>I grow people’s reach, not only their work. An engineer I pushed to speak up went on to write and run the RFC for our theme reset. A Staff designer I pushed to be more opinionated went on to lead design for a new AI product. I challenged a mid-level designer to own more of the billing work and push for what felt right, and through that work he was promoted.</dd></div>
+            <div><dt>Room to struggle:</dt><dd>Knowing when to step in and when to let someone work it out. In a growth stretch I’ll let a designer feel the pressure, weighed against how much the product can afford it.</dd></div>
+            <div><dt>One team:</dt><dd>A weekly critique, a shared roadmap view, and some levity. By the time I left, the designers were talking to each other as a group and pushing back together on drive-by opinions.</dd></div>
+            <div><dt>On leadership:</dt><dd>Design excellence is a team capability, not an individual one.</dd></div>
           </dl>
         </div>
       </div>
@@ -380,7 +412,7 @@ try {
     <!-- 1. Docker: the org and Hub -->
     <article class="row" id="w-docker">
       <div class="r-thumb"><img src="assets/hub-after.jpg" alt="" loading="lazy"></div>
-      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-docker"><span class="t">Leading a senior design org through Docker’s turn to AI</span><span class="t">Docker</span><br><span class="t">2024–2026 · Senior Product Design Manager</span></button></h2></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-docker"><span class="t">Leading a design org through a moving target</span><span class="t">Docker</span><br><span class="t">2024–2026 · Senior Product Design Manager</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
       <div class="r-fig"><span class="n">6</span><span class="l">product surfaces, one design org</span><a class="act" href="one-page.html#docker">Case study</a></div>
       <div class="sheet">
@@ -393,17 +425,18 @@ try {
             <figure class="slide"><img src="assets/ds.jpg" alt="Docker Design System documentation site, overview page" loading="lazy"></figure>
             <figure class="slide"><img src="assets/ai.jpg" alt="Slide titled A folder of notes your agent reads, showing a four-step flow" loading="lazy"></figure>
           </div>
-          <div class="s-foot"><span class="count"></span><span class="cap"><span>Docker Hub, redesign</span><span>Hub, before</span><span>Docker product surfaces, 2024–26</span><span>Docker Design System</span><span>An agent-readable vault</span></span><button type="button" class="next">Next</button></div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Hub as a marketplace you can trust, not a place to store images</span><span>Hub, before: largely unchanged for five years</span><span>Six surfaces, one design org, 2024–26</span><span>A design system engineers could rely on</span><span>Design knowledge that people and agents can both read</span></span><button type="button" class="next">Next</button></div>
         </div>
       </div>
       <div class="r-notes">
         <div class="notes" id="n-docker">
           <p class="caps">Docker – 2024–2026</p>
-          <p>Docker: 20M+ developers, 20B+ Hub pulls a month, 50,000+ companies on Docker Business. For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, CLI, accounts and billing, AI governance and the design system.</p>
+          <p>20M+ developers, 20B+ Hub pulls a month, 50,000+ companies on Docker Business. For six months, while our head of design was on leave, I led the whole design org: 12 people, 10 product designers (8 of them Staff) and 2 design-system engineers, across Hub, Desktop, CLI, accounts and billing, AI governance and the design system. Staffing, promotions and tooling became my calls.</p>
           <dl class="spec">
-            <div><dt>Docker Hub:</dt><dd>The first major redesign in five years. The Staff designer who owns Hub recast it from storage with a search bar into a marketplace where trust is the currency. I made room for it and got it in front of the people who could fund it.</dd></div>
-            <div><dt>System:</dt><dd>Brought design-system engineering into the design org: an audit, then a theme reset run through an RFC and a bug bash. 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across the other five surfaces.</dd></div>
-            <div><dt>The team:</dt><dd>Moved the whole team to designing in code, with Claude Code as the main tool, without prescribing one workflow.</dd></div>
+            <div><dt>Keeping the team on track:</dt><dd>AI was changing what we built and how we built it, and the strategy kept moving with it. Our agentic app was for developers, then for everyone, then for developers again. It was going to live in Docker’s web app, then in its own app, then in the CLI. To keep the team from starting over every time, I kept designers close to research and to what people were actually trying to do. When the plan changed, we mostly had to redo the UI, not relearn the problem.</dd></div>
+            <div><dt>Docker Hub:</dt><dd>The first major redesign in five years. I pushed the Staff designer who owns Hub to look past Docker’s own priorities, at agent workflows and at what people really come to Hub for, and to pitch it himself, regularly, to the head of design, Hub’s owner and its PMs. He recast Hub from storage with a search bar into a marketplace where trust is the currency. It’s now running as an A/B test on Docker’s largest surface.</dd></div>
+            <div><dt>Shared AI fluency:</dt><dd>I moved the whole team to designing in code, mostly with Claude Code. The designers led the shift themselves instead of being handed a mandate, and nobody had to wait on one or two technical people anymore.</dd></div>
+            <div><dt>Design System:</dt><dd>Brought design-system engineering into the design org: an audit, then a theme reset run through an RFC and a bug bash. 76% fewer theme overrides, Storybook, Chromatic and accessibility checks across the other five surfaces.</dd></div>
           </dl>
         </div>
       </div>
@@ -426,21 +459,19 @@ try {
             <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: Desktop settings management in the Admin Console, with compliance reporting.</p></div></figure>
             <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: custom roles or multi-IdP SSO setup.</p></div></figure>
           </div>
-          <div class="s-foot"><span class="count"></span><span class="cap"><span>Consolidated plans</span><span>Downgrade flow</span><span>Account association</span><span>Settings management</span><span>Roles and SSO</span></span><button type="button" class="next">Next</button></div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Showing what changes before the customer commits</span><span>Easy to leave, without making it harder to stay</span><span>Making invisible enterprise usage visible to admins</span><span>One set of Desktop settings for every developer</span><span>Roles and SSO for companies, not just individuals</span></span><button type="button" class="next">Next</button></div>
         </div>
       </div>
       <div class="r-notes">
         <div class="notes" id="n-revenue">
           <p class="caps">Docker – Billing and admin</p>
-          <p>Billing and admin are where a developer tool earns or loses its money, so I staffed them like any other product: a designer on plans and billing, a Staff designer on admin and enterprise, a senior designer on managing Desktop at scale. I paired the billing designer with the Staff designer as a mentor, and they were promoted to Senior.</p>
+          <p>Billing and admin are where a developer tool earns or loses its customers’ trust. In a company where commercial targets and technical capability usually set the roadmap, my job was to keep bringing the conversation back to solving the users’ problems.</p>
+          <p>So I staffed them like any other product: a designer on plans and billing, and a Staff designer on admin and enterprise. I paired the billing designer with the Staff designer as a mentor, and they were promoted to Senior. The numbers below are team results.</p>
           <dl class="spec">
-            <div><dt>Plans:</dt><dd>Consolidated plans brought in $13.6M in net-new ARR, 122% of target, with 99% of changes going through without a support issue.</dd></div>
-            <div><dt>Migration:</dt><dd>75K+ subscriptions moved to a new billing platform, every change shown before it was charged. Payment retries recovered about $5M.</dd></div>
-            <div><dt>Checkout:</dt><dd>One experiment lifted conversion 275% at a single step. A redesigned downgrade flow kept $300K+ in ARR. Paying by invoice or ACH opened self-serve to about 40 larger accounts.</dd></div>
-            <div><dt>Enterprise:</dt><dd>Account association took $3.5M of churn risk off the table by showing admins the machines running Docker outside their org. Custom roles, organization access tokens and SSO with more than one identity provider.</dd></div>
-            <div><dt>Desktop:</dt><dd>Settings management lets a company lock Docker Desktop settings for every developer. 232 customers adopted it, adopters drove $7.2M in net-new ARR, and a global payments company rolled it out to 10,000+ developers.</dd></div>
+            <div><dt>Revenue:</dt><dd>Consolidated plans brought in $13.6M in net-new ARR, 122% of target. 75K+ subscriptions moved to a new billing platform, every change shown before it was charged, and 99% of plan changes went through without a support issue.</dd></div>
+            <div><dt>Retention:</dt><dd>Account association took $3.5M of churn risk off the table by showing admins the machines running Docker outside their org. A redesigned downgrade flow kept $300K+ in ARR.</dd></div>
+            <div><dt>Expansion:</dt><dd>Settings management lets a company lock Docker Desktop settings for every developer: 232 customers adopted it, and a global payments company rolled it out to 10,000+ developers. Invoice and ACH payment opened self-serve to about 40 larger accounts.</dd></div>
           </dl>
-          <p class="gray">Team results, 2024–2025.</p>
         </div>
       </div>
       </div>
@@ -451,7 +482,7 @@ try {
       <div class="r-thumb"><img src="assets/v1.jpg" alt="" loading="lazy"></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-agents"><span class="t">Designing for a new kind of user: agents</span><span class="t">Docker</span><br><span class="t">Agents and governance · R&amp;D prototype</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
-      <div class="r-fig"><span class="n">5 of 5</span><span class="l">agents got through</span></div>
+      <div class="r-fig"><span class="n">4 min</span><span class="l">instead of weeks, R&amp;D prototype</span></div>
       <div class="sheet">
       <div class="r-slides">
         <div class="slider" data-slider>
@@ -460,21 +491,24 @@ try {
             <figure class="slide"><img src="assets/v2.jpg" alt="Prototype screen asking What are you building?" loading="lazy"></figure>
             <figure class="slide"><img src="assets/v3.jpg" alt="Prototype screen with an approval request" loading="lazy"></figure>
             <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: agent spend limits and permissions in team settings.</p></div></figure>
+            <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: a diagram. A person delegates, the agent acts within limits, the platform carries it out, and every step leaves an audit trail.</p></div></figure>
           </div>
-          <div class="s-foot"><span class="count"></span><span class="cap"><span>Agents vs. Docker Hub</span><span>Prototype entry</span><span>Escalation at the spend limit</span><span>Governing what an agent can do</span></span><button type="button" class="next">Next</button></div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>Today’s Hub blocked 3 of 5 agents; the prototype let all 5 through</span><span>The prototype starts from what you’re building</span><span>Handing the decision back to a person at the spend limit</span><span>Setting what an agent may do once, applied everywhere</span><span>Delegated authority</span></span><button type="button" class="next">Next</button></div>
         </div>
       </div>
       <div class="r-notes">
         <div class="notes" id="n-agents">
+          <p class="todo"><span>Needs work</span></p>
           <p class="caps">Docker – Agents and governance</p>
-          <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere. We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front.</p>
+          <p>My team owned AI governance. An admin needs to see what their people and agents are doing, and set what they’re allowed to do once, applied everywhere.</p>
           <dl class="spec">
-            <div><dt>Tested:</dt><dd>Five agent personas against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</dd></div>
-            <div><dt>Result:</dt><dd>In the prototype: four minutes, two human decisions and an audit trail, for work that used to take weeks.</dd></div>
+            <div><dt>The question:</dt><dd>What happens when the customer on a developer platform is an agent acting for a person?</dd></div>
+            <div><dt>The experiment:</dt><dd>We prototyped the riskiest version: an agent that finds, buys and applies what a team needs, inside limits a person sets up front. Then we ran five agent personas against it and against Docker Hub. On today’s Hub, 3 of 5 got blocked. On the prototype, all 5 got through.</dd></div>
+            <div><dt>The result:</dt><dd>In an R&amp;D prototype, not a shipped flow: four minutes, two human decisions and one audit trail, for work that used to take weeks.</dd></div>
             <div><dt>Shipped into:</dt><dd>The delegation, approval and control patterns behind Docker’s first generation of agentic products.</dd></div>
             <div><dt>At scale:</dt><dd>My AI designers shaped Gordon, Docker’s AI assistant (about 60K engaged users a month), the MCP Toolkit (about 50K), the MCP Catalog of 300+ verified servers, and Model Runner across Desktop, Hub and the CLI.</dd></div>
+            <div><dt>The implication:</dt><dd>Designing for agents means designing the limits of their autonomy, not just the interfaces they act through.</dd></div>
           </dl>
-          <p class="gray">R&amp;D prototype, not a shipped flow.</p>
         </div>
       </div>
       </div>
@@ -483,7 +517,7 @@ try {
     <!-- 3. DigitalOcean -->
     <article class="row" id="w-digitalocean">
       <div class="r-thumb"><span class="blank"><i class="ph">( Stand-in )</i></span></div>
-      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-do"><span class="t">Growing the product and the design org at the same time</span><span class="t">DigitalOcean</span><br><span class="t">2015–17, 2019–22 · Design Manager, then Senior Product Design Manager</span></button></h2></div>
+      <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-do"><span class="t">A design org built to scale with the business</span><span class="t">DigitalOcean</span><br><span class="t">2015–17, 2019–22 · Design Manager, then Senior Product Design Manager</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
       <div class="r-fig"><span class="n">8 → 16</span><span class="l">designers, with a layer of leads</span><a class="act" href="one-page.html#digitalocean">Case study</a></div>
       <div class="sheet">
@@ -494,7 +528,7 @@ try {
             <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: the org in 2019 (8 designers) and 2022 (16, with leads). Can be drawn as a diagram.</p></div></figure>
             <figure class="slide"><div class="card"><span class="gray"><i class="ph">( Stand-in )</i></span><p>Needed: an acquired product before and after joining DigitalOcean.</p></div></figure>
           </div>
-          <div class="s-foot"><span class="count"></span><span class="cap"><span>One account becomes a company</span><span>The design org, 2019 → 2022</span><span>Bringing an acquisition in</span></span><button type="button" class="next">Next</button></div>
+          <div class="s-foot"><span class="count"></span><span class="cap"><span>One account becomes a company, without breaking the old ones</span><span>A layer of leads close to each product area, 2019 → 2022</span><span>An acquisition brought into one experience</span></span><button type="button" class="next">Next</button></div>
         </div>
       </div>
       <div class="r-notes">
@@ -503,7 +537,7 @@ try {
           <p>I joined a developer tool, left, and came back to a company with five business units on its way to going public. I led the rework of identity, sign-in, billing, and roles and permissions so one developer’s account could become a whole company’s, without breaking the accounts people already depended on.</p>
           <dl class="spec">
             <div><dt>The org:</dt><dd>Grew the design team from 8 to 16 and built a layer of design leads, so every designer had a manager close to their product area.</dd></div>
-            <div><dt>Acquisitions:</dt><dd>A framework for bringing acquired products into one experience and brand, used across three of them.</dd></div>
+            <div><dt>Acquisitions:</dt><dd>Implemented a framework for bringing acquired products into one experience and brand, used across three of them.</dd></div>
             <div><dt>System:</dt><dd>A new design system: 75% faster page loads, WCAG AA, better screen-reader support.</dd></div>
             <div><dt>Earlier:</dt><dd>Managed five designers and a content strategist through the 2015–17 move upmarket. Designed the first alerting product.</dd></div>
           </dl>
@@ -531,8 +565,9 @@ try {
       </div>
       <div class="r-notes">
         <div class="notes" id="n-fb">
+          <p class="todo"><span>Needs work</span></p>
           <p class="caps">Facebook – 2017–2018</p>
-          <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. So we partnered with independent fact-checkers rather than build an internal “truth engine.”</p>
+          <p>I went to India to do the research myself instead of designing from a brief shaped in the US and EU. People got their news through WhatsApp and groups, not links. Facebook partnered with independent fact-checkers rather than build an internal “truth engine,” and my work was making that credibility visible in the feed.</p>
           <dl class="spec">
             <div><dt>Partners:</dt><dd>25 fact-checking partners across 14 countries.</dd></div>
             <div><dt>Result:</dt><dd>Views dropped about 80% once an article was rated false. A team result.</dd></div>
@@ -548,7 +583,7 @@ try {
       <div class="r-thumb"><img src="assets/nokia.jpg" alt="" loading="lazy"></div>
       <div class="r-title"><h2><button type="button" aria-expanded="false" aria-controls="n-nokia"><span class="t">The brief said maps. The problem was sharing</span><span class="t">Nokia REBEL</span><br><span class="t">2014–2015 · Sole product designer</span></button></h2></div>
       <div class="r-tog" aria-hidden="true"></div>
-      <div class="r-fig"><span class="n">56,229</span><span class="l">views, Best of Behance</span><a class="act" href="one-page.html#nokia-rebel">Case study</a></div>
+      <div class="r-fig"><span class="n">99%</span><span class="l">of action-camera footage never got shared</span><a class="act" href="one-page.html#nokia-rebel">Case study</a></div>
       <div class="sheet">
       <div class="r-slides">
         <div class="slider single" data-slider>
@@ -560,9 +595,10 @@ try {
       </div>
       <div class="r-notes">
         <div class="notes" id="n-nokia">
+          <p class="todo"><span>Needs work</span></p>
           <p class="caps">Earlier – Nokia REBEL – 2014–2015</p>
-          <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. We designed capture → auto-upload → session map → shareable reel.</p>
-          <p>It was cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
+          <p>On an outdoor adventure camera, I pushed back on a maps-first mandate: about 99% of GoPro footage never got shared. The opportunity wasn’t mapping an adventure. It was turning hours of footage into something worth sharing. We designed capture → auto-upload → session map → shareable reel.</p>
+          <p>Sole product designer. Cut in a layoff just before launch. Best of Behance, 56,229 views.</p>
         </div>
       </div>
       </div>
@@ -585,12 +621,17 @@ try {
         <p><i class="ph">( Seeking )</i><br>Director · Senior Design Manager</p>
         <p><i class="ph">( Most recently )</i><br>Senior Product Design Manager, Docker, 2024–2026.<br>Previously Facebook, DigitalOcean, Nokia, Wikia and Neighborland.</p>
         <div class="nums">
-          <p><i class="ph">( By the numbers )</i></p>
-          <div>$13.6M net-new ARR from consolidated plans, 122% of target, <span class="gray">Docker</span></div>
-          <div>$3.5M in enterprise churn risk taken off the table, <span class="gray">Docker</span></div>
-          <div>75K+ subscriptions moved to new plans, every change shown before it was charged, <span class="gray">Docker</span></div>
-          <div>8 → 16 designers, with a new layer of design leads I built, <span class="gray">DigitalOcean</span></div>
-          <div>25 fact-checking partners across 14 countries, <span class="gray">Facebook</span></div>
+          <p><i class="ph">( Leadership )</i></p>
+          <div>16 years in product design<br><span class="gray">2010–2026</span></div>
+          <div>16 designers at peak, with a layer of leads<br><span class="gray">DigitalOcean</span></div>
+          <div>8 Staff designers in a 12-person org<br><span class="gray">Docker</span></div>
+          <div>6 months leading the whole design org<br><span class="gray">Docker</span></div>
+        </div>
+        <div class="nums">
+          <p><i class="ph">( Selected impact )</i></p>
+          <div>$13.6M net-new ARR from consolidated plans, 122% of target<br><span class="gray">Docker</span></div>
+          <div>75K+ subscriptions moved to new plans, every change shown before it was charged<br><span class="gray">Docker</span></div>
+          <div>8 → 16 designers, with a new layer of design leads I built<br><span class="gray">DigitalOcean</span></div>
         </div>
         <p><i class="ph">( Contact )</i><br><a class="u" href="mailto:hi@earlc.com">hi@earlc.com</a><br><a class="u" href="https://www.linkedin.com/in/theearlcarlson/" target="_blank" rel="noopener">LinkedIn</a><br><a class="u" href="resume.html">Resume</a></p>
         <p>Ann Arbor, MI<br>Remote</p>
@@ -659,9 +700,11 @@ try {
     go(0);
     var frame = s.querySelector(".frame");
     frame.addEventListener("click", function (e) {
+      if (slides[i].querySelector("img") && window.__lightbox) { window.__lightbox(s, i); return; }
       var r = frame.getBoundingClientRect();
       go(e.clientX < r.left + r.width * 0.25 ? i - 1 : i + 1);
     });
+    s._go = go;
     frame.addEventListener("keydown", function (e) {
       if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1); }
@@ -670,55 +713,18 @@ try {
     s.addEventListener("click", function (e) { e.stopPropagation(); });
   });
 
-  /* rows: accordions. The sheet glides open and its picture arrives the way gucciosteria.com reveals images:
-     the frame grows from 60% while the photo inside shrinks from 140% (so it holds still and the window opens
-     around it), and a paper-coloured border closes back to nothing. */
+  /* rows: accordions. The sheet glides open while the figure and then the notes fade in and move up (#225).
+     The earlier reveal (the frame growing from 60%, the photo shrinking from 140% and a coloured border closing in)
+     is still in index-previous.html. */
   var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var EASE = "cubic-bezier(.19, 1, .22, 1)";
-  /* each project gets its own colour from the bottom strip's gradient for the closing border. The pick is a
-     shuffle with a fixed seed, so every project keeps its colour across visits and no two share one. */
-  (function () {
-    var pal = ["#101010", "#892226", "#587cba", "#265a28", "#bb5a80", "#4a14a8", "#962cd6"];
-    var seed = 7; function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = pal.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = pal[i]; pal[i] = pal[j]; pal[j] = t; }
-    document.querySelectorAll(".row").forEach(function (row, k) { row.style.setProperty("--edge", pal[k % pal.length]); });
-  })();
   document.querySelectorAll(".frame .slide:first-of-type img").forEach(function (im) { im.loading = "eager"; });
   function reveal(row) {
-    var sheet = row.querySelector(".sheet"), frame = sheet.querySelector(".frame"), notes = sheet.querySelector(".r-notes");
-    var h = sheet.offsetHeight;
-    sheet.animate([{ height: "0px", marginTop: "0px" }, { height: h + "px", marginTop: getComputedStyle(sheet).marginTop }], { duration: 900, easing: EASE });
-    if (frame) {
-      var bord = frame.querySelector(".bord");
-      frame.animate([{ transform: "scale(.6)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE });
-      // the pictures are letterboxed (contain, top-aligned), so fit the border and the clip to the picture itself
-      var on = frame.querySelector(".slide.on img"), fw = frame.clientWidth, fh = frame.clientHeight, box = { l: 0, t: 0, w: fw, h: fh };
-      var known = !on || !!on.naturalWidth;   // a picture still loading has no size yet: skip the border rather than guess it (#217)
-      if (on && on.naturalWidth) {
-        var k = Math.min(fw / on.naturalWidth, fh / on.naturalHeight);
-        box.w = on.naturalWidth * k; box.h = on.naturalHeight * k; box.l = (fw - box.w) / 2; box.t = 0;
-      }
-      // the photo shrinks about the picture's own centre, not the frame's, so a letterboxed picture stays inside its
-      // border instead of sliding up past it partway through (#218)
-      var mid = (box.l + box.w / 2) + "px " + (box.t + box.h / 2) + "px";
-      frame.querySelectorAll(".slide img, .slide .card").forEach(function (im) {
-        im.style.transformOrigin = im.tagName === "IMG" ? mid : "";
-        im.animate([{ transform: "scale(1.4)" }, { transform: "scale(1)" }], { duration: 1400, easing: EASE });
-      });
-      // only pictures that fill their frame get the closing border: on a letterboxed one (the Facebook phone, Nokia)
-      // it drew stray lines across the picture partway through (#217/#218)
-      var fills = box.w > fw - 2 && box.h > fh - 2;
-      if (bord && known && fills) {
-        bord.style.left = box.l + "px"; bord.style.top = box.t + "px"; bord.style.width = box.w + "px"; bord.style.height = box.h + "px"; bord.style.inset = "auto";
-        var bw = Math.min(100, box.w * .22, box.h * .22);
-        bord.animate([{ borderWidth: bw + "px" }, { borderWidth: "0px" }], { duration: 1400, easing: EASE });
-      }
-      var clip = "inset(" + box.t + "px " + (fw - box.l - box.w) + "px " + (fh - box.t - box.h) + "px " + box.l + "px)";
-      frame.animate([{ clipPath: clip }, { clipPath: clip }], { duration: 1400 });
-      frame.style.transformOrigin = (box.l + box.w / 2) + "px " + (box.t + box.h / 2) + "px";
-    }
-    [sheet.querySelector(".s-foot"), notes].forEach(function (el, k) {
-      if (el) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 220 + k * 90, easing: EASE, fill: "backwards" });
+    var sheet = row.querySelector(".sheet"), h = sheet.offsetHeight;
+    var cs = getComputedStyle(sheet);
+    sheet.animate([{ height: "0px", marginTop: "0px", paddingBottom: "0px" }, { height: h + "px", marginTop: cs.marginTop, paddingBottom: cs.paddingBottom }], { duration: 750, easing: EASE });
+    [sheet.querySelector(".r-slides"), sheet.querySelector(".r-notes")].filter(Boolean).forEach(function (el, k) {
+      if (el) el.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: 120 + k * 110, easing: EASE, fill: "backwards" });
     });
   }
   function accFx(row, opening) {
@@ -741,7 +747,7 @@ try {
       setOpen(row, true); center(row); reveal(row); return;
     }
     var h = sheet.offsetHeight; row.classList.add("closing");
-    row._anim = sheet.animate([{ height: h + "px", opacity: 1 }, { height: "0px", marginTop: "0px", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.65, 0, .35, 1)" });
+    row._anim = sheet.animate([{ height: h + "px", opacity: 1 }, { height: "0px", marginTop: "0px", paddingBottom: "0px", opacity: 0 }], { duration: 520, easing: "cubic-bezier(.65, 0, .35, 1)" });
     row._anim.onfinish = function () { row._anim = null; setOpen(row, false); row.classList.remove("closing"); };
   }
   /* phones: bring an opened row into view, centred if it fits on screen, else with its title near the top (#222).
@@ -1041,7 +1047,9 @@ try {
       var r = row.getBoundingClientRect(), y = r.top + .5;
       if ((prev - y) * (e.clientY - y) > 0 || e.clientX < r.left || e.clientX > r.right) return;
       if (!row._pid) row._pid = ++uid;
-      var key = row._pid + ":rule", s = live.get(key) || make(key, function () { var b = row.getBoundingClientRect(); return { left: b.left, width: b.width, bottom: b.top + 1 }; }, "rule");
+      var key = row._pid + ":rule", s = live.get(key);
+      if (!s) { s = make(key, function () { var b = row.getBoundingClientRect(); return { left: b.left, width: b.width, bottom: b.top + 1 }; }, "rule");
+        s.path.setAttribute("fill", getComputedStyle(row).borderTopColor); }
       // a new pass adds to the motion already there instead of restarting it (#194/#195): the blot glides
       // to the new spot and the push is signed, so quick back-and-forth hovers never snap or flip the shape
       var x = (e.clientX - r.left) / r.width;
@@ -1133,7 +1141,7 @@ try {
    Only with a mouse; touch and pen keep the system behaviour. Delete this script to bring the normal cursor back. */
 (function () {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  var CLICK = "a[href], button:not(#t-about), [role=button], .frame";   // the name is not clickable, so it stays an ×
+  var CLICK = "a[href], button:not(#t-about), [role=button], .frame, #lb .lb-stage";   // the name is not clickable, so it stays an ×
   var css = document.createElement("style");
   css.textContent =
     "html.cx, html.cx * { cursor: none !important; }" +
@@ -1165,6 +1173,77 @@ try {
   document.documentElement.addEventListener("mouseleave", function () { c.classList.remove("on"); });
 })();
 </script>
+<script>
+/* lightbox: a picture in an open row opens the row's pictures full screen. Arrow keys, the side of the picture you click,
+   swipes or the strip of thumbnails move through them; Esc, Close or the row's own picture takes you back, and the row's
+   slider is left on the last picture you saw. Stand-in cards are skipped. */
+(function () {
+  var lb = document.createElement("div"); lb.id = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Pictures");
+  lb.innerHTML = '<div class="lb-top"><span class="t"></span><button type="button" class="lb-close">Close</button></div>' +
+    '<div class="lb-stage"><img alt=""></div>' +
+    '<div class="lb-foot"><span class="count"></span><span class="cap"></span><button type="button" class="lb-prev">Prev</button><button type="button" class="lb-next">Next</button></div>' +
+    '<div class="lb-strip"></div>';
+  document.body.appendChild(lb);
+  var img = lb.querySelector(".lb-stage img"), cap = lb.querySelector(".cap"), count = lb.querySelector(".count"), title = lb.querySelector(".t"), strip = lb.querySelector(".lb-strip");
+  var items = [], k = 0, slider = null, back = null;
+  function show(n) {
+    k = (n + items.length) % items.length;
+    var it = items[k];
+    img.style.opacity = 0;
+    var pre = new Image(); pre.onload = pre.onerror = function () { img.src = it.src; img.alt = it.alt; img.style.opacity = 1; }; pre.src = it.src;
+    cap.textContent = it.cap; count.textContent = (k + 1) + "/" + items.length;
+    [].forEach.call(strip.children, function (b, j) { b.classList.toggle("on", j === k); if (j === k) b.scrollIntoView({ block: "nearest", inline: "nearest" }); });
+    var one = items.length < 2; lb.querySelector(".lb-prev").style.visibility = lb.querySelector(".lb-next").style.visibility = strip.style.visibility = one ? "hidden" : "";
+  }
+  window.__lightbox = function (s, at) {
+    slider = s; back = document.activeElement;
+    var slides = s.querySelectorAll(".slide"), caps = s.querySelectorAll(".cap span");
+    items = []; var start = 0;
+    [].forEach.call(slides, function (sl, j) {
+      var im = sl.querySelector("img"); if (!im) return;
+      if (j === at) start = items.length;
+      items.push({ src: im.currentSrc || im.src, alt: im.alt, cap: caps[j] ? caps[j].textContent : "", idx: j });
+    });
+    if (!items.length) return;
+    var row = s.closest(".row"), t = row && row.querySelector(".r-title .t");
+    title.textContent = t ? t.textContent : "";
+    strip.innerHTML = "";
+    items.forEach(function (it, j) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Picture " + (j + 1));
+      var ti = document.createElement("img"); ti.src = it.src; ti.alt = ""; b.appendChild(ti);
+      b.addEventListener("click", function () { show(j); }); strip.appendChild(b);
+    });
+    document.documentElement.classList.add("lb-open");
+    lb.classList.add("on"); requestAnimationFrame(function () { lb.classList.add("in"); });
+    show(start); lb.querySelector(".lb-close").focus({ preventScroll: true });
+  };
+  function close() {
+    if (!lb.classList.contains("on")) return;
+    if (slider && slider._go && items[k]) slider._go(items[k].idx);
+    lb.classList.remove("in"); document.documentElement.classList.remove("lb-open");
+    setTimeout(function () { lb.classList.remove("on"); img.removeAttribute("src"); }, 250);
+    if (back && back.focus) back.focus({ preventScroll: true });
+  }
+  lb.querySelector(".lb-close").addEventListener("click", close);
+  lb.querySelector(".lb-prev").addEventListener("click", function () { show(k - 1); });
+  lb.querySelector(".lb-next").addEventListener("click", function () { show(k + 1); });
+  lb.querySelector(".lb-stage").addEventListener("click", function (e) {
+    var r = this.getBoundingClientRect(); show(e.clientX < r.left + r.width * 0.3 ? k - 1 : k + 1);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); show(k + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); show(k - 1); }
+  });
+  var x0 = null;
+  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(dx < 0 ? k + 1 : k - 1);
+  }, { passive: true });
+})();
+</script>
 <!-- TEMP-SHOW-ALL: remove this whole block before launch -->
 <style>
 #tmp-show-all { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) rotate(-2deg); z-index: 99999; padding: 18px 28px; font: 800 22px/1.1 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #000; background: repeating-linear-gradient(45deg, #ff0 0 18px, #000 18px 36px); border: 6px solid #f0f; border-radius: 0; box-shadow: 0 0 0 6px #0f0, 0 12px 40px rgba(255,0,255,.6); cursor: pointer; animation: tmpShout .6s steps(2) infinite; }
@@ -1187,6 +1266,7 @@ try {
   });
 })();
 </script>
+<script src="todo.js"></script>
 <!-- /TEMP-SHOW-ALL -->
 </body>
 </html>
