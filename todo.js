@@ -1,5 +1,6 @@
 /* TEMP: launch to-do panel. Remove this file and its <script> tag (inside the TEMP-SHOW-ALL block) before launch. */
 (function () {
+  if (window.self !== window.top) return; /* the page inside the docked frame gets no panel of its own */
   var KEY = "ec-launch-todo-v1";
   var LIST = [
     ["Decide", [
@@ -60,6 +61,7 @@
       ["r-phone", "Read the whole site on a phone"],
       ["r-friend", "One outside person skims it in 5 minutes and tells you what you do"],
       ["r-meta", "Link preview: description + share image + favicon"],
+      ["r-midwidth", "Fix the squeezed titles between about 1000 and 1200px wide (small laptops, split screens)", "#how", "The title column collapses to a word per line: the 22vw figure column and the About column don’t give way. Claude can fix this."],
       ["r-temp", "Remove the TEMP show-all button and this panel"],
       ["r-deploy", "Deploy to earlc.com (it’s still serving the old site)"]
     ]]
@@ -75,9 +77,15 @@
     "#tmp-todo-tab span{background:#f0f;color:#fff;padding:8px 3px}" +
     "#tmp-todo{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);z-index:99999;background:#fff;color:#000;border-left:6px solid #f0f;box-shadow:-20px 0 60px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font:16px/1.45 system-ui,sans-serif;cursor:auto}" +
     "#tmp-todo.on{transform:none}" +
+    /* docked: on wide screens the page runs in a frame to the left and the panel sits beside it,
+       so the page lays out exactly as it would at that width */
+    "#tmp-dockwrap{position:fixed;inset:0;z-index:99990;background:#fff}#tmp-dockwrap iframe{position:absolute;left:0;top:0;border:0;background:#fff}" +
+    "html.tmp-dock{overflow:hidden}html.tmp-dock #tmp-todo{width:var(--tdw);transform:none;box-shadow:none;transition:none}html.tmp-dock #tmp-todo-tab,html.tmp-dock #tmp-show-all,html.tmp-dock #cx,html.tmp-dock site-comments-ui,html.tmp-dock #site-drop-host{display:none!important}" +
+    "html.tmp-dock #tmp-todo,html.tmp-dock #tmp-todo *{cursor:auto!important}html.tmp-dock #tmp-todo button,html.tmp-dock #tmp-todo a,html.tmp-dock #tmp-todo label,html.tmp-dock #tmp-todo input{cursor:pointer!important}html.tmp-dock #tmp-todo textarea{cursor:text!important}" +
+    "#tmp-todo header .dk{margin-left:auto;width:auto;height:34px;padding:0 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}#tmp-todo header .dk+button{margin-left:6px}" +
     "#tmp-todo header{padding:16px 18px;background:repeating-linear-gradient(45deg,#ff0 0 14px,#000 14px 28px);display:flex;align-items:center;gap:10px}" +
     "#tmp-todo header b{background:#f0f;color:#fff;padding:4px 8px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}" +
-    "#tmp-todo header button{margin-left:auto;background:#000;color:#fff;font:700 18px/1 system-ui;width:34px;height:34px;cursor:pointer}" +
+    "#tmp-todo header button{background:#000;color:#fff;font:700 18px/1 system-ui;width:34px;height:34px;cursor:pointer}" +
     "#tmp-todo .bar{height:8px;background:#eee}#tmp-todo .bar i{display:block;height:100%;background:#0c0;transition:width .3s}" +
     "#tmp-todo .body{overflow:auto;padding:6px 18px 24px}" +
     "#tmp-todo h4{margin:20px 0 6px;font:700 12px/1.2 system-ui;text-transform:uppercase;letter-spacing:.08em;color:#888}" +
@@ -107,7 +115,7 @@
   tab.type = "button"; tab.id = "tmp-todo-tab";
   var panel = document.createElement("aside");
   panel.id = "tmp-todo"; panel.setAttribute("aria-label", "Launch to-do list");
-  var html = '<header><b>⚠ Launch to-do · TEMP</b><button type="button" aria-label="Close">×</button></header><div class="bar"><i></i></div><div class="body">';
+  var html = '<header><b>⚠ Launch to-do · TEMP</b><button type="button" class="dk" title="Pin beside the page, or float over it">Unpin</button><button type="button" class="x" aria-label="Close">×</button></header><div class="bar"><i></i></div><div class="body">';
   LIST.forEach(function (g) {
     html += "<h4>" + g[0] + "</h4>";
     g[1].forEach(function (it) {
@@ -188,17 +196,51 @@
     var a = l.querySelector(".go");
     if (a) a.addEventListener("click", function (e) {
       e.preventDefault();
-      var row = document.querySelector(a.getAttribute("href"));
+      var doc = docked() && frame ? frame.contentDocument : document;
+      var row = doc && doc.querySelector(a.getAttribute("href"));
       if (!row) return;
       var btn = row.querySelector(".r-title button");
       if (btn && !row.classList.contains("open")) btn.click();
       row.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (innerWidth < 700) panel.classList.remove("on");
+      if (!docked()) panel.classList.remove("on");
     });
   });
+  /* docked by default; the choice is remembered. Narrow screens always float over the page. */
+  var DK = "ec-launch-todo-dock", root = document.documentElement, dkBtn = panel.querySelector(".dk"), wrap = null, frame = null;
+  var pinned = true; try { pinned = localStorage.getItem(DK) !== "0"; } catch (e) {}
+  function docked() { return pinned && innerWidth >= 1100; }
+  function apply() {
+    var on = docked();
+    root.style.setProperty("--tdw", Math.min(460, Math.round(innerWidth * .3)) + "px");
+    root.classList.toggle("tmp-dock", on);
+    dkBtn.textContent = pinned ? "Unpin" : "Pin";
+    dkBtn.hidden = innerWidth < 1100;
+    if (on && !wrap) {
+      wrap = document.createElement("div"); wrap.id = "tmp-dockwrap";
+      frame = document.createElement("iframe"); frame.title = "The page";
+      frame.src = location.pathname + location.search + location.hash;
+      wrap.appendChild(frame); document.body.insertBefore(wrap, panel);
+    } else if (!on && wrap) {
+      try { var h = frame.contentWindow.location.hash; if (h) history.replaceState(null, "", h); } catch (e) {}
+      wrap.remove(); wrap = frame = null;
+    }
+    if (on) {
+      /* below 1280px of room, lay the page out at 1280 (a small laptop) and scale it down to fit */
+      var tdw = parseInt(root.style.getPropertyValue("--tdw"), 10), avail = innerWidth - tdw, k = Math.min(1, avail / 1280);
+      frame.style.width = (k < 1 ? 1280 : avail) + "px";
+      frame.style.height = (innerHeight / k) + "px";
+      frame.style.transformOrigin = "0 0";
+      frame.style.transform = k < 1 ? "scale(" + k + ")" : "none";
+      panel.classList.add("on");
+    }
+  }
+  function setPin(v) { pinned = v; try { localStorage.setItem(DK, v ? "1" : "0"); } catch (e) {} apply(); }
+  apply();
+  window.addEventListener("resize", apply);
+  dkBtn.addEventListener("click", function () { setPin(!pinned); if (!pinned) panel.classList.add("on"); });
   tab.addEventListener("click", function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) loadComments(); });
-  panel.querySelector("header button").addEventListener("click", function () { panel.classList.remove("on"); });
+  panel.querySelector("header .x").addEventListener("click", function () { if (pinned) setPin(false); panel.classList.remove("on"); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.activeElement.tagName !== "TEXTAREA") panel.classList.remove("on"); });
-  setInterval(function () { if (panel.classList.contains("on")) loadComments(); }, 8000);
+  setInterval(function () { if (panel.classList.contains("on") || docked()) loadComments(); }, 8000);
   render(); loadComments();
 })();
