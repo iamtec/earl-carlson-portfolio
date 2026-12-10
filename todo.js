@@ -33,6 +33,27 @@
       ["c-136", "Prep the $13.6M answer: what was your part, given it shipped mostly during your leave", "#w-revenue"],
       ["c-cases", "Case study pages (one-page.html) match the homepage’s numbers and wording"]
     ]],
+    ["Lens: Bruce Mau, the experiment and the bigger change", [
+      ["mau-thesis", "Name the big change you’re working on, once, up top: agents becoming users of software", "#w-agents", "The agents row is the most original thing here but sits fourth with a Needs work badge. Mau’s question is what change are you designing for, beyond the product. Consider making it the thesis the About line and How I lead point to."],
+      ["mau-process", "Show one piece of messy process, not just finished screens", "#w-agents", "A whiteboard, a prototype iteration, the 5-persona test grid in progress. He’d want to see how you think, and that you love the experiment, not only outcomes."],
+      ["mau-fail", "Turn Nokia into a lesson, not a credit line", "#w-nokia", "Cut before launch is fine. Say what you learned or carried forward (pushing back on the brief?). Make mistakes faster reads better than Best of Behance views."],
+      ["mau-growth", "Show you’re still growing: what changed in how you work in the last year", "#w-docker", "Designing in code with Claude Code is the seed. One line on what it changed for you personally, not just the team."]
+    ]],
+    ["Lens: Virgil Abloh, voice, codes, who you open doors for", [
+      ["va-voice", "Give the copy a voice. Right now it’s correct but anonymous", "#how", "The best line on the site is Great designers don’t automatically make a great design team. Most other copy reads like a strong performance review. Find 2–3 more lines only you would write."],
+      ["va-codes", "Own your codes: the ( parentheses ), the ink name, the plus cursor", null, "You already have a visual signature. Use it on purpose and consistently. Reviewers already noted the parentheses style is used unevenly. Decide what the codes are and repeat them."],
+      ["va-3pct", "Tell Hub as a reframe, not a redesign", "#w-docker", "Storage with a search bar → a marketplace where trust is the currency is a small shift with a big effect. Lead the Hub line with the reframe. That’s the move he’d notice."],
+      ["va-doors", "Make generosity visible: who you brought up, what you gave away", "#how", "You have three promotion/growth stories. Add one thing you shared beyond your team (a talk, a playbook, the agent-readable vault, mentoring outside work)."],
+      ["va-range", "Let some range show: hardware (Nokia), civic (Neighborland), consumer (Facebook)", null, "One line in About on what connects them. Cross-disciplinary range is an asset, not noise."]
+    ]],
+    ["Lens: Julie Zhuo, the manager’s job (purpose, people, process)", [
+      ["jz-hiring", "Add a hiring story. It’s missing, and it’s a top Director question", "#w-digitalocean", "8 → 16 says you grew the team, not how. Your bar, one hire you fought for, how you built the leads layer."],
+      ["jz-purpose", "Put strategy and exec partnership back in How I lead", "#how", "The previous version had Set: direction in executive planning with product and engineering leadership. The rewrite dropped it. People is covered, process partly, purpose not at all."],
+      ["jz-hard", "One hard call: a tough piece of feedback, a reorg, a no", "#how", "Disagreement on purpose says you make the call. Show one that cost something. Keep it about your judgment, never about a named person."],
+      ["jz-self", "One thing you’d do differently", null, "Self-awareness is what she’d probe in a manager. A single honest sentence somewhere (How I lead or the Docker row) carries a lot."],
+      ["jz-fb", "Facebook row: state the judgment call that was yours", "#w-facebook", "Partnering with fact-checkers was Facebook’s decision. What was yours: the India research, what you made visible, what you argued against? (Already flagged Needs work.)"],
+      ["jz-dupes", "Cut repeats: 8 → 16 is in the sidebar twice; the billing mentor pairing is told twice", "#w-revenue", "Leadership: 16 designers at peak and Selected impact: 8 → 16 designers say the same thing. The promotion appears in How I lead and the billing row. Keep each fact in one place."]
+    ]],
     ["Before you hit apply", [
       ["r-resume", "Resume matches the site: title, numbers, LinkedIn; PDF download works"],
       ["r-linkedin", "LinkedIn headline and Docker entry match the site"],
@@ -68,6 +89,7 @@
     "#tmp-todo .go,#tmp-todo .cm{flex:none;color:#f0f;font:700 13px/1.3 system-ui;text-decoration:none;background:none;border:0;padding:0 2px;cursor:pointer}" +
     "#tmp-todo .cm b{display:inline-block;min-width:16px;padding:0 4px;margin-left:2px;border-radius:8px;background:#f0f;color:#fff;font-size:11px;text-align:center}" +
     "#tmp-todo .cm b[hidden]{display:none}" +
+    "#tmp-todo .why{display:block;margin-top:3px;font-style:normal;font-size:12px;line-height:1.4;color:#777}#tmp-todo .it.d .why{text-decoration:none}" +
     "#tmp-todo .th{display:none;margin:8px 0 2px 26px}#tmp-todo .it.open .th{display:block}" +
     "#tmp-todo .msg{padding:6px 8px;margin-bottom:6px;background:#faf5ff;border-left:3px solid #f0f;font-size:13px;white-space:pre-wrap}" +
     "#tmp-todo .msg.done{border-left-color:#0c0;background:#f3fff3}#tmp-todo .msg.wait{border-left-color:#fb0;background:#fffbea}" +
@@ -89,7 +111,7 @@
   LIST.forEach(function (g) {
     html += "<h4>" + g[0] + "</h4>";
     g[1].forEach(function (it) {
-      html += '<div class="it" data-id="' + it[0] + '"><div class="row1"><label><input type="checkbox"><span>' + it[1] + "</span></label>" +
+      html += '<div class="it" data-id="' + it[0] + '"><div class="row1"><label><input type="checkbox"><span>' + it[1] + (it[3] ? '<em class="why">' + it[3] + "</em>" : "") + "</span></label>" +
         '<button type="button" class="cm" title="Comment on this">Note<b hidden></b></button>' +
         (it[2] ? '<a class="go" href="' + it[2] + '" title="Go to this row">→</a>' : "") + "</div>" +
         '<div class="th"><div class="msgs"></div><textarea placeholder="Your call, a question, a fact for Claude…"></textarea>' +
