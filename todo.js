@@ -52,7 +52,7 @@
   css.textContent =
     "#tmp-todo-tab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:99998;writing-mode:vertical-rl;padding:16px 10px;font:800 15px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#000;background:repeating-linear-gradient(45deg,#ff0 0 12px,#000 12px 24px);border:4px solid #f0f;border-right:0;cursor:pointer}" +
     "#tmp-todo-tab span{background:#f0f;color:#fff;padding:8px 3px}" +
-    "#tmp-todo{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:99999;background:#fff;color:#000;border-left:6px solid #f0f;box-shadow:-20px 0 60px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font:14px/1.4 system-ui,sans-serif;cursor:auto}" +
+    "#tmp-todo{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:99999;background:#fff;color:#000;border-left:6px solid #f0f;box-shadow:-20px 0 60px rgba(0,0,0,.25);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;font:14px/1.4 system-ui,sans-serif;cursor:auto}" +
     "#tmp-todo.on{transform:none}" +
     "#tmp-todo header{padding:16px 18px;background:repeating-linear-gradient(45deg,#ff0 0 14px,#000 14px 28px);display:flex;align-items:center;gap:10px}" +
     "#tmp-todo header b{background:#f0f;color:#fff;padding:4px 8px;font-size:15px;text-transform:uppercase;letter-spacing:.04em}" +
@@ -60,12 +60,26 @@
     "#tmp-todo .bar{height:8px;background:#eee}#tmp-todo .bar i{display:block;height:100%;background:#0c0;transition:width .3s}" +
     "#tmp-todo .body{overflow:auto;padding:6px 18px 24px}" +
     "#tmp-todo h4{margin:18px 0 6px;font:700 11px/1 system-ui;text-transform:uppercase;letter-spacing:.08em;color:#888}" +
-    "#tmp-todo label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eee;cursor:pointer}" +
-    "#tmp-todo input{margin-top:2px;width:16px;height:16px;accent-color:#f0f;flex:none;cursor:pointer}" +
-    "#tmp-todo label.d span{color:#aaa;text-decoration:line-through}" +
-    "#tmp-todo label a{margin-left:auto;flex:none;color:#f0f;font-weight:700;text-decoration:none}" +
+    "#tmp-todo .it{border-bottom:1px solid #eee;padding:7px 0}" +
+    "#tmp-todo .row1{display:flex;gap:10px;align-items:flex-start}" +
+    "#tmp-todo label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer}" +
+    "#tmp-todo input[type=checkbox]{margin-top:2px;width:16px;height:16px;accent-color:#f0f;flex:none;cursor:pointer}" +
+    "#tmp-todo .it.d label span{color:#aaa;text-decoration:line-through}" +
+    "#tmp-todo .go,#tmp-todo .cm{flex:none;color:#f0f;font:700 13px/1.3 system-ui;text-decoration:none;background:none;border:0;padding:0 2px;cursor:pointer}" +
+    "#tmp-todo .cm b{display:inline-block;min-width:16px;padding:0 4px;margin-left:2px;border-radius:8px;background:#f0f;color:#fff;font-size:11px;text-align:center}" +
+    "#tmp-todo .cm b[hidden]{display:none}" +
+    "#tmp-todo .th{display:none;margin:8px 0 2px 26px}#tmp-todo .it.open .th{display:block}" +
+    "#tmp-todo .msg{padding:6px 8px;margin-bottom:6px;background:#faf5ff;border-left:3px solid #f0f;font-size:13px;white-space:pre-wrap}" +
+    "#tmp-todo .msg.done{border-left-color:#0c0;background:#f3fff3}#tmp-todo .msg.wait{border-left-color:#fb0;background:#fffbea}" +
+    "#tmp-todo .msg small{display:block;color:#888;font-size:11px;margin-bottom:2px}" +
+    "#tmp-todo .msg .re{margin-top:5px;padding-top:5px;border-top:1px dashed #ccc}" +
+    "#tmp-todo textarea{width:100%;min-height:58px;box-sizing:border-box;padding:6px 8px;font:13px/1.4 system-ui;border:2px solid #000;resize:vertical}" +
+    "#tmp-todo .send{margin-top:4px;background:#000;color:#fff;font:700 12px/1 system-ui;padding:7px 12px;cursor:pointer;border:0}" +
+    "#tmp-todo .send:disabled{opacity:.4}#tmp-todo .err{color:#d0021b;font-size:12px;margin-left:8px}" +
     "#tmp-todo .foot{padding:10px 18px;border-top:1px solid #eee;color:#888;font-size:12px}";
   document.head.appendChild(css);
+
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   var tab = document.createElement("button");
   tab.type = "button"; tab.id = "tmp-todo-tab";
@@ -75,29 +89,81 @@
   LIST.forEach(function (g) {
     html += "<h4>" + g[0] + "</h4>";
     g[1].forEach(function (it) {
-      html += '<label data-id="' + it[0] + '"><input type="checkbox"><span>' + it[1] + "</span>" +
-        (it[2] ? '<a href="' + it[2] + '" title="Go to this row">→</a>' : "") + "</label>";
+      html += '<div class="it" data-id="' + it[0] + '"><div class="row1"><label><input type="checkbox"><span>' + it[1] + "</span></label>" +
+        '<button type="button" class="cm" title="Comment on this">Note<b hidden></b></button>' +
+        (it[2] ? '<a class="go" href="' + it[2] + '" title="Go to this row">→</a>' : "") + "</div>" +
+        '<div class="th"><div class="msgs"></div><textarea placeholder="Your call, a question, a fact for Claude…"></textarea>' +
+        '<button type="button" class="send">Send to Claude</button><span class="err"></span></div></div>';
     });
   });
-  html += '</div><div class="foot">Checks save in this browser. Shared across the main page, the previous index and the Docker alt.</div>';
+  html += '</div><div class="foot">Checks save in this browser. Notes go to Claude’s comment inbox (run /fix-comments); replies show up here.</div>';
   panel.innerHTML = html;
   document.body.appendChild(tab); document.body.appendChild(panel);
 
-  var labels = panel.querySelectorAll("label");
+  var items = panel.querySelectorAll(".it");
+  var textOf = {};
+  LIST.forEach(function (g) { g[1].forEach(function (it) { textOf[it[0]] = it[1]; }); });
+
   function render() {
     var n = 0;
-    labels.forEach(function (l) {
+    items.forEach(function (l) {
       var on = !!done[l.dataset.id]; l.querySelector("input").checked = on; l.classList.toggle("d", on); if (on) n++;
     });
-    tab.innerHTML = "<span>To do " + n + "/" + labels.length + "</span>";
-    panel.querySelector(".bar i").style.width = (100 * n / labels.length) + "%";
+    tab.innerHTML = "<span>To do " + n + "/" + items.length + "</span>";
+    panel.querySelector(".bar i").style.width = (100 * n / items.length) + "%";
   }
-  labels.forEach(function (l) {
+
+  /* comments live in the site-comments store, on route /#todo-<id>, so `sitecomments.py list` and /fix-comments see them */
+  var API = "/__comments/api";
+  function loadComments() {
+    fetch(API, { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (!d) return;
+      var by = {};
+      d.comments.forEach(function (c) {
+        var h = (c.page && c.page.hash) || "";
+        if (h.indexOf("#todo-") === 0) (by[h.slice(6)] = by[h.slice(6)] || []).push(c);
+      });
+      items.forEach(function (l) {
+        var cs = by[l.dataset.id] || [], badge = l.querySelector(".cm b");
+        badge.hidden = !cs.length; badge.textContent = cs.length;
+        l.querySelector(".msgs").innerHTML = cs.map(function (c) {
+          var st = c.status === "resolved" ? "done" : c.status === "flagged" ? "wait" : "";
+          var lab = c.status === "resolved" ? "Done" : c.status === "flagged" ? "Claude replied, waiting on you" : "Sent, not read yet";
+          return '<div class="msg ' + st + '"><small>#' + c.id + " · " + (c.author ? esc(c.author) + " · " : "") + lab + "</small>" +
+            esc(c.text.replace(/^\[To-do: [^\]]*\]\s*/, "")) +
+            (c.resolution ? '<div class="re"><small>Claude</small>' + esc(c.resolution) + "</div>" : "") + "</div>";
+        }).join("");
+      });
+    }).catch(function () {});
+  }
+
+  items.forEach(function (l) {
+    var id = l.dataset.id;
     l.querySelector("input").addEventListener("change", function (e) {
-      if (e.target.checked) done[l.dataset.id] = 1; else delete done[l.dataset.id];
+      if (e.target.checked) done[id] = 1; else delete done[id];
       save(); render();
     });
-    var a = l.querySelector("a");
+    l.querySelector(".cm").addEventListener("click", function () {
+      l.classList.toggle("open");
+      if (l.classList.contains("open")) l.querySelector("textarea").focus();
+    });
+    var send = l.querySelector(".send"), ta = l.querySelector("textarea"), err = l.querySelector(".err");
+    send.addEventListener("click", function () {
+      var t = ta.value.trim(); if (!t) return;
+      var who = ""; try { who = localStorage.getItem("site-comments-author") || "earl"; } catch (e) { who = "earl"; }
+      send.disabled = true; err.textContent = "";
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        text: "[To-do: " + textOf[id] + "] " + t, kind: /\?\s*$/.test(t) ? "question" : "feedback", author: who,
+        page: { path: "/", hash: "#todo-" + id, url: location.origin + "/#todo-" + id, title: "Launch to-do" },
+        target: { text: textOf[id], breadcrumb: "Launch to-do panel" }
+      }) }).then(function (r) {
+        if (!r.ok) throw 0;
+        ta.value = ""; loadComments();
+      }).catch(function () { err.textContent = "Couldn’t send. Is the site-comments server running?"; })
+        .then(function () { send.disabled = false; });
+    });
+    ta.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) send.click(); });
+    var a = l.querySelector(".go");
     if (a) a.addEventListener("click", function (e) {
       e.preventDefault();
       var row = document.querySelector(a.getAttribute("href"));
@@ -108,8 +174,9 @@
       if (innerWidth < 700) panel.classList.remove("on");
     });
   });
-  tab.addEventListener("click", function () { panel.classList.toggle("on"); });
+  tab.addEventListener("click", function () { panel.classList.toggle("on"); if (panel.classList.contains("on")) loadComments(); });
   panel.querySelector("header button").addEventListener("click", function () { panel.classList.remove("on"); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") panel.classList.remove("on"); });
-  render();
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.activeElement.tagName !== "TEXTAREA") panel.classList.remove("on"); });
+  setInterval(function () { if (panel.classList.contains("on")) loadComments(); }, 8000);
+  render(); loadComments();
 })();
