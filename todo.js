@@ -31,7 +31,6 @@
       ["c-do-facts", "DigitalOcean: name the 3 acquisitions; confirm 75% faster and WCAG AA; confirm 5 designers + content strategist", "#w-digitalocean"],
       ["c-fb", "Rework the Facebook notes (flagged on revised)", "#w-facebook"],
       ["c-hub", "Add one Hub call that was yours: a direction you backed, or who you got it in front of", "#w-docker"],
-      ["c-136", "Prep the $13.6M answer: what was your part, given it shipped mostly during your leave", "#w-revenue"],
       ["c-cases", "Case study pages (one-page.html) match the homepage’s numbers and wording"]
     ]],
     ["Lens: Bruce Mau, the experiment and the bigger change", [
